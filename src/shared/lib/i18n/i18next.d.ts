@@ -22,6 +22,7 @@ import type refactor from '@/features/website/refactor/locales/en.json';
 import type rules from '@/features/website/rules/locales/en.json';
 import type skills from '@/features/website/skills/locales/en.json';
 import type terms from '@/features/website/terms/locales/en.json';
+import type guideUi from '@/shared/components/guide/locales/en.json';
 import type shared from '@/shared/locales/en.json';
 
 declare module 'i18next' {
@@ -29,6 +30,7 @@ declare module 'i18next' {
     defaultNS: 'translation';
     resources: {
       translation: typeof shared &
+        typeof guideUi &
         typeof home &
         typeof docs &
         typeof modes &

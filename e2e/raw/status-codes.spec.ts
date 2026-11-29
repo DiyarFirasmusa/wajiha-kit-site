@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ARTICLE } from '../fixtures/app';
+import { ENTRY } from '../fixtures/app';
 import { metaContent, titles } from '../fixtures/html';
 
 // A missing thing is a real 404, a moved thing is a 301, and "/" is a temporary redirect.
@@ -31,15 +31,15 @@ test.describe('redirects', () => {
     request,
   }) => {
     for (const [from, to] of [
-      ['/AR/About', '/ar/about'],
+      ['/AR/Docs', '/ar/docs'],
       ['/en/', '/en'],
-      ['/EN/NEWS/', '/en/news'],
-      [`/en/News/${ARTICLE.slug}/`, `/en/news/${ARTICLE.slug}`],
-      ['/en/news/?page=2', '/en/news?page=2'],
-      ['/AR//About//', '/ar/about'],
+      ['/EN/SKILLS/', '/en/skills'],
+      [`/en/Skills/${ENTRY.slug}/`, `/en/skills/${ENTRY.slug}`],
+      ['/en/skills/?page=2', '/en/skills?page=2'],
+      ['/AR//Docs//', '/ar/docs'],
       // A slug in another case goes to the stored spelling, in one hop, because that page exists.
-      [`/en/news/${ARTICLE.slug.toUpperCase()}`, `/en/news/${ARTICLE.slug}`],
-      [`/EN/NEWS/${ARTICLE.slug.toUpperCase()}/?x=1`, `/en/news/${ARTICLE.slug}?x=1`],
+      [`/en/skills/${ENTRY.slug.toUpperCase()}`, `/en/skills/${ENTRY.slug}`],
+      [`/EN/SKILLS/${ENTRY.slug.toUpperCase()}/?x=1`, `/en/skills/${ENTRY.slug}?x=1`],
     ] as const) {
       const response = await request.get(from, { maxRedirects: 0 });
       expect(response.status(), from).toBe(301);
@@ -50,8 +50,8 @@ test.describe('redirects', () => {
   test('a redirect always lands on a page: its target answers 200, never 404', async ({
     request,
   }) => {
-    const response = await request.get(`/EN/NEWS/${ARTICLE.slug.toUpperCase()}/`);
-    expect(response.url()).toMatch(new RegExp(`/en/news/${ARTICLE.slug}$`));
+    const response = await request.get(`/EN/SKILLS/${ENTRY.slug.toUpperCase()}/`);
+    expect(response.url()).toMatch(new RegExp(`/en/skills/${ENTRY.slug}$`));
     expect(response.status()).toBe(200);
   });
 
@@ -59,14 +59,14 @@ test.describe('redirects', () => {
     for (const path of [
       '/EN/NOTHING/',
       '/xx/',
-      '/zz/about/',
+      '/zz/docs/',
       '/en/Nothing',
-      '/EN/NEWS/NO-SUCH-ARTICLE/',
-      '/en/news/No-Such-Article',
-      `/en/news/${ARTICLE.slug}/extra`,
-      '/ar/news/%d9%85%d9%82%d8%a7%d9%84',
-      '/ar/news/%D9%85%D9%82%D8%A7%D9%84',
-      '/ar/news/مقال',
+      '/EN/SKILLS/NO-SUCH-ENTRY/',
+      '/en/skills/No-Such-Article',
+      `/en/skills/${ENTRY.slug}/extra`,
+      '/ar/skills/%d9%85%d9%82%d8%a7%d9%84',
+      '/ar/skills/%D9%85%D9%82%D8%A7%D9%84',
+      '/ar/skills/مقال',
     ]) {
       const response = await request.get(path, { maxRedirects: 0 });
       expect(response.status(), path).toBe(404);
@@ -86,13 +86,13 @@ test.describe('redirects', () => {
 test.describe('not found', () => {
   for (const path of [
     '/zz',
-    '/zz/about',
-    '/xx/about',
-    '/EN/about/extra',
+    '/zz/docs',
+    '/xx/docs',
+    '/EN/docs/extra',
     '/en/nothing/extra',
     '/ar/does-not-exist',
-    '/en/news/no-such-article',
-    '/ar/news/x/y',
+    '/en/skills/no-such-article',
+    '/ar/skills/x/y',
   ]) {
     test(`${path} is a real 404, noindex, with a title`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 });

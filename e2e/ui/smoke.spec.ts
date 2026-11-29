@@ -37,7 +37,7 @@ test.describe('every page renders in the project language and fits the screen', 
   });
 
   test('an unknown article is a 404 page, not an empty article', async ({ page, localized }) => {
-    const response = await page.goto(localized('/news/no-such-article'));
+    const response = await page.goto(localized('/skills/no-such-article'));
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('banner')).toBeVisible();
   });

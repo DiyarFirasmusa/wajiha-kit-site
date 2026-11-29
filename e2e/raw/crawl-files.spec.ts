@@ -30,7 +30,7 @@ test.describe('sitemap.xml', () => {
     expect(locs.length).toBeGreaterThanOrEqual(2 * 6);
     expect(new Set(locs).size, 'no duplicate URLs').toBe(locs.length);
     expect(locs).toEqual(
-      expect.arrayContaining([`${baseURL}/ar`, `${baseURL}/en`, `${baseURL}/ar/contact`]),
+      expect.arrayContaining([`${baseURL}/ar`, `${baseURL}/en`, `${baseURL}/ar/questions`]),
     );
     for (const loc of locs) {
       expect(loc.startsWith(`${baseURL}/`), loc).toBe(true);

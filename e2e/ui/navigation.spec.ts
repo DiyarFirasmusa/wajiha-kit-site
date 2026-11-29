@@ -1,5 +1,5 @@
 import { LANGUAGES, otherLocales } from '../../src/shared/lib/i18n/languages';
-import { ARTICLE, expect, test } from '../fixtures/app';
+import { ENTRY, expect, test } from '../fixtures/app';
 
 test.describe('navigation', () => {
   test('menu links move between pages without a full reload, then focus and announce the new page', async ({
@@ -159,10 +159,10 @@ test.describe('language switch', () => {
   }) => {
     test.skip(isMobile, 'covered on desktop');
     const [other = language] = otherLocales(language);
-    await open(`/news/${ARTICLE.slug}`);
+    await open(`/skills/${ENTRY.slug}`);
     await page.getByRole('banner').getByRole('link', { name: LANGUAGES[other].label }).click();
 
-    await expect(page).toHaveURL(new RegExp(`/${other}/news/${ARTICLE.slug}$`));
+    await expect(page).toHaveURL(new RegExp(`/${other}/skills/${ENTRY.slug}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', other);
     await expect(page.locator('html')).toHaveAttribute('dir', LANGUAGES[other].dir);
 

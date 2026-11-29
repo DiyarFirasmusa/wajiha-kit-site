@@ -1,11 +1,11 @@
 {
-  "name": "شركة المثال",
-  "short_name": "المثال",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "/ar",
+  "name": "Wajiha Kit",
+  "short_name": "Wajiha",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en",
   "display": "standalone",
-  "background_color": "#faf8f4",
-  "theme_color": "#0f6b5c",
+  "background_color": "#f4f0ea",
+  "theme_color": "#d97757",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test as base, type Response } from '@playwright/test';
-import { ARTICLE_META } from '../../src/content/articles.data';
 import type { Locale } from '../../src/shared/lib/i18n/languages';
 
 export type Language = Locale;
@@ -16,7 +15,7 @@ type AppFixtures = {
   /** '/about' becomes '/ar/about' or '/en/about' for the project's language. */
   localized: (path: string) => string;
   /**
-   * The site's own text for a key in the project's language ('contact.submit'). Tests find buttons and
+   * The site's own text for a key in the project's language ('nav.docs'). Tests find buttons and
    * messages through it, so changing the demo copy in the locale files does not break them.
    */
   t: (key: string) => string;
@@ -46,7 +45,7 @@ function readStrings(language: Language): Strings {
 }
 
 export const test = base.extend<AppOptions & AppFixtures>({
-  language: ['ar', { option: true }],
+  language: ['en', { option: true }],
 
   localized: async ({ language }, provide) => {
     await provide((path) => `/${language}${path === '/' ? '' : path}`);
@@ -107,26 +106,21 @@ export const test = base.extend<AppOptions & AppFixtures>({
 
 export { expect };
 
-const firstArticle = ARTICLE_META[0];
-if (firstArticle === undefined) {
-  throw new Error('the e2e tests need at least one article in src/content/articles.data.ts');
-}
-
-/** The first article in the data, so replacing the demo articles does not break the tests. */
-export const ARTICLE = { slug: firstArticle.slug, date: firstArticle.date };
+/** A real guide entry with a slug: the review skill exists in every release of the kit. */
+export const ENTRY = { slug: 'review' };
 
 /** Every public page, language-free. Add a new page here and every spec that loops over it covers it. */
 export const PAGES = [
   { name: 'home', path: '' },
-  { name: 'about', path: '/about' },
-  { name: 'services', path: '/services' },
-  { name: 'news', path: '/news' },
-  { name: 'article', path: `/news/${ARTICLE.slug}` },
-  { name: 'contact', path: '/contact' },
+  { name: 'docs', path: '/docs' },
+  { name: 'get-started', path: '/get-started' },
+  { name: 'skills', path: '/skills' },
+  { name: 'skill', path: `/skills/${ENTRY.slug}` },
+  { name: 'agent', path: '/agents/frontend-reviewer' },
+  { name: 'rule', path: '/rules/website-performance' },
+  { name: 'check', path: '/checks/pre-tool-use' },
+  { name: 'questions', path: '/questions' },
 ] as const;
 
 /** A 404 page that still has the site header (unknown page under a valid language). */
 export const NOT_FOUND_PATH = '/does-not-exist';
-
-/** A message containing this text makes the e2e webhook receiver answer 500 (see scripts/e2e-server.mjs). */
-export const WEBHOOK_FAIL_MARKER = 'e2e-webhook-fail';

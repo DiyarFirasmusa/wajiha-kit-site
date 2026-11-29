@@ -1,19 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { tags } from '../fixtures/html';
 
-// Limits and headers outside the page middleware: the contact form before hydration, server function body
-// size, and files served straight from public/ and the build.
+// Limits and headers outside the page middleware: server function body size, and files served straight from public/ and the build.
 test.describe('hardening', () => {
-  test('the server-rendered contact form posts, so an early submit never puts the message in the URL', async ({
-    request,
-  }) => {
-    const html = await (await request.get('/ar/contact')).text();
-    expect(tags(html, 'form')[0]?.['method']).toBe('post');
-    // The send button stays disabled until React has taken over the form.
-    const submit = tags(html, 'button').find((tag) => tag['type'] === 'submit');
-    expect(submit?.['disabled']).toBeDefined();
-  });
-
   test('a server function body over the limit is refused before it is read', async ({
     request,
   }) => {
@@ -25,7 +13,7 @@ test.describe('hardening', () => {
   });
 
   test('static files carry nosniff, and images a CSP that blocks scripts', async ({ request }) => {
-    for (const path of ['/favicon.svg', '/images/news-plan.svg', '/og-default.png']) {
+    for (const path of ['/favicon.svg', '/og.jpg']) {
       const headers = (await request.get(path)).headers();
       expect(headers['x-content-type-options'], path).toBe('nosniff');
       expect(headers['content-security-policy'], path).toContain("default-src 'none'");

@@ -4,7 +4,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, LOCALES } from '../src/shared/lib/i18n/languages.ts';
+import { DEFAULT_LOCALE, LOCALES, otherLocales } from '../src/shared/lib/i18n/languages.ts';
+
+/** A language that is not the default one: the parity checks compare it with the default. */
+const OTHER = otherLocales(DEFAULT_LOCALE)[0] ?? DEFAULT_LOCALE;
 
 const SCRIPT = join(process.cwd(), 'scripts', 'validate-i18n.ts');
 const GOOD_RESOURCES = "export const resources = import.meta.glob('/src/**/locales/*.json');\n";
@@ -28,8 +31,8 @@ function project(extra: Files = {}, overrides: Files = {}): string {
   const files: Files = {
     'src/shared/lib/i18n/resources.ts': GOOD_RESOURCES,
     'src/shared/lib/i18n/i18next.d.ts': typesFor(
-      '@/shared/locales/ar.json',
-      '@/features/a/locales/ar.json',
+      `@/shared/locales/${DEFAULT_LOCALE}.json`,
+      `@/features/a/locales/${DEFAULT_LOCALE}.json`,
     ),
     ...bundle('src/shared/locales', { nav: { home: 'الرئيسية' } }, { nav: { home: 'Home' } }),
     ...bundle('src/features/a/locales', { page: { title: 'عنوان' } }, { page: { title: 'Title' } }),
@@ -70,7 +73,7 @@ describe('validate-i18n', () => {
     });
     const { status, output } = run(root);
     expect(status).toBe(1);
-    expect(output).toContain('does not list src/features/b/locales/ar.json');
+    expect(output).toContain(`does not list src/features/b/locales/${DEFAULT_LOCALE}.json`);
   });
 
   it('fails when resources.ts stops loading bundles by the glob', () => {
@@ -86,9 +89,9 @@ describe('validate-i18n', () => {
       project({
         ...bundle('src/features/b/locales', { page: { other: 'ا' } }, { page: { other: 'a' } }),
         'src/shared/lib/i18n/i18next.d.ts': typesFor(
-          '@/shared/locales/ar.json',
-          '@/features/a/locales/ar.json',
-          '@/features/b/locales/ar.json',
+          `@/shared/locales/${DEFAULT_LOCALE}.json`,
+          `@/features/a/locales/${DEFAULT_LOCALE}.json`,
+          `@/features/b/locales/${DEFAULT_LOCALE}.json`,
         ),
       }),
     );
@@ -106,9 +109,11 @@ describe('validate-i18n', () => {
 
   it('fails when a folder lacks a language, or a key is missing in one', () => {
     const lacking = run(
-      project({}, { 'src/features/a/locales/en.json': JSON.stringify({ page: {} }) }),
+      project({}, { [`src/features/a/locales/${OTHER}.json`]: JSON.stringify({ page: {} }) }),
     );
     expect(lacking.status).toBe(1);
-    expect(lacking.output).toContain('"page.title" is in ar.json but missing from en.json');
+    expect(lacking.output).toContain(
+      `"page.title" is in ${DEFAULT_LOCALE}.json but missing from ${OTHER}.json`,
+    );
   });
 });

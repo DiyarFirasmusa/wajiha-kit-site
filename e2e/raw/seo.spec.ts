@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { SITE } from '../../src/config/site.config';
 import { DEFAULT_LOCALE, LANGUAGES, LOCALES } from '../../src/shared/lib/i18n/languages';
-import { ARTICLE, PAGES } from '../fixtures/app';
+import { ENTRY, PAGES } from '../fixtures/app';
 import {
   alternates,
   allMeta,
@@ -121,21 +121,14 @@ test.describe('across pages', () => {
   });
 
   test('tracking parameters do not change the canonical', async ({ request, baseURL }) => {
-    const html = await (await request.get('/en/about?utm_source=newsletter&x=1')).text();
-    expect(canonical(html)).toBe(`${baseURL}/en/about`);
+    const html = await (await request.get('/en/docs?utm_source=newsletter&x=1')).text();
+    expect(canonical(html)).toBe(`${baseURL}/en/docs`);
   });
 
-  test('the article carries Article and BreadcrumbList data and its publish date', async ({
-    request,
-  }) => {
-    const html = await (await request.get(`/en/news/${ARTICLE.slug}`)).text();
+  test('a guide entry carries BreadcrumbList data', async ({ request }) => {
+    const html = await (await request.get(`/en/skills/${ENTRY.slug}`)).text();
     const types = jsonLd(html).map((block) => block['@type']);
-    expect(types).toEqual(expect.arrayContaining(['Article', 'BreadcrumbList']));
-    expect(metaContent(html, 'property', 'og:type')).toBe('article');
-    expect(metaContent(html, 'property', 'article:published_time')).toBe(ARTICLE.date);
-    // Google rejects an SVG as the article image: the covers are SVG here, so a raster file must be named.
-    const article = jsonLd(html).find((block) => block['@type'] === 'Article');
-    expect(String(article?.['image'])).toMatch(/.(png|jpe?g|webp|gif|avif)$/i);
+    expect(types).toEqual(expect.arrayContaining(['BreadcrumbList']));
   });
 
   test('the home page carries Organization and WebSite data', async ({ request }) => {

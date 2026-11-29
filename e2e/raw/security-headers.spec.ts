@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { ARTICLE } from '../fixtures/app';
+import { ENTRY } from '../fixtures/app';
 import { tags } from '../fixtures/html';
 
 const HTML_PATHS = [
   '/ar',
-  '/en/about',
-  '/en/contact',
-  `/ar/news/${ARTICLE.slug}`,
+  '/en/docs',
+  '/en/questions',
+  `/ar/skills/${ENTRY.slug}`,
   '/en/nope',
   '/zz',
 ];

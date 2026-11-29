@@ -6,15 +6,15 @@ import { NAV, navItem, navItemFor, PAGE_PATHS, PAGE_SEGMENTS } from './nav.confi
 describe('NAV', () => {
   it('works out the language-free path and the id from the route', () => {
     const keys = {
-      labelKey: 'nav.about',
-      metaTitleKey: 'about.metaTitle',
-      metaDescriptionKey: 'about.metaDescription',
+      labelKey: 'nav.docs',
+      metaTitleKey: 'docs.metaTitle',
+      metaDescriptionKey: 'docs.metaDescription',
       changefreq: 'yearly',
       priority: 0.5,
     } as const;
-    expect(navItem({ to: '/$locale/about', ...keys })).toMatchObject({
-      id: 'about',
-      path: '/about',
+    expect(navItem({ to: '/$locale/docs', ...keys })).toMatchObject({
+      id: 'docs',
+      path: '/docs',
     });
     expect(navItem({ to: '/$locale', ...keys })).toMatchObject({ id: 'home', path: '' });
   });
@@ -45,7 +45,7 @@ describe('NAV', () => {
   });
 
   it('navItemFor finds an entry and refuses a route that is not in NAV', () => {
-    expect(navItemFor('/$locale/contact').id).toBe('contact');
+    expect(navItemFor('/$locale/questions').id).toBe('questions');
     // The one deliberately wrong route: the type would refuse it at compile time.
     expect(() => navItemFor('/$locale/nope' as never)).toThrow(/not in NAV/);
   });

@@ -3,7 +3,6 @@
 // swallows it) would otherwise answer 200 with an empty head, and nothing else would notice.
 import { describe, expect, it } from 'vitest';
 import { CANONICAL_SITE } from '@/config/canonical-site';
-import { ARTICLE_META } from '@/content/articles.data';
 import { LANGUAGES, LOCALES } from '@/shared/lib/i18n/languages';
 import { createTestRouter, loadRoute } from '@/test/load-route';
 
@@ -12,10 +11,13 @@ const FIX_HEAD =
 
 /** A sample value for each route parameter other than the language; teach it a new one when a route needs it. */
 const SAMPLE_PARAMS: Readonly<Record<string, string>> = {
-  slug: ARTICLE_META[0]?.slug ?? 'missing-sample-article',
+  skill: 'review',
+  agent: 'frontend-reviewer',
+  rule: 'website-performance',
+  check: 'pre-tool-use',
 };
 
-/** Route templates like '/$locale/news/$slug': every public page, no splat, no server-only file route. */
+/** Route templates like '/$locale/skills/$skill': every public page, no splat, no server-only file route. */
 function publicRoutePaths(): string[] {
   return Object.keys(createTestRouter().routesByPath).filter(
     (path) => path.startsWith('/$locale') && path !== '/$locale/$',
@@ -40,7 +42,7 @@ describe('every public route declares its head', () => {
 
   it('finds the public routes (so the loop below cannot pass by checking nothing)', () => {
     expect(templates).toEqual(
-      expect.arrayContaining(['/$locale', '/$locale/news', '/$locale/news/$slug']),
+      expect.arrayContaining(['/$locale', '/$locale/skills', '/$locale/skills/$skill']),
     );
   });
 

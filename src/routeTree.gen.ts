@@ -16,11 +16,29 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as LocaleSplatRouteImport } from './routes/$locale/$'
-import { Route as LocaleAboutRouteImport } from './routes/$locale/about'
-import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
-import { Route as LocaleServicesRouteImport } from './routes/$locale/services'
-import { Route as LocaleNewsIndexRouteImport } from './routes/$locale/news/index'
-import { Route as LocaleNewsSlugRouteImport } from './routes/$locale/news/$slug'
+import { Route as LocaleChangelogRouteImport } from './routes/$locale/changelog'
+import { Route as LocaleConfigurationRouteImport } from './routes/$locale/configuration'
+import { Route as LocaleDevelopersRouteImport } from './routes/$locale/developers'
+import { Route as LocaleDocsRouteImport } from './routes/$locale/docs'
+import { Route as LocaleExamplesRouteImport } from './routes/$locale/examples'
+import { Route as LocaleFeaturesRouteImport } from './routes/$locale/features'
+import { Route as LocaleGetStartedRouteImport } from './routes/$locale/get-started'
+import { Route as LocaleGuideRouteImport } from './routes/$locale/guide'
+import { Route as LocaleLicenceRouteImport } from './routes/$locale/licence'
+import { Route as LocaleModesRouteImport } from './routes/$locale/modes'
+import { Route as LocalePrivacyRouteImport } from './routes/$locale/privacy'
+import { Route as LocaleProjectTypesRouteImport } from './routes/$locale/project-types'
+import { Route as LocaleQuestionsRouteImport } from './routes/$locale/questions'
+import { Route as LocaleRefactorRouteImport } from './routes/$locale/refactor'
+import { Route as LocaleTermsRouteImport } from './routes/$locale/terms'
+import { Route as LocaleAgentsIndexRouteImport } from './routes/$locale/agents/index'
+import { Route as LocaleAgentsAgentRouteImport } from './routes/$locale/agents/$agent'
+import { Route as LocaleChecksIndexRouteImport } from './routes/$locale/checks/index'
+import { Route as LocaleChecksCheckRouteImport } from './routes/$locale/checks/$check'
+import { Route as LocaleRulesIndexRouteImport } from './routes/$locale/rules/index'
+import { Route as LocaleRulesRuleRouteImport } from './routes/$locale/rules/$rule'
+import { Route as LocaleSkillsIndexRouteImport } from './routes/$locale/skills/index'
+import { Route as LocaleSkillsSkillRouteImport } from './routes/$locale/skills/$skill'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,29 +75,119 @@ const LocaleSplatRoute = LocaleSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleAboutRoute = LocaleAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const LocaleChangelogRoute = LocaleChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleContactRoute = LocaleContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const LocaleConfigurationRoute = LocaleConfigurationRouteImport.update({
+  id: '/configuration',
+  path: '/configuration',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleServicesRoute = LocaleServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const LocaleDevelopersRoute = LocaleDevelopersRouteImport.update({
+  id: '/developers',
+  path: '/developers',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleNewsIndexRoute = LocaleNewsIndexRouteImport.update({
-  id: '/news/',
-  path: '/news/',
+const LocaleDocsRoute = LocaleDocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleNewsSlugRoute = LocaleNewsSlugRouteImport.update({
-  id: '/news/$slug',
-  path: '/news/$slug',
+const LocaleExamplesRoute = LocaleExamplesRouteImport.update({
+  id: '/examples',
+  path: '/examples',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleFeaturesRoute = LocaleFeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleGetStartedRoute = LocaleGetStartedRouteImport.update({
+  id: '/get-started',
+  path: '/get-started',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleGuideRoute = LocaleGuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleLicenceRoute = LocaleLicenceRouteImport.update({
+  id: '/licence',
+  path: '/licence',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleModesRoute = LocaleModesRouteImport.update({
+  id: '/modes',
+  path: '/modes',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocalePrivacyRoute = LocalePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleProjectTypesRoute = LocaleProjectTypesRouteImport.update({
+  id: '/project-types',
+  path: '/project-types',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleQuestionsRoute = LocaleQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRefactorRoute = LocaleRefactorRouteImport.update({
+  id: '/refactor',
+  path: '/refactor',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleTermsRoute = LocaleTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleAgentsIndexRoute = LocaleAgentsIndexRouteImport.update({
+  id: '/agents/',
+  path: '/agents/',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleAgentsAgentRoute = LocaleAgentsAgentRouteImport.update({
+  id: '/agents/$agent',
+  path: '/agents/$agent',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleChecksIndexRoute = LocaleChecksIndexRouteImport.update({
+  id: '/checks/',
+  path: '/checks/',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleChecksCheckRoute = LocaleChecksCheckRouteImport.update({
+  id: '/checks/$check',
+  path: '/checks/$check',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRulesIndexRoute = LocaleRulesIndexRouteImport.update({
+  id: '/rules/',
+  path: '/rules/',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRulesRuleRoute = LocaleRulesRuleRouteImport.update({
+  id: '/rules/$rule',
+  path: '/rules/$rule',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleSkillsIndexRoute = LocaleSkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleSkillsSkillRoute = LocaleSkillsSkillRouteImport.update({
+  id: '/skills/$skill',
+  path: '/skills/$skill',
   getParentRoute: () => LocaleRoute,
 } as any)
 
@@ -90,12 +198,30 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
+  '/$locale/changelog': typeof LocaleChangelogRoute
+  '/$locale/configuration': typeof LocaleConfigurationRoute
+  '/$locale/developers': typeof LocaleDevelopersRoute
+  '/$locale/docs': typeof LocaleDocsRoute
+  '/$locale/examples': typeof LocaleExamplesRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/get-started': typeof LocaleGetStartedRoute
+  '/$locale/guide': typeof LocaleGuideRoute
+  '/$locale/licence': typeof LocaleLicenceRoute
+  '/$locale/modes': typeof LocaleModesRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/project-types': typeof LocaleProjectTypesRoute
+  '/$locale/questions': typeof LocaleQuestionsRoute
+  '/$locale/refactor': typeof LocaleRefactorRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/$locale/': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news/': typeof LocaleNewsIndexRoute
+  '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
+  '/$locale/checks/$check': typeof LocaleChecksCheckRoute
+  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
+  '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
+  '/$locale/agents/': typeof LocaleAgentsIndexRoute
+  '/$locale/checks/': typeof LocaleChecksIndexRoute
+  '/$locale/rules/': typeof LocaleRulesIndexRoute
+  '/$locale/skills/': typeof LocaleSkillsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,12 +229,30 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
+  '/$locale/changelog': typeof LocaleChangelogRoute
+  '/$locale/configuration': typeof LocaleConfigurationRoute
+  '/$locale/developers': typeof LocaleDevelopersRoute
+  '/$locale/docs': typeof LocaleDocsRoute
+  '/$locale/examples': typeof LocaleExamplesRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/get-started': typeof LocaleGetStartedRoute
+  '/$locale/guide': typeof LocaleGuideRoute
+  '/$locale/licence': typeof LocaleLicenceRoute
+  '/$locale/modes': typeof LocaleModesRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/project-types': typeof LocaleProjectTypesRoute
+  '/$locale/questions': typeof LocaleQuestionsRoute
+  '/$locale/refactor': typeof LocaleRefactorRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/$locale': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news': typeof LocaleNewsIndexRoute
+  '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
+  '/$locale/checks/$check': typeof LocaleChecksCheckRoute
+  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
+  '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
+  '/$locale/agents': typeof LocaleAgentsIndexRoute
+  '/$locale/checks': typeof LocaleChecksIndexRoute
+  '/$locale/rules': typeof LocaleRulesIndexRoute
+  '/$locale/skills': typeof LocaleSkillsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,12 +262,30 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
+  '/$locale/changelog': typeof LocaleChangelogRoute
+  '/$locale/configuration': typeof LocaleConfigurationRoute
+  '/$locale/developers': typeof LocaleDevelopersRoute
+  '/$locale/docs': typeof LocaleDocsRoute
+  '/$locale/examples': typeof LocaleExamplesRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/get-started': typeof LocaleGetStartedRoute
+  '/$locale/guide': typeof LocaleGuideRoute
+  '/$locale/licence': typeof LocaleLicenceRoute
+  '/$locale/modes': typeof LocaleModesRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/project-types': typeof LocaleProjectTypesRoute
+  '/$locale/questions': typeof LocaleQuestionsRoute
+  '/$locale/refactor': typeof LocaleRefactorRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/$locale/': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news/': typeof LocaleNewsIndexRoute
+  '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
+  '/$locale/checks/$check': typeof LocaleChecksCheckRoute
+  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
+  '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
+  '/$locale/agents/': typeof LocaleAgentsIndexRoute
+  '/$locale/checks/': typeof LocaleChecksIndexRoute
+  '/$locale/rules/': typeof LocaleRulesIndexRoute
+  '/$locale/skills/': typeof LocaleSkillsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,12 +296,30 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
+    | '/$locale/changelog'
+    | '/$locale/configuration'
+    | '/$locale/developers'
+    | '/$locale/docs'
+    | '/$locale/examples'
+    | '/$locale/features'
+    | '/$locale/get-started'
+    | '/$locale/guide'
+    | '/$locale/licence'
+    | '/$locale/modes'
+    | '/$locale/privacy'
+    | '/$locale/project-types'
+    | '/$locale/questions'
+    | '/$locale/refactor'
+    | '/$locale/terms'
     | '/$locale/'
-    | '/$locale/news/$slug'
-    | '/$locale/news/'
+    | '/$locale/agents/$agent'
+    | '/$locale/checks/$check'
+    | '/$locale/rules/$rule'
+    | '/$locale/skills/$skill'
+    | '/$locale/agents/'
+    | '/$locale/checks/'
+    | '/$locale/rules/'
+    | '/$locale/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -147,12 +327,30 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
+    | '/$locale/changelog'
+    | '/$locale/configuration'
+    | '/$locale/developers'
+    | '/$locale/docs'
+    | '/$locale/examples'
+    | '/$locale/features'
+    | '/$locale/get-started'
+    | '/$locale/guide'
+    | '/$locale/licence'
+    | '/$locale/modes'
+    | '/$locale/privacy'
+    | '/$locale/project-types'
+    | '/$locale/questions'
+    | '/$locale/refactor'
+    | '/$locale/terms'
     | '/$locale'
-    | '/$locale/news/$slug'
-    | '/$locale/news'
+    | '/$locale/agents/$agent'
+    | '/$locale/checks/$check'
+    | '/$locale/rules/$rule'
+    | '/$locale/skills/$skill'
+    | '/$locale/agents'
+    | '/$locale/checks'
+    | '/$locale/rules'
+    | '/$locale/skills'
   id:
     | '__root__'
     | '/'
@@ -161,12 +359,30 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
+    | '/$locale/changelog'
+    | '/$locale/configuration'
+    | '/$locale/developers'
+    | '/$locale/docs'
+    | '/$locale/examples'
+    | '/$locale/features'
+    | '/$locale/get-started'
+    | '/$locale/guide'
+    | '/$locale/licence'
+    | '/$locale/modes'
+    | '/$locale/privacy'
+    | '/$locale/project-types'
+    | '/$locale/questions'
+    | '/$locale/refactor'
+    | '/$locale/terms'
     | '/$locale/'
-    | '/$locale/news/$slug'
-    | '/$locale/news/'
+    | '/$locale/agents/$agent'
+    | '/$locale/checks/$check'
+    | '/$locale/rules/$rule'
+    | '/$locale/skills/$skill'
+    | '/$locale/agents/'
+    | '/$locale/checks/'
+    | '/$locale/rules/'
+    | '/$locale/skills/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -228,39 +444,165 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleSplatRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/about': {
-      id: '/$locale/about'
-      path: '/about'
-      fullPath: '/$locale/about'
-      preLoaderRoute: typeof LocaleAboutRouteImport
+    '/$locale/changelog': {
+      id: '/$locale/changelog'
+      path: '/changelog'
+      fullPath: '/$locale/changelog'
+      preLoaderRoute: typeof LocaleChangelogRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/contact': {
-      id: '/$locale/contact'
-      path: '/contact'
-      fullPath: '/$locale/contact'
-      preLoaderRoute: typeof LocaleContactRouteImport
+    '/$locale/configuration': {
+      id: '/$locale/configuration'
+      path: '/configuration'
+      fullPath: '/$locale/configuration'
+      preLoaderRoute: typeof LocaleConfigurationRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/services': {
-      id: '/$locale/services'
-      path: '/services'
-      fullPath: '/$locale/services'
-      preLoaderRoute: typeof LocaleServicesRouteImport
+    '/$locale/developers': {
+      id: '/$locale/developers'
+      path: '/developers'
+      fullPath: '/$locale/developers'
+      preLoaderRoute: typeof LocaleDevelopersRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/news/': {
-      id: '/$locale/news/'
-      path: '/news'
-      fullPath: '/$locale/news/'
-      preLoaderRoute: typeof LocaleNewsIndexRouteImport
+    '/$locale/docs': {
+      id: '/$locale/docs'
+      path: '/docs'
+      fullPath: '/$locale/docs'
+      preLoaderRoute: typeof LocaleDocsRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/news/$slug': {
-      id: '/$locale/news/$slug'
-      path: '/news/$slug'
-      fullPath: '/$locale/news/$slug'
-      preLoaderRoute: typeof LocaleNewsSlugRouteImport
+    '/$locale/examples': {
+      id: '/$locale/examples'
+      path: '/examples'
+      fullPath: '/$locale/examples'
+      preLoaderRoute: typeof LocaleExamplesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/features': {
+      id: '/$locale/features'
+      path: '/features'
+      fullPath: '/$locale/features'
+      preLoaderRoute: typeof LocaleFeaturesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/get-started': {
+      id: '/$locale/get-started'
+      path: '/get-started'
+      fullPath: '/$locale/get-started'
+      preLoaderRoute: typeof LocaleGetStartedRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/guide': {
+      id: '/$locale/guide'
+      path: '/guide'
+      fullPath: '/$locale/guide'
+      preLoaderRoute: typeof LocaleGuideRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/licence': {
+      id: '/$locale/licence'
+      path: '/licence'
+      fullPath: '/$locale/licence'
+      preLoaderRoute: typeof LocaleLicenceRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/modes': {
+      id: '/$locale/modes'
+      path: '/modes'
+      fullPath: '/$locale/modes'
+      preLoaderRoute: typeof LocaleModesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/privacy': {
+      id: '/$locale/privacy'
+      path: '/privacy'
+      fullPath: '/$locale/privacy'
+      preLoaderRoute: typeof LocalePrivacyRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/project-types': {
+      id: '/$locale/project-types'
+      path: '/project-types'
+      fullPath: '/$locale/project-types'
+      preLoaderRoute: typeof LocaleProjectTypesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/questions': {
+      id: '/$locale/questions'
+      path: '/questions'
+      fullPath: '/$locale/questions'
+      preLoaderRoute: typeof LocaleQuestionsRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/refactor': {
+      id: '/$locale/refactor'
+      path: '/refactor'
+      fullPath: '/$locale/refactor'
+      preLoaderRoute: typeof LocaleRefactorRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/terms': {
+      id: '/$locale/terms'
+      path: '/terms'
+      fullPath: '/$locale/terms'
+      preLoaderRoute: typeof LocaleTermsRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/agents/': {
+      id: '/$locale/agents/'
+      path: '/agents'
+      fullPath: '/$locale/agents/'
+      preLoaderRoute: typeof LocaleAgentsIndexRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/agents/$agent': {
+      id: '/$locale/agents/$agent'
+      path: '/agents/$agent'
+      fullPath: '/$locale/agents/$agent'
+      preLoaderRoute: typeof LocaleAgentsAgentRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/checks/': {
+      id: '/$locale/checks/'
+      path: '/checks'
+      fullPath: '/$locale/checks/'
+      preLoaderRoute: typeof LocaleChecksIndexRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/checks/$check': {
+      id: '/$locale/checks/$check'
+      path: '/checks/$check'
+      fullPath: '/$locale/checks/$check'
+      preLoaderRoute: typeof LocaleChecksCheckRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/rules/': {
+      id: '/$locale/rules/'
+      path: '/rules'
+      fullPath: '/$locale/rules/'
+      preLoaderRoute: typeof LocaleRulesIndexRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/rules/$rule': {
+      id: '/$locale/rules/$rule'
+      path: '/rules/$rule'
+      fullPath: '/$locale/rules/$rule'
+      preLoaderRoute: typeof LocaleRulesRuleRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/skills/': {
+      id: '/$locale/skills/'
+      path: '/skills'
+      fullPath: '/$locale/skills/'
+      preLoaderRoute: typeof LocaleSkillsIndexRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/skills/$skill': {
+      id: '/$locale/skills/$skill'
+      path: '/skills/$skill'
+      fullPath: '/$locale/skills/$skill'
+      preLoaderRoute: typeof LocaleSkillsSkillRouteImport
       parentRoute: typeof LocaleRoute
     }
   }
@@ -268,22 +610,58 @@ declare module '@tanstack/react-router' {
 
 interface LocaleRouteChildren {
   LocaleSplatRoute: typeof LocaleSplatRoute
-  LocaleAboutRoute: typeof LocaleAboutRoute
-  LocaleContactRoute: typeof LocaleContactRoute
-  LocaleServicesRoute: typeof LocaleServicesRoute
+  LocaleChangelogRoute: typeof LocaleChangelogRoute
+  LocaleConfigurationRoute: typeof LocaleConfigurationRoute
+  LocaleDevelopersRoute: typeof LocaleDevelopersRoute
+  LocaleDocsRoute: typeof LocaleDocsRoute
+  LocaleExamplesRoute: typeof LocaleExamplesRoute
+  LocaleFeaturesRoute: typeof LocaleFeaturesRoute
+  LocaleGetStartedRoute: typeof LocaleGetStartedRoute
+  LocaleGuideRoute: typeof LocaleGuideRoute
+  LocaleLicenceRoute: typeof LocaleLicenceRoute
+  LocaleModesRoute: typeof LocaleModesRoute
+  LocalePrivacyRoute: typeof LocalePrivacyRoute
+  LocaleProjectTypesRoute: typeof LocaleProjectTypesRoute
+  LocaleQuestionsRoute: typeof LocaleQuestionsRoute
+  LocaleRefactorRoute: typeof LocaleRefactorRoute
+  LocaleTermsRoute: typeof LocaleTermsRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
-  LocaleNewsSlugRoute: typeof LocaleNewsSlugRoute
-  LocaleNewsIndexRoute: typeof LocaleNewsIndexRoute
+  LocaleAgentsAgentRoute: typeof LocaleAgentsAgentRoute
+  LocaleChecksCheckRoute: typeof LocaleChecksCheckRoute
+  LocaleRulesRuleRoute: typeof LocaleRulesRuleRoute
+  LocaleSkillsSkillRoute: typeof LocaleSkillsSkillRoute
+  LocaleAgentsIndexRoute: typeof LocaleAgentsIndexRoute
+  LocaleChecksIndexRoute: typeof LocaleChecksIndexRoute
+  LocaleRulesIndexRoute: typeof LocaleRulesIndexRoute
+  LocaleSkillsIndexRoute: typeof LocaleSkillsIndexRoute
 }
 
 const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleSplatRoute: LocaleSplatRoute,
-  LocaleAboutRoute: LocaleAboutRoute,
-  LocaleContactRoute: LocaleContactRoute,
-  LocaleServicesRoute: LocaleServicesRoute,
+  LocaleChangelogRoute: LocaleChangelogRoute,
+  LocaleConfigurationRoute: LocaleConfigurationRoute,
+  LocaleDevelopersRoute: LocaleDevelopersRoute,
+  LocaleDocsRoute: LocaleDocsRoute,
+  LocaleExamplesRoute: LocaleExamplesRoute,
+  LocaleFeaturesRoute: LocaleFeaturesRoute,
+  LocaleGetStartedRoute: LocaleGetStartedRoute,
+  LocaleGuideRoute: LocaleGuideRoute,
+  LocaleLicenceRoute: LocaleLicenceRoute,
+  LocaleModesRoute: LocaleModesRoute,
+  LocalePrivacyRoute: LocalePrivacyRoute,
+  LocaleProjectTypesRoute: LocaleProjectTypesRoute,
+  LocaleQuestionsRoute: LocaleQuestionsRoute,
+  LocaleRefactorRoute: LocaleRefactorRoute,
+  LocaleTermsRoute: LocaleTermsRoute,
   LocaleIndexRoute: LocaleIndexRoute,
-  LocaleNewsSlugRoute: LocaleNewsSlugRoute,
-  LocaleNewsIndexRoute: LocaleNewsIndexRoute,
+  LocaleAgentsAgentRoute: LocaleAgentsAgentRoute,
+  LocaleChecksCheckRoute: LocaleChecksCheckRoute,
+  LocaleRulesRuleRoute: LocaleRulesRuleRoute,
+  LocaleSkillsSkillRoute: LocaleSkillsSkillRoute,
+  LocaleAgentsIndexRoute: LocaleAgentsIndexRoute,
+  LocaleChecksIndexRoute: LocaleChecksIndexRoute,
+  LocaleRulesIndexRoute: LocaleRulesIndexRoute,
+  LocaleSkillsIndexRoute: LocaleSkillsIndexRoute,
 }
 
 const LocaleRouteWithChildren =

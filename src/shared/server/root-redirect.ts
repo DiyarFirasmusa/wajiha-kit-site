@@ -1,8 +1,11 @@
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import {
+  ADDRESS,
   DEFAULT_LOCALE,
   isLocale,
   LOCALE_COOKIE,
   negotiateLocale,
+  type AddressStyle,
   type Locale,
 } from '@/shared/lib/i18n/languages';
 
@@ -30,14 +33,16 @@ export function chooseLocale(request: Request): Locale {
 
 /**
  * "/" has no content of its own: it sends the visitor to a language home. 302 (temporary), because the
- * target depends on who is asking; Vary tells caches so.
+ * target depends on who is asking; Vary tells caches so. The target is written in the public form (ADDRESS), so
+ * with trailing slashes it is /en/, not /en and then a second hop. With no default prefix "/" is the default
+ * language's home and this route is never reached.
  */
-export function redirectToLocale(request: Request): Response {
+export function redirectToLocale(request: Request, style: AddressStyle = ADDRESS): Response {
   const url = new URL(request.url);
   return new Response(null, {
     status: 302,
     headers: {
-      Location: `/${chooseLocale(request)}${url.search}`,
+      Location: `${toPublicPath(`/${chooseLocale(request)}`, style)}${url.search}`,
       Vary: 'Accept-Language, Cookie',
       'Cache-Control': 'private, no-store',
     },

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import { DEFAULT_LOCALE, LANGUAGES, LOCALES } from '@/shared/lib/i18n/languages';
 import { absoluteUrl, alternateLinks, canonicalUrl, localizedPath, normalizePath } from './site';
 
 const SITE = 'https://example.test';
+/** A page's public URL, from its internal path (/<language>/...), in the site's address style (ADDRESS). */
+const url = (internal: string) => `${SITE}${toPublicPath(internal)}`;
 
 describe('normalizePath', () => {
   it('strips query, hash and trailing slash', () => {
@@ -29,20 +32,19 @@ describe('normalizePath', () => {
 
 describe('localizedPath and canonicalUrl', () => {
   it('puts the language first; the home page is the bare language root', () => {
-    expect(localizedPath('ar', '/about')).toBe('/ar/about');
-    expect(localizedPath('en', '')).toBe('/en');
-    expect(localizedPath('en', '/')).toBe('/en');
+    expect(localizedPath('ar', '/about')).toBe(toPublicPath('/ar/about'));
+    expect(localizedPath('en', '')).toBe(toPublicPath('/en'));
+    expect(localizedPath('en', '/')).toBe(toPublicPath('/en'));
   });
 
   it('a canonical URL for an Arabic slug is already in the form the server answers with 200', () => {
-    expect(canonicalUrl(SITE, 'ar', '/news/مقال')).toBe(
-      'https://example.test/ar/news/%D9%85%D9%82%D8%A7%D9%84',
-    );
+    expect(canonicalUrl(SITE, 'ar', '/news/مقال')).toBe(url('/ar/news/%D9%85%D9%82%D8%A7%D9%84'));
   });
 
-  it('builds an absolute canonical without a trailing slash', () => {
-    expect(canonicalUrl(SITE, 'en', '')).toBe('https://example.test/en');
-    expect(canonicalUrl(SITE, 'ar', '/news/x?page=2')).toBe('https://example.test/ar/news/x');
+  it('builds an absolute canonical in the site address style, without the query', () => {
+    expect(canonicalUrl(SITE, 'en', '')).toBe(url('/en'));
+    expect(canonicalUrl(SITE, 'ar', '/news/x?page=2')).toBe(url('/ar/news/x'));
+    expect(canonicalUrl(SITE, 'ar', '/news/x/')).toBe(url('/ar/news/x'));
   });
 
   it('absoluteUrl joins the origin and a path', () => {
@@ -56,9 +58,9 @@ describe('alternateLinks', () => {
     expect(alternateLinks(SITE, '/about')).toEqual([
       ...LOCALES.map((locale) => ({
         hrefLang: LANGUAGES[locale].hreflang,
-        href: `https://example.test/${locale}/about`,
+        href: url(`/${locale}/about`),
       })),
-      { hrefLang: 'x-default', href: `https://example.test/${DEFAULT_LOCALE}/about` },
+      { hrefLang: 'x-default', href: url(`/${DEFAULT_LOCALE}/about`) },
     ]);
   });
 

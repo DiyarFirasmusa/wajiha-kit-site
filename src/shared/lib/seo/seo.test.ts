@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SITE as SITE_CONFIG, siteName } from '@/config/site.config';
+import { SITE, siteName } from '@/config/site.config';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import { LANGUAGES, LOCALES } from '@/shared/lib/i18n/languages';
 import { seo, type HeadParts } from './seo';
 
@@ -24,13 +25,19 @@ describe('seo()', () => {
     const parts = seo(base, env);
     expect(parts.meta[0]).toEqual({ title: `About us | ${siteName('en')}` });
     expect(meta(parts, 'name', 'description')).toBe('A short description.');
-    expect(parts.links).toContainEqual({ rel: 'canonical', href: 'https://example.test/en/about' });
+    expect(parts.links).toContainEqual({
+      rel: 'canonical',
+      href: `https://example.test${toPublicPath('/en/about')}`,
+    });
   });
 
   it('does not repeat the site name on the home page', () => {
-    const parts = seo({ ...base, path: '', title: `${siteName('en')}: a kit` }, env);
-    expect(parts.meta[0]).toEqual({ title: `${siteName('en')}: a kit` });
-    expect(parts.links).toContainEqual({ rel: 'canonical', href: 'https://example.test/en' });
+    const parts = seo({ ...base, path: '', title: `${siteName('en')}: consulting` }, env);
+    expect(parts.meta[0]).toEqual({ title: `${siteName('en')}: consulting` });
+    expect(parts.links).toContainEqual({
+      rel: 'canonical',
+      href: `https://example.test${toPublicPath('/en')}`,
+    });
   });
 
   it('adds hreflang for every language and x-default', () => {
@@ -56,12 +63,27 @@ describe('seo()', () => {
 
   it('uses an absolute share image with its size, and the big card', () => {
     const parts = seo(base, env);
-    expect(meta(parts, 'property', 'og:image')).toBe(
-      `https://example.test${SITE_CONFIG.ogImage.path}`,
-    );
-    expect(meta(parts, 'property', 'og:image:width')).toBe('1200');
-    expect(meta(parts, 'property', 'og:image:height')).toBe('630');
+    expect(meta(parts, 'property', 'og:image')).toBe(`https://example.test${SITE.ogImage.path}`);
+    expect(meta(parts, 'property', 'og:image:width')).toBe(String(SITE.ogImage.width));
+    expect(meta(parts, 'property', 'og:image:height')).toBe(String(SITE.ogImage.height));
     expect(meta(parts, 'name', 'twitter:card')).toBe('summary_large_image');
+  });
+
+  it('takes a per-page share image, one for all languages or one per language', () => {
+    const own = seo({ ...base, image: '/share/about.png' }, env);
+    expect(meta(own, 'property', 'og:image')).toBe('https://example.test/share/about.png');
+    expect(meta(own, 'property', 'og:image:width')).toBe(String(SITE.ogImage.width));
+    const [first, ...rest] = LOCALES;
+    const perLanguage = { [first]: '/share/first.png' };
+    expect(
+      meta(seo({ ...base, locale: first, image: perLanguage }, env), 'property', 'og:image'),
+    ).toBe('https://example.test/share/first.png');
+    for (const locale of rest) {
+      // A language without its own image falls back to the site image.
+      expect(meta(seo({ ...base, locale, image: perLanguage }, env), 'property', 'og:image')).toBe(
+        `https://example.test${SITE.ogImage.path}`,
+      );
+    }
   });
 
   it('is indexable on a production site', () => {

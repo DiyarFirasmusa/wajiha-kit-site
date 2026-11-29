@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import { getFixedT } from '@/shared/lib/i18n/create-i18n';
 import { LOCALES } from '@/shared/lib/i18n/languages';
 import { pageHead } from './page-head';
@@ -16,7 +17,7 @@ describe('pageHead', () => {
       expect(title && 'title' in title ? title.title : '').toContain(t('docs.metaTitle'));
       expect(head.links).toContainEqual({
         rel: 'canonical',
-        href: `https://example.test/${locale}/docs`,
+        href: `https://example.test${toPublicPath(`/${locale}/docs`)}`,
       });
       const breadcrumb = head.scripts.map((script) => script.children).join('');
       expect(breadcrumb).toContain('BreadcrumbList');

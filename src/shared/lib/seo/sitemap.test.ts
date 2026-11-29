@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import { LANGUAGES, LOCALES } from '@/shared/lib/i18n/languages';
 import { buildRobotsTxt, buildSitemapXml, escapeXml } from './sitemap';
 
@@ -12,7 +13,7 @@ describe('buildSitemapXml', () => {
 
   it('lists one URL per language', () => {
     for (const locale of LOCALES) {
-      expect(xml).toContain(`<loc>https://example.test/${locale}/about</loc>`);
+      expect(xml).toContain(`<loc>${SITE}${toPublicPath(`/${locale}/about`)}</loc>`);
     }
   });
 

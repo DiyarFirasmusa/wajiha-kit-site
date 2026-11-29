@@ -12,7 +12,7 @@
   pointer-events: none;
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 4rem 4rem,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 4rem 4rem;
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 4rem 4rem; /* physical-css-ok: the grid lines are the same in both directions */
 }
 
 .chrome-ground::after {
@@ -23,7 +23,7 @@
   transition: opacity 0.4s;
   background:
     linear-gradient(var(--glow) 1px, transparent 1px) 0 0 / 4rem 4rem,
-    linear-gradient(90deg, var(--glow) 1px, transparent 1px) 0 0 / 4rem 4rem;
+    linear-gradient(90deg, var(--glow) 1px, transparent 1px) 0 0 / 4rem 4rem; /* physical-css-ok: the grid lines are the same in both directions */
   /* A mask only reads alpha: any opaque token works as the lit centre. */
   mask-image: radial-gradient(
     13rem circle at var(--px, -50%) var(--py, -50%),
@@ -130,14 +130,22 @@
     inset-inline: 0;
     inset-block-end: 0.45rem;
     block-size: 2px;
-    background-image: linear-gradient(to right, var(--primary), var(--accent));
+    background-image: linear-gradient(
+      to right,
+      var(--primary),
+      var(--accent)
+    ); /* physical-css-ok: mirrored by the [dir=rtl] rule below */
     transform: scaleX(0);
     transform-origin: 0 50%;
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   [dir='rtl'] .chrome-link::after {
-    background-image: linear-gradient(to left, var(--primary), var(--accent));
+    background-image: linear-gradient(
+      to left,
+      var(--primary),
+      var(--accent)
+    ); /* physical-css-ok: the RTL mirror of the rule above */
     transform-origin: 100% 50%;
   }
 
@@ -195,12 +203,22 @@
 /* ---------- Footer ---------- */
 /* Each column title carries a short orange-to-turquoise line under it. */
 .chrome-foot-title {
-  background: linear-gradient(to right, var(--primary), var(--accent)) no-repeat 0 100% / 1.75rem
-    2px;
+  background-image: linear-gradient(
+    to right,
+    var(--primary),
+    var(--accent)
+  ); /* physical-css-ok: RTL below */
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 1.75rem 2px;
 }
 
 [dir='rtl'] .chrome-foot-title {
-  background-image: linear-gradient(to left, var(--primary), var(--accent));
+  background-image: linear-gradient(
+    to left,
+    var(--primary),
+    var(--accent)
+  ); /* physical-css-ok: the RTL mirror of the rule above */
   background-position: 100% 100%;
 }
 

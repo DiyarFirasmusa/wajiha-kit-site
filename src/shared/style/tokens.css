@@ -24,9 +24,9 @@
   --text-faint: light-dark(#5e5a54, #96938d);
   --border: light-dark(#cfc9bf, #2b2a28);
   --input-border: light-dark(#69655e, #96938d);
-  --primary: light-dark(#d97757, #d97757);
-  --primary-hover: light-dark(#e8643a, #f2a183);
-  --on-primary: light-dark(#141413, #141413);
+  --primary: light-dark(#9a4424, #d97757);
+  --primary-hover: light-dark(#7f381d, #f2a183);
+  --on-primary: light-dark(#ffffff, #141413);
   --accent: light-dark(#006c6d, #19abab);
   --accent-soft: light-dark(#d3e6e2, #0b2a2a);
   --amber: light-dark(#9a4424, #f2a183);

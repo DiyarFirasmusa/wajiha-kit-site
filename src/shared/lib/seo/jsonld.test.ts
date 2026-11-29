@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SITE as SITE_CONFIG, siteName } from '@/config/site.config';
+import { SITE as SITE_CONFIG } from '@/config/site.config';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -9,6 +10,8 @@ import {
 } from './jsonld';
 
 const SITE = 'https://example.test';
+/** A page's public URL, from its internal path (/<language>/...), in the site's address style (ADDRESS). */
+const url = (internal: string) => `${SITE}${toPublicPath(internal)}`;
 const BACKSLASH = String.fromCharCode(92);
 
 describe('serializeJsonLd', () => {
@@ -36,13 +39,13 @@ describe('builders', () => {
   it('organization and website use the page language and the language root URL', () => {
     expect(organizationJsonLd(SITE, 'en')).toMatchObject({
       '@type': 'Organization',
-      name: siteName('en'),
-      url: 'https://example.test/en',
+      name: SITE_CONFIG.names.en,
+      url: url('/en'),
     });
     expect(websiteJsonLd(SITE, 'ar')).toMatchObject({
       '@type': 'WebSite',
       inLanguage: 'ar',
-      url: 'https://example.test/ar',
+      url: url('/ar'),
     });
   });
 
@@ -53,8 +56,8 @@ describe('builders', () => {
     ]);
     expect(list['@type']).toBe('BreadcrumbList');
     expect(list['itemListElement']).toEqual([
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://example.test/en' },
-      { '@type': 'ListItem', position: 2, name: 'News', item: 'https://example.test/en/news' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: url('/en') },
+      { '@type': 'ListItem', position: 2, name: 'News', item: url('/en/news') },
     ]);
   });
 
@@ -71,7 +74,7 @@ describe('builders', () => {
       headline: 'Title',
       datePublished: '2026-01-01',
       image: 'https://example.test/images/a.png',
-      mainEntityOfPage: 'https://example.test/en/news/title',
+      mainEntityOfPage: url('/en/news/title'),
     });
   });
 

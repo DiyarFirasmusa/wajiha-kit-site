@@ -21,6 +21,7 @@ import { initHub } from './hub.ts'
 import { initSelect } from './select.ts'
 import { initRoad } from './road.ts'
 import { initAim } from './aim.ts'
+import { initCalm } from './calm.ts'
 
 /**
  * Starts the page's scripts once React has put the page in the document (useSiteScripts in
@@ -51,6 +52,7 @@ export function startSiteScripts(signal: AbortSignal): void {
     ['select', () => initSelect(signal)],
     ['road', () => initRoad(signal)],
     ['aim', () => initAim(signal)],
+    ['calm', () => initCalm(signal)],
   ]
   for (const [name, start] of starters) {
     try {

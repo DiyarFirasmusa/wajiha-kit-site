@@ -1,0 +1,14 @@
+/* NOTHING MOVES WHERE NOBODY LOOKS, AND NOTHING LOOPS FOR NOBODY (client/calm.ts): every animation inside a part
+   that is off screen (data-away), resting after a few quiet seconds (data-rest), or on a page whose tab is in the
+   background (.is-hidden) is paused where it stands, and goes on from there when the visitor comes back. */
+:is([data-away], [data-rest]),
+:is([data-away], [data-rest]) *,
+:is([data-away], [data-rest]) *::before,
+:is([data-away], [data-rest]) *::after,
+:is([data-away], [data-rest])::before,
+:is([data-away], [data-rest])::after,
+html.is-hidden *,
+html.is-hidden *::before,
+html.is-hidden *::after {
+  animation-play-state: paused !important;
+}

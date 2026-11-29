@@ -280,35 +280,31 @@ main.home .fd-mark {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation:
-      hero-shine 5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite,
-      hero-flow 9s linear infinite;
+    /* One animation moves both layers (2026-11-29, performance): the colours drift across the whole 9 s and the bright
+       line sweeps in its first fifth. Animating a registered custom property (--flow) made the browser recompute
+       styles every frame; moving background-position does not. */
+    /* Three sweeps, then the colours rest where they are: repainting the title every frame cost more than anything
+       else in the opening part. */
+    animation: hero-shine 9s linear 1.2s 3;
   }
 
   @keyframes hero-shine {
     0% {
       background-position:
         130% 0,
-        var(--flow, 0%) 0;
+        0% 0;
     }
 
-    35%,
+    20% {
+      background-position:
+        -30% 0,
+        33% 0;
+    }
+
     100% {
       background-position:
         -30% 0,
-        var(--flow, 0%) 0;
-    }
-  }
-
-  @property --flow {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 0%;
-  }
-
-  @keyframes hero-flow {
-    to {
-      --flow: 150%;
+        150% 0;
     }
   }
 }

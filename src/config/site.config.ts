@@ -7,6 +7,8 @@ export const SITE = {
   repository: 'https://github.com/DiyarFirasmusa/wajiha-kit',
   /** The one person the site credits, with his GitHub page (no other contact). */
   author: { name: 'Diyar Firas', url: 'https://github.com/DiyarFirasmusa' },
+  /** The year in the footer's copyright line: a fixed year, so the server and the browser print the same text. */
+  copyrightYear: 2026,
   /** Share image: 1200x630 in /public. Chat apps do not read SVG. */
   ogImage: { path: '/og.jpg', width: 1200, height: 630 },
   /** Browser toolbar colour per scheme: --primary (light) and --bg (dark) in tokens.css; site.config.test.ts checks it. */

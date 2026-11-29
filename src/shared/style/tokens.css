@@ -30,13 +30,28 @@
   --accent: light-dark(#006c6d, #19abab);
   --accent-soft: light-dark(#d3e6e2, #0b2a2a);
   --amber: light-dark(#9a4424, #f2a183);
-  --turquoise-soft: light-dark(#0c8a8a, #57cdcd);
+  --turquoise-soft: light-dark(#00686a, #57cdcd);
   --focus: light-dark(#006c6d, #57cdcd);
   --danger: light-dark(#a8402f, #e0776b);
   --success: light-dark(#006c6d, #19abab);
   --shadow:
     0 1px 2px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.5)),
     0 12px 32px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.45));
+
+  /* The chrome (header, footer, 404 board): the console windows of the identity. In dark they are the live
+     site's console ink; in light they are paper with the same layering (window, darker strip, darker foot). */
+  --console: light-dark(#fbf8f3, #141413);
+  --console-bar: light-dark(#ebe6de, #171716);
+  --console-foot: light-dark(#e3ddd3, #101010);
+  /* Hairlines between parts, a stronger one for edges you press, and the grid under every page. */
+  --line: light-dark(rgb(20 20 19 / 0.14), rgb(241 237 231 / 0.1));
+  --line-strong: light-dark(rgb(20 20 19 / 0.24), rgb(241 237 231 / 0.18));
+  --grid: light-dark(rgb(20 20 19 / 0.07), rgb(241 237 231 / 0.07));
+  /* The grid lit in orange around a mouse pointer, and selected words. */
+  --glow: light-dark(rgb(196 98 58 / 0.3), rgb(232 100 58 / 0.34));
+  --selection: light-dark(rgb(217 119 87 / 0.32), rgb(217 119 87 / 0.38));
+  --float-shadow: 0 18px 40px -24px light-dark(rgb(20 20 19 / 0.35), rgb(0 0 0 / 0.95));
+  --console-shadow: 0 30px 70px -40px light-dark(rgb(20 20 19 / 0.4), rgb(0 0 0 / 0.9));
 }
 
 :root[data-theme='light'] {
@@ -84,7 +99,14 @@
   --color-focus: var(--focus);
   --color-danger: var(--danger);
   --color-success: var(--success);
+  --color-console: var(--console);
+  --color-console-bar: var(--console-bar);
+  --color-console-foot: var(--console-foot);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --shadow-card: var(--shadow);
+  --shadow-float: var(--float-shadow);
+  --shadow-console: var(--console-shadow);
   --font-sans: var(--font-body);
   --font-mono: var(--font-stack-code);
 }

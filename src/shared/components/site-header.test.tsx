@@ -5,13 +5,21 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { skillNames, version } from '@/content/kit/plugin';
 import { createI18n } from '@/shared/lib/i18n/create-i18n';
 import { LANGUAGES, LOCALES, otherLocales, type Locale } from '@/shared/lib/i18n/languages';
 import { SiteHeader } from './site-header';
+
+/** The search landmark (<search>: browsers name it, the test library's role table does not know it yet). */
+function searchArea(): HTMLElement {
+  const area = screen.getByRole('searchbox').closest('search');
+  expect(area).not.toBeNull();
+  return area instanceof HTMLElement ? area : document.body;
+}
 
 /** The header inside a tiny router (one splat page for every path), so its links render as in the app. */
 async function renderHeader(locale: Locale, path = `/${locale}/about`, history: string[] = [path]) {
@@ -121,5 +129,67 @@ describe('SiteHeader', () => {
     await user.click(link);
     expect(document.cookie).toContain('lang=ar');
     document.cookie = 'lang=; max-age=0; path=/';
+  });
+
+  it('on the home page names its parts by number, links them by hash and starts at #install', async () => {
+    await renderHeader('en', '/en');
+    const nav = await screen.findByRole('navigation', { name: 'Main menu' });
+    for (const [index, name] of [
+      'What you can build',
+      'Compare',
+      'Foundation',
+      'How it works',
+    ].entries()) {
+      const link = screen.getByRole('link', { name: `${index + 1}${name}` });
+      expect(nav).toContainElement(link);
+      expect(link.getAttribute('href')).toMatch(/^#[a-z]+$/);
+    }
+    expect(screen.getByRole('link', { name: 'Start the install' })).toHaveAttribute(
+      'href',
+      '#install',
+    );
+    expect(screen.queryByRole('searchbox')).toBeNull();
+  });
+
+  it('on a guide page serves the guide: home, the guide, a search, and the start of the home page', async () => {
+    await renderHeader('en', '/en/skills');
+    expect(await screen.findByRole('searchbox', { name: 'Search the guide' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: 'Start the install' })).toHaveAttribute(
+      'href',
+      '/en#install',
+    );
+    // The brand names the kit and its version, and leads home.
+    expect(screen.getByRole('link', { name: `Wajiha Kit v${version}` })).toHaveAttribute(
+      'href',
+      '/en',
+    );
+  });
+
+  it('the guide search finds a skill by name, links to its page and clears after the visit', async () => {
+    const user = userEvent.setup();
+    const [skill = ''] = skillNames;
+    await renderHeader('en', '/en/skills');
+    const box = await screen.findByRole('searchbox', { name: 'Search the guide' });
+    await user.type(box, skill);
+    const result = within(searchArea()).getByRole('link', {
+      name: new RegExp(`^${skill}`),
+    });
+    expect(result).toHaveAttribute('href', `/en/skills/${skill}`);
+    expect(screen.getByRole('status')).toHaveTextContent(/Pages found: \d+/);
+
+    await user.keyboard('{Escape}');
+    expect(box).toHaveValue('');
+    await user.type(box, 'zzzz-nothing');
+    expect(screen.getByRole('status')).toHaveTextContent('Nothing matches.');
+  });
+
+  it('the search speaks the page language and finds pages by their name in it', async () => {
+    const user = userEvent.setup();
+    await renderHeader('ar', '/ar/skills');
+    const box = await screen.findByRole('searchbox', { name: 'ابحث في الدليل' });
+    await user.type(box, 'الأسئلة');
+    const results = within(searchArea());
+    expect(results.getByRole('link', { name: /^الأسئلة/ })).toHaveAttribute('href', '/ar/questions');
   });
 });

@@ -64,3 +64,41 @@ export function ArrowIcon({ className, ...props }: IconProps) {
     </Icon>
   );
 }
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth="1.6" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z" />
+    </Icon>
+  );
+}
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4.5 4.5" />
+    </Icon>
+  );
+}
+
+/**
+ * The kit's mark: four blocks of a page. The top bar and the bottom block take the text colour, the menu
+ * turquoise and the block you asked for orange. The chrome-mark class lets them move a little on hover.
+ */
+export function KitMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+      className={`chrome-mark fill-text ${className ?? ''}`}
+    >
+      <rect x="4" y="4" width="56" height="12" rx="3" />
+      <rect className="fill-accent" x="46" y="23" width="14" height="37" rx="3" />
+      <rect className="fill-primary" x="4" y="23" width="35" height="17" rx="3" />
+      <rect x="4" y="47" width="35" height="13" rx="3" />
+    </svg>
+  );
+}

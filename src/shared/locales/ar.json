@@ -22,24 +22,64 @@
     "terms": "شروط الاستخدام",
     "main": "القائمة الرئيسية",
     "openMenu": "فتح القائمة",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "builds": "ماذا تبني",
+    "why": "قارن",
+    "foundation": "الأساس",
+    "example": "كيف تعمل",
+    "start": "ابدأ",
+    "startLabel": "ابدأ التثبيت",
+    "startHere": "ابدأ من هنا",
+    "help": "مساعدة",
+    "allPages": "كل صفحات الدليل",
+    "searchLabel": "ابحث في الدليل",
+    "searchHint": "ابحث في الدليل: جدول، عربي، رفع…",
+    "searchEmpty": "لا توجد نتائج.",
+    "searchFound": "صفحات وُجدت: {{number}}",
+    "searchSkill": "مهارة",
+    "searchAgent": "مختص",
+    "searchPage": "صفحة",
+    "version": "v{{version}}",
+    "searchKeys": "Ctrl K",
+    "searchKeysApple": "⌘ K"
   },
   "common": {
-    "skipToContent": "تخطَّ إلى المحتوى",
-    "switchTheme": "تبديل المظهر بين الفاتح والداكن"
+    "skipToContent": "انتقل إلى المحتوى",
+    "switchTheme": "تبديل المظهر بين الفاتح والداكن",
+    "copy": "انسخ",
+    "copied": "نُسخ ✓"
   },
   "footer": {
-    "blurb": "إضافة مجانية لتطبيق Claude: واجهة مرتبة وسريعة لمن يبني بالذكاء الاصطناعي ولمطوري الخادم الخلفي.",
-    "pages": "الصفحات",
-    "madeBy": "من صنع",
-    "source": "الشيفرة على GitHub"
+    "blurb": "إضافة مجانية لتطبيق ⁦Claude⁩. واجهة مرتبة وسريعة لمن يبني بالذكاء الاصطناعي ولمطوري الباك إند.",
+    "pages": "روابط الموقع",
+    "source": "GitHub",
+    "groupStart": "ابدأ",
+    "groupKit": "الإضافة",
+    "groupHelp": "مساعدة",
+    "groupProject": "المشروع",
+    "groupLegal": "قانوني",
+    "startSteps": "ابدأ بخطوتين",
+    "stepByStep": "دليل خطوة بخطوة",
+    "notices": "إشعارات الأطراف الثالثة",
+    "issues": "أبلغ عن مشكلة",
+    "security": "أبلغ عن مشكلة أمنية",
+    "copyright": "© {{year}} <author>{{name}}</author>. الكود منشور برخصة ⁦MIT⁩.",
+    "independent": "مشروع مستقل، لم تصنعه ⁦Anthropic⁩ ولم تزكّه. و⁦Claude⁩ اسم تملكه ⁦Anthropic⁩.",
+    "state": "مجانية · MIT",
+    "branch": "wajiha-kit / main",
+    "version": "Wajiha Kit v{{version}}"
   },
   "error": {
     "notFoundTitle": "الصفحة غير موجودة",
-    "notFoundText": "الرابط الذي فتحته غير صحيح أو أن الصفحة انتقلت. جرّب الصفحة الرئيسية.",
+    "notFoundText": "تحقق من العنوان، أو افتح الدليل.",
     "errorTitle": "حدث خطأ",
     "errorText": "تعذّر عرض هذه الصفحة. حاول مرة ثانية بعد قليل.",
     "retry": "حاول مرة ثانية",
-    "goHome": "العودة إلى الرئيسية"
+    "goHome": "العودة إلى البداية",
+    "notFoundLabel": "غير موجودة",
+    "notFoundNear": "صفحات قريبة",
+    "notFoundNote": "لم يُحفظ شيء ولم يضع شيء: العنوان وحده فارغ.",
+    "notFoundStart": "البداية",
+    "errorLabel": "خطأ"
   }
 }

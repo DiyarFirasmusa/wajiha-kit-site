@@ -22,24 +22,64 @@
     "terms": "Terms of use",
     "main": "Main menu",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "builds": "What you can build",
+    "why": "Compare",
+    "foundation": "Foundation",
+    "example": "How it works",
+    "start": "Start",
+    "startLabel": "Start the install",
+    "startHere": "Start here",
+    "help": "Help",
+    "allPages": "All pages of the guide",
+    "searchLabel": "Search the guide",
+    "searchHint": "Search the guide: table, Arabic, upload…",
+    "searchEmpty": "Nothing matches.",
+    "searchFound": "Pages found: {{number}}",
+    "searchSkill": "Skill",
+    "searchAgent": "Specialist",
+    "searchPage": "Page",
+    "version": "v{{version}}",
+    "searchKeys": "Ctrl K",
+    "searchKeysApple": "⌘ K"
   },
   "common": {
     "skipToContent": "Skip to content",
-    "switchTheme": "Switch between light and dark theme"
+    "switchTheme": "Switch between light and dark theme",
+    "copy": "Copy",
+    "copied": "Copied ✓"
   },
   "footer": {
-    "blurb": "A free kit for the Claude app: a tidy, fast frontend for people who build with AI and for backend developers.",
-    "pages": "Pages",
-    "madeBy": "Made by",
-    "source": "Source on GitHub"
+    "blurb": "A free kit for the Claude app. A tidy, fast frontend for people who build with AI and backend developers.",
+    "pages": "Site links",
+    "source": "GitHub",
+    "groupStart": "Start",
+    "groupKit": "The kit",
+    "groupHelp": "Help",
+    "groupProject": "The project",
+    "groupLegal": "Legal",
+    "startSteps": "Start in two steps",
+    "stepByStep": "Step-by-step guide",
+    "notices": "Third-party licences",
+    "issues": "Report a problem",
+    "security": "Report a security problem",
+    "copyright": "© {{year}} <author>{{name}}</author>. The code is released under the MIT licence.",
+    "independent": "An independent project, not made or endorsed by Anthropic. Claude is a name of Anthropic.",
+    "state": "Free · MIT",
+    "branch": "wajiha-kit / main",
+    "version": "Wajiha Kit v{{version}}"
   },
   "error": {
     "notFoundTitle": "Page not found",
-    "notFoundText": "The link you opened is wrong or the page has moved. Try the home page.",
+    "notFoundText": "Check the address, or open the guide.",
     "errorTitle": "Something went wrong",
     "errorText": "This page could not be shown. Please try again in a moment.",
     "retry": "Try again",
-    "goHome": "Back to the home page"
+    "goHome": "Back to the start",
+    "notFoundLabel": "Not found",
+    "notFoundNear": "Pages near here",
+    "notFoundNote": "Nothing is saved or lost: only this address is empty.",
+    "notFoundStart": "Start",
+    "errorLabel": "Error"
   }
 }

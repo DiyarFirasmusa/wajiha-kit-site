@@ -5,6 +5,9 @@
 @import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import './tokens.css';
+@import './chrome.css';
+@import './home.css';
+@import './guide.css';
 
 /* Never look for class names in build output or reports. .gitignore lists these folders, but when the
    project is not its own git repository Tailwind can still scan them: the server build then picks up
@@ -60,9 +63,15 @@
     outline: none;
   }
 
+  /* Selected words take the identity's orange; code takes turquoise. */
   ::selection {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--selection);
+    color: var(--color-text);
+  }
+
+  code::selection,
+  pre ::selection {
+    background-color: color-mix(in oklab, var(--accent) 40%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

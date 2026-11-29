@@ -1,0 +1,324 @@
+/* The live home page's rules, part 6 of 27: see home.css. */
+@layer components {
+  :where(.home) .path-dot {
+    z-index: 1;
+    background: var(--void, var(--board-main));
+    width: 1.875rem;
+    height: 1.875rem;
+    color: var(--faint);
+    font: 600 0.875rem / 1 var(--latin);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 25.1%, transparent);
+    border-radius: 50%;
+    place-items: center;
+    transition:
+      background-color 0.4s,
+      border-color 0.4s,
+      color 0.4s,
+      scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: grid;
+    position: relative;
+  }
+
+  :where(.home) .path .path-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper-ink);
+  }
+
+  :where(.home) .path .path-stop:nth-child(n + 5) .path-dot {
+    border-color: var(--turq, var(--dark-turq));
+    background: var(--turq, var(--dark-turq));
+  }
+
+  :where(.home) .path-label strong {
+    color: var(--white, var(--paper));
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  :where(.home) .start-split {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    display: grid;
+  }
+
+  :where(.home) .start-side h2 {
+    line-height: 1.15;
+  }
+
+  :where(.home) .start-lead {
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: var(--lead);
+    margin-block: 1rem 2.5rem;
+  }
+
+  :where(.home) .start-line {
+    gap: 2.25rem;
+    margin: 0 0 2.25rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    position: relative;
+  }
+
+  :where(.home) .start-line > li:not(.start-line-track) {
+    padding-inline-start: 3.5rem;
+    position: relative;
+  }
+
+  :where(.home) .start-line-track {
+    background: linear-gradient(180deg, var(--accent), var(--turq, var(--dark-turq)));
+    opacity: 0.85;
+    border-radius: 2px;
+    width: 2px;
+    position: absolute;
+    inset-block: 1rem;
+    inset-inline-start: calc(0.9375rem - 1px);
+    overflow: hidden;
+  }
+
+  :where(.home) .start-line-track i {
+    opacity: 0;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--paper) 94.9%, transparent),
+      transparent
+    );
+    height: 22%;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+
+  :where(.home) .start-line-dot {
+    background: var(--accent);
+    color: var(--paper-ink);
+    width: 1.875rem;
+    height: 1.875rem;
+    font: 600 0.875rem / 1 var(--latin);
+    box-shadow: 0 0 0 5px var(--void, var(--board-main));
+    border-radius: 50%;
+    place-items: center;
+    display: grid;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  :where(.home) .start-line > li:nth-child(4) .start-line-dot {
+    background: var(--turq, var(--dark-turq));
+  }
+
+  :where(.home) .start-line h3 {
+    color: var(--white, var(--paper));
+    font-size: var(--sub);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  :where(.home) .start-line p {
+    max-width: 32rem;
+    color: var(--muted);
+    margin: 0.375rem 0 0;
+    line-height: 1.75;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .start-split[data-alive] .start-line-track i {
+      animation: 3s cubic-bezier(0.45, 0, 0.55, 1) infinite home-line-run;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .start-split[data-alive] .start-line-dot {
+      animation: 3s ease-out infinite home-dot-ring;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .start-split[data-alive] .start-line > li:nth-child(3) .start-line-dot {
+      animation-delay: 1s;
+    }
+
+    :where(.home) .start-split[data-alive] .start-line > li:nth-child(4) .start-line-dot {
+      animation-delay: 2s;
+    }
+  }
+
+  :where(.home) .start-window {
+    position: relative;
+  }
+
+  :where(.home) .start-window:before {
+    content: '';
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--dark-accent) 20%, transparent),
+      transparent
+    );
+    position: absolute;
+    inset: -8% -6%;
+  }
+
+  :where(.home) .start-body {
+    gap: 1rem;
+    padding: 1.25rem;
+    display: grid;
+  }
+
+  :where(.home) .start-folder {
+    font: 500 0.8125rem / 1.6 var(--code);
+    background: color-mix(in srgb, var(--dark-turq) 7.8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dark-turq) 40%, transparent);
+    border-radius: 999px;
+    justify-self: start;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    display: inline-flex;
+  }
+
+  :where(.home) .start-folder-icon {
+    color: var(--turq, var(--dark-turq));
+  }
+
+  :where(.home) .start-window .start-message {
+    gap: 0.75rem;
+    padding: 1rem 1rem 0.75rem;
+    display: grid;
+  }
+
+  :where(.home) .start-window .start-text {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  :where(.home) .start-window .start-message .chat-send {
+    position: static;
+  }
+
+  @media (max-width: 1100px) {
+    :where(.home) .path {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 2.5rem;
+    }
+
+    :where(.home) .path:before,
+    :where(.home) .path:after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    :where(.home) .start-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where(.home) .show-picture {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 620px) {
+    :where(.home) .path {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    :where(.home) .path-stop {
+      text-align: start;
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      place-items: start stretch;
+      gap: 1rem;
+    }
+
+    :where(.home) .path-picture {
+      height: 7.5rem;
+      padding: 0.5rem;
+      font-size: 0.625rem;
+    }
+
+    :where(.home) .path-picture > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    :where(.home) .path-label {
+      justify-items: start;
+    }
+
+    :where(.home) .path-label p {
+      max-width: none;
+    }
+
+    :where(.home) .show-tabs {
+      width: auto;
+    }
+
+    :where(.home) .show-tabs button {
+      flex: 1;
+      justify-content: center;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .builds.is-live .show-panel:not([data-hidden]) .show-words > * {
+      animation: 0.55s cubic-bezier(0.16, 1, 0.3, 1) both home-show-in;
+    }
+
+    :where(.home) .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+
+    :where(.home) .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
+    :where(.home) .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(4) {
+      animation-delay: 0.18s;
+    }
+
+    :where(.home) .builds.is-live .show-panel:not([data-hidden]) .browser {
+      animation: 0.7s cubic-bezier(0.16, 1, 0.3, 1) both home-show-window;
+    }
+  }
+
+  :where(.home) .path-label p {
+    max-width: 16rem;
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .home > section {
+    background: 0 0;
+    border-block-start: 0;
+  }
+
+  :where(.home) .show-panel {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  :where(.home) .show-picture {
+    justify-self: end;
+    width: 95%;
+  }
+
+  @media (max-width: 900px) {
+    :where(.home) .show-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where(.home) .show-picture {
+      justify-self: center;
+      width: 92%;
+    }
+  }
+}

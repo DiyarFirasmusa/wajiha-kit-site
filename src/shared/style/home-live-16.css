@@ -1,0 +1,286 @@
+/* The live home page's rules, part 16 of 27: see home.css. */
+@layer components {
+  @media (min-width: 961px) {
+    :where(.home) .path-picture.pp {
+      block-size: 17rem;
+    }
+
+    .home .path .path-picture.pp.pp:before,
+    .home .path .path-picture.pp.pp:after {
+      content: none;
+      display: none;
+    }
+
+    .home .path .path-picture.pp {
+      place-content: stretch flex-start;
+      padding-block-start: 0;
+    }
+
+    .home .path .path-picture.pp > .pp-body {
+      flex: 1;
+    }
+
+    .home .path .path-stop[data-scroll] {
+      transform: none;
+    }
+
+    :where(.home) .path-picture.pp > .wj-head {
+      border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+      border-radius: 0;
+      flex: none;
+    }
+
+    :where(.home) .path-picture.pp > .pp-body {
+      zoom: 1.3;
+    }
+
+    :where(.home) .path-wave {
+      z-index: 0;
+    }
+
+    .home .path .path-picture.pp > .wj-head {
+      min-block-size: 0;
+      margin: 0;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .home .path .path-picture.pp > .wj-head :is(.wj-clock, .wj-line) {
+      display: none;
+    }
+
+    :where(.home) .road-start {
+      fill: var(--dark-accent);
+      stroke: var(--board-main);
+      stroke-width: 3px;
+      transform-box: fill-box;
+      transform-origin: 50%;
+    }
+
+    :where(.home) .path-stop:nth-child(n + 6) {
+      row-gap: 2.5rem;
+    }
+
+    :where(.home) .road-walker {
+      fill: var(--dark-ivory);
+      stroke: var(--board-main);
+      stroke-width: 1.5px;
+      offset-rotate: auto;
+      offset-distance: 0%;
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 961px) {
+    @media (prefers-reduced-motion: no-preference) {
+      :where(.home) .path[data-alive][data-drawn] .road-walker {
+        animation: 8s cubic-bezier(0.45, 0, 0.55, 1) 2.8s infinite home-road-walk;
+        animation-play-state: var(--play, running);
+      }
+
+      :where(.home) .path[data-alive] .road-start {
+        animation: 6s 2.8s infinite home-road-start;
+        animation-play-state: var(--play, running);
+      }
+    }
+  }
+
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    :where(.home) .path .road-ink.is-one,
+    :where(.home) .path .road-ink.is-one {
+      stroke-dashoffset: 1px;
+      transition: none;
+    }
+
+    :where(.home) .path .road-head,
+    :where(.home) .path .road-head {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    :where(.home) .path .road-head[data-reached] {
+      opacity: 1;
+    }
+
+    :where(.home) .path .path-dot {
+      transition:
+        scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+        opacity 0.3s,
+        box-shadow 0.4s;
+    }
+
+    :where(.home) .path .path-dot:not([data-reached]) {
+      opacity: 0.45;
+      scale: 0.85;
+    }
+
+    :where(.home) .path .path-dot[data-reached] {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--dark-ivory) 5.9%, transparent);
+    }
+  }
+
+  :where(.home) .sw-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    display: flex;
+  }
+
+  :where(.home) .sw-head .start-folder {
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  :where(.home) .sw-branch {
+    color: var(--dark-faint);
+    font: 500 0.75rem var(--code);
+  }
+
+  html[data-theme='light'] :where(.home) :is(.chat, .browser, .ba, .path-picture) {
+    color-scheme: dark;
+    --white: var(--paper);
+    --void: var(--board-main);
+    --raised: color-mix(in srgb, var(--dark-turq) 2%, var(--board-main));
+    --ivory: var(--dark-ivory);
+    --muted: var(--dark-muted);
+    --faint: var(--dark-faint);
+    --line: color-mix(in srgb, var(--dark-ivory) 18%, transparent);
+    --accent: var(--dark-accent);
+    --accent-soft: color-mix(in srgb, var(--dark-accent) 16.1%, transparent);
+    --amber: var(--dark-amber);
+    --sand: var(--sand);
+    --teal: var(--dark-ivory);
+    --turq: var(--dark-turq);
+    --turq-soft: color-mix(in srgb, var(--dark-turq) 16.1%, transparent);
+    color: var(--ivory);
+  }
+
+  html[data-theme='light'] :where(.home) .hero h1 span:last-child {
+    color: var(--accent);
+    background: 0 0;
+  }
+
+  html[data-theme='light'] :where(.home) .show-tabs {
+    background: var(--paper-bar);
+    border-color: color-mix(in srgb, var(--paper-ink) 14.1%, transparent);
+  }
+
+  html[data-theme='light'] :where(.home) .show-tabs button {
+    color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-ivory) 89%, var(--dark-accent)) 27%,
+      var(--paper-ink)
+    );
+  }
+
+  html[data-theme='light'] :where(.home) .show-tabs button[aria-selected='true'] {
+    color: var(--paper-ink);
+  }
+
+  :where(.home) .hero-copy:before,
+  :where(.home) .section-head:before,
+  :where(.home) .start-side:before,
+  :where(.home) #builds:before,
+  :where(.home) #example:before,
+  :where(.home) #install:before,
+  :where(.home) #why:before,
+  :where(.home) .hero:before,
+  :where(.home) .hero-side:before {
+    content: none;
+  }
+
+  :where(.home) .example,
+  :where(.home) .get-it,
+  :where(.home) .builds,
+  .home .example,
+  .home .get-it {
+    background: 0 0;
+  }
+
+  :where(.home) .hero-start,
+  :where(.home) .hero-audience a,
+  :where(.home) .start-copy,
+  :where(.home) .ce-open,
+  :where(.home) .show-tabs button,
+  :where(.home) .hero-phone a {
+    border-radius: 0.5rem;
+  }
+
+  :where(.home) .show-tabs {
+    border-radius: 0.75rem;
+  }
+
+  :where(.home) .chat,
+  :where(.home) .browser,
+  :where(.home) .path-picture {
+    border-radius: 1rem;
+  }
+
+  :where(.home) .start-line-dot,
+  :where(.home) .path-dot {
+    border-radius: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) [data-tilt] {
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    :where(.home) :is(.hero-start, .start-copy, .show-tabs button, .hero-audience a, .top-install) {
+      transition:
+        translate 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.3),
+        scale 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.3),
+        background-color 0.25s,
+        color 0.25s,
+        border-color 0.25s;
+    }
+
+    :where(.home) :is(.hero-start, .start-copy, .hero-audience a):hover {
+      translate: 0 -2px;
+    }
+
+    :where(.home)
+      :is(.hero-start, .start-copy, .show-tabs button, .hero-audience a, .top-install):active {
+      scale: 0.95;
+    }
+
+    :where(.home) .path-stop .path-picture {
+      transition:
+        translate 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+        border-color 0.3s,
+        box-shadow 0.3s;
+    }
+
+    :where(.home) .path-stop:hover .path-picture {
+      border-color: color-mix(in srgb, var(--dark-accent) 50.2%, transparent);
+      translate: 0 -6px;
+      box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
+    }
+
+    :where(.home) .path-stop:hover .path-dot {
+      scale: 1.12;
+    }
+
+    :where(.home) .path-dot {
+      transition: scale 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.4);
+    }
+  }
+
+  :where(.home) .show-picture,
+  :where(.home) .start-stage {
+    position: relative;
+  }
+
+  :where(.home) .start-stage {
+    inline-size: min(100%, 56rem);
+  }
+
+  :where(.home) .start-stage .start-window {
+    inline-size: 100%;
+  }
+
+  :where(.home) .float-card {
+    display: none;
+  }
+}

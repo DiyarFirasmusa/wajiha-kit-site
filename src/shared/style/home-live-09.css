@@ -1,0 +1,277 @@
+/* The live home page's rules, part 9 of 27: see home.css. */
+@layer components {
+  :where(.home) #builds {
+    --sec: var(--dark-ivory);
+  }
+
+  :where(.home) #example {
+    --sec: var(--dark-accent);
+  }
+
+  :where(.home) #why {
+    --sec: var(--dark-turq);
+  }
+
+  :where(.home) #install {
+    --sec: var(--dark-ivory);
+  }
+
+  :where(.home) #builds,
+  :where(.home) #example,
+  :where(.home) #why,
+  :where(.home) #install {
+    position: relative;
+  }
+
+  :where(.home) #builds:before,
+  :where(.home) #example:before,
+  :where(.home) #why:before,
+  :where(.home) #install:before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--sec) 11%, transparent),
+      transparent
+    );
+    pointer-events: none;
+    width: min(52rem, 90vw);
+    height: 26rem;
+    position: absolute;
+    inset-block-start: -2rem;
+    inset-inline-start: -8rem;
+  }
+
+  :where(.home) #example .eyebrow-count,
+  :where(.home) #why .eyebrow-count {
+    color: var(--sec);
+  }
+
+  :where(.home) .hero-audience {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+
+  :where(.home) .hero-audience a {
+    min-height: 2.75rem;
+    color: var(--ivory);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 22%, transparent);
+    border-radius: 999px;
+    align-items: center;
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  :where(.home) .hero-audience a:hover {
+    border-color: var(--turq);
+    color: var(--turq);
+  }
+
+  :lang(ar) :where(.home) .hero-audience a {
+    font-size: 1rem;
+  }
+
+  :where(.home) .hero-copy:before,
+  :where(.home) .section-head:before,
+  :where(.home) .start-side:before {
+    content: '';
+    background: var(--thread);
+    border-radius: 2px;
+    width: 3rem;
+    height: 4px;
+    margin-block-end: 1.25rem;
+    display: block;
+  }
+
+  :where(.home) .eyebrow svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  :where(.home) .eyebrow-count {
+    color: var(--sec, var(--turq));
+    font-weight: 600;
+  }
+
+  :where(.home) .section-head p.eyebrow,
+  :where(.home) .start-side p.eyebrow {
+    max-width: none;
+    color: var(--muted);
+    font-family: var(--code);
+    margin-block: 0 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  :lang(ar) :where(.home) .section-head p.eyebrow,
+  :lang(ar) :where(.home) .start-side p.eyebrow {
+    font-family: var(--type);
+    font-size: 0.9375rem;
+  }
+
+  :where(.home) .hero-start,
+  :where(.home) .start-copy,
+  :where(.home) .show-tabs button[aria-selected='true'] {
+    color: var(--paper-ink);
+  }
+
+  :where(.home) .hero h1 span:last-child,
+  :where(.home) .section-head h2 {
+    margin-block-end: -0.3em;
+    padding-block: 0.08em 0.3em;
+  }
+
+  [dir='rtl'] :where(.home) .is-broken .dash-button {
+    translate: -2em 0.4em;
+  }
+
+  :lang(ar) :where(.home) .eyebrow,
+  :lang(ar) :where(.home) .section-head p.eyebrow,
+  :lang(ar) :where(.home) .start-side p.eyebrow {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  :where(.home) .hero-actions a {
+    align-items: center;
+    min-height: 2.75rem;
+    display: inline-flex;
+  }
+
+  @media (max-width: 620px) {
+    :lang(ar) :where(.home) .path-picture {
+      font-size: 0.75rem;
+    }
+
+    :where(.home) .eyebrow svg {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    :where(.home) #builds:before,
+    :where(.home) #example:before,
+    :where(.home) #why:before,
+    :where(.home) #install:before {
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--sec) 18%, transparent),
+        transparent
+      );
+    }
+  }
+
+  :where(.home) .hero-copy:before,
+  :where(.home) .section-head:before,
+  :where(.home) .start-side:before {
+    border-radius: 3px;
+    width: 4.5rem;
+    height: 5px;
+  }
+
+  :where(.home) #builds,
+  :where(.home) #install {
+    --sec: var(--dark-accent);
+  }
+
+  :where(.home) .hero-copy .eyebrow {
+    margin-block-end: 1rem;
+  }
+
+  :where(.home) .hero-audience {
+    align-items: center;
+  }
+
+  :where(.home) .hero-phone {
+    color: var(--ivory);
+    background: color-mix(in srgb, var(--dark-turq) 7.8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
+    border-radius: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9375rem;
+    display: none;
+  }
+
+  :where(.home) .hero-phone button {
+    border: 1px solid var(--turq);
+    min-height: 2.75rem;
+    color: var(--turq);
+    font: inherit;
+    cursor: pointer;
+    background: 0 0;
+    border-radius: 999px;
+    padding-inline: 1.1rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    :where(.home) .hero-phone {
+      display: flex;
+    }
+  }
+
+  :where(.home) .hero-copy .eyebrow svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  :where(.home) .hero-copy .eyebrow-count {
+    display: none;
+  }
+
+  :where(.home) .builds,
+  .home .example,
+  .home .get-it {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  :where(.home) #builds:before,
+  :where(.home) #example:before,
+  :where(.home) #why:before,
+  :where(.home) #install:before {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--sec) 24%, transparent),
+      transparent
+    );
+  }
+
+  :where(.home) .hero-phone {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  :where(.home) .hero-phone strong {
+    font-size: 1.0625rem;
+  }
+
+  :where(.home) .hero-phone button {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper-ink);
+    margin-block-start: 0.5rem;
+  }
+
+  :where(.home) .hero-phone a {
+    color: var(--ivory);
+    padding-block: 0.6rem;
+  }
+
+  @media (max-width: 768px) {
+    :where(.home) .hero-actions .hero-start {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: 0 0;
+    }
+  }
+}

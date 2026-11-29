@@ -1,0 +1,322 @@
+/* The live home page's rules, part 13 of 27: see home.css. */
+@layer components {
+  :where(.home) .sp-caret {
+    background: var(--dark-turq);
+    grid-area: 1/2;
+    align-self: center;
+    block-size: 1.1em;
+    inline-size: 1px;
+    margin-inline-start: 0.1em;
+  }
+
+  :where(.home) .sp-switch {
+    color: var(--dark-muted);
+    align-items: center;
+    gap: 0.6em;
+    display: inline-flex;
+  }
+
+  :where(.home) .sp-switch i {
+    background: var(--dark-turq);
+    border-radius: 1em;
+    block-size: 1.2em;
+    inline-size: 2.2em;
+    position: relative;
+  }
+
+  :where(.home) .sp-switch i:after {
+    content: '';
+    background: var(--dark-ivory);
+    border-radius: 50%;
+    inline-size: 0.9em;
+    position: absolute;
+    inset-block: 0.15em;
+    inset-inline-end: 0.15em;
+  }
+
+  :where(.home) .sp-save {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+    border-radius: 0.5em;
+    justify-self: start;
+    padding: 0.5em 1.2em;
+    font-weight: 600;
+    display: grid;
+  }
+
+  :where(.home) .sp-save > span {
+    grid-area: 1/1;
+  }
+
+  :where(.home) .sp-save-done {
+    visibility: hidden;
+  }
+
+  :where(.home) .sp-sync {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--turq-deep) 8%, var(--board-ink));
+    border: 1px solid color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
+    border-radius: 0.5em;
+    padding: 0.4em 0.9em;
+    position: absolute;
+    inset-block-end: 1em;
+    inset-inline-start: 50%;
+    translate: -50%;
+  }
+
+  [dir='rtl'] :where(.home) .sp-sync {
+    translate: 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .show-panel:not([data-hidden]) :is(.sp-product, .sp-kpis span, .sp-row) {
+      animation: 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) both home-sp-up;
+      animation-delay: calc(var(--i, 0) * 0.1s + 0.1s);
+    }
+
+    :where(.home) .show-panel:not([data-hidden]) .sp-bars i {
+      animation: 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.1) both home-sp-grow;
+      animation-delay: calc(var(--i, 0) * 70ms + 0.3s);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-cursor {
+      animation: 6s ease-in-out infinite home-sp-cursor;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-product:first-child .sp-add {
+      animation: 6s infinite home-sp-press;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-toast {
+      animation: 6s infinite home-sp-toast;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-cart b {
+      animation: 6s infinite home-sp-bump;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-bars span:last-child i {
+      animation:
+        0.8s cubic-bezier(0.2, 0.9, 0.25, 1.1) 0.72s both home-sp-grow,
+        3s ease-in-out 1.6s infinite home-sp-breathe;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .is-fullstack .sp-old {
+      animation: 7s step-end infinite home-sp-old;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .is-fullstack .sp-input .sp-new {
+      animation: 7s step-end infinite home-sp-new-input;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home)
+      .show[data-alive]
+      .show-panel:not([data-hidden])
+      .is-fullstack
+      .sp-product
+      .sp-new {
+      animation: 7s step-end infinite home-sp-new-site;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home)
+      .show[data-alive]
+      .show-panel:not([data-hidden])
+      .is-fullstack
+      .sp-product.is-edited
+      .sp-old {
+      animation: 7s step-end infinite home-sp-old-site;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-save-idle {
+      animation: 7s step-end infinite home-sp-idle;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-save-done {
+      animation: 7s step-end infinite home-sp-done;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-save {
+      animation: 7s infinite home-sp-save;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-product.is-edited {
+      animation: 7s infinite home-sp-flash;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-sync {
+      animation: 7s infinite home-sp-sync;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .show[data-alive] .show-panel:not([data-hidden]) .sp-caret {
+      animation: 1s step-end infinite home-sp-blink;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  :where(.home) .sp.is-fullstack .sp-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(.home) .sp.is-fullstack .sp-hero-picture,
+  :where(.home) .sp.is-fullstack .sp-buttons,
+  :where(.home) .sp.is-fullstack .sp-sub {
+    display: none;
+  }
+
+  :where(.home) .sp.is-fullstack .sp-headline {
+    font-size: 1.5em;
+  }
+
+  :where(.home) .sp-area {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 14.1%, transparent);
+    border-radius: 0.5em;
+    gap: 0.45em;
+    padding: 0.7em 0.75em;
+    display: grid;
+  }
+
+  :where(.home) .sp-area i {
+    background: color-mix(in srgb, var(--dark-ivory) 18%, transparent);
+    border-radius: 0.2em;
+    block-size: 0.45em;
+  }
+
+  :where(.home) .sp-area i:nth-child(2) {
+    inline-size: 85%;
+  }
+
+  :where(.home) .sp-area i:nth-child(3) {
+    inline-size: 55%;
+  }
+
+  :where(.home) .sp-thumbs {
+    gap: 0.5em;
+    display: flex;
+  }
+
+  :where(.home) .sp-thumbs i,
+  :where(.home) .sp-thumbs b {
+    aspect-ratio: 1;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--dark-accent) 74.9%, transparent),
+      color-mix(in srgb, var(--dark-amber) 25.1%, transparent)
+    );
+    border-radius: 0.45em;
+    inline-size: 3em;
+  }
+
+  :where(.home) .sp-thumbs i:nth-child(2) {
+    background: linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-ivory) 81%, var(--dark-accent)) 27%,
+        var(--k-agent)
+      ),
+      color-mix(in srgb, var(--dark-turq) 40%, transparent)
+    );
+  }
+
+  :where(.home) .sp-thumbs b {
+    color: var(--dark-faint);
+    background: 0 0;
+    border: 1px dashed color-mix(in srgb, var(--dark-ivory) 30.2%, transparent);
+    place-items: center;
+    font-weight: 400;
+    display: grid;
+  }
+
+  :where(.home) .show-gets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  :where(.home) .show-gets li {
+    background: color-mix(in srgb, var(--dark-ivory) 3.1%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.15rem 0.7rem;
+    padding: 0.85rem 0.9rem;
+    transition:
+      border-color 0.3s,
+      background-color 0.3s,
+      translate 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+    display: grid;
+  }
+
+  :where(.home) .show-gets li:hover {
+    background: color-mix(in srgb, var(--dark-accent) 5.9%, transparent);
+    border-color: color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
+    translate: 0 -2px;
+  }
+
+  :where(.home) .show-gets i {
+    color: var(--dark-amber);
+    background: color-mix(in srgb, var(--dark-accent) 14.1%, transparent);
+    border-radius: 0.5rem;
+    grid-row: span 2;
+    place-items: center;
+    block-size: 2rem;
+    inline-size: 2rem;
+    font-size: 0.95rem;
+    font-style: normal;
+    display: grid;
+  }
+
+  :where(.home) .show-gets li:nth-child(2n) i {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    background: color-mix(in srgb, var(--dark-turq) 14.1%, transparent);
+  }
+
+  :where(.home) .show-gets b {
+    color: var(--dark-ivory);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  :where(.home) .show-gets span {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  :where(.home) .sp-hero-picture {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .show-panel:not([data-hidden]) .show-gets li {
+      animation: 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) both home-sp-up;
+      animation-delay: calc(var(--n, 0) * 80ms + 0.25s);
+    }
+  }
+
+  @media (max-width: 560px) {
+    :where(.home) .show-gets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

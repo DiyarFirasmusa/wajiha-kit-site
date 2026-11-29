@@ -1,8 +1,25 @@
 node_modules/
+.output/
+.nitro/
+.tanstack/
 dist/
-.astro/
-.kit/
-.vercel/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
 
-# logo and colour explorations the identity moved past (local only)
-brand/archive/
+# Environment files: only .env.example is committed.
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+
+# The kit, fetched before dev and build, and the facts read from it.
+.kit/
+src/site/generated/
+
+# Vercel's build output (made when the build runs with VERCEL=1).
+.vercel/

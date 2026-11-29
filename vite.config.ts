@@ -8,6 +8,14 @@ import { STATIC_FILE_HEADERS, STATIC_IMAGE_HEADERS } from './src/shared/server/s
 
 export const DEV_PORT = 5190;
 
+// On Vercel the build knows where it goes: the live address, and search engines only for the production deployment
+// (a preview of a branch is never indexed). Values set in the Vercel project still win.
+if (process.env['VERCEL']) {
+  process.env['VITE_SITE_URL'] ??= 'https://www.wajihakit.com';
+  process.env['VITE_ALLOW_INDEXING'] ??=
+    process.env['VERCEL_ENV'] === 'production' ? 'true' : 'false';
+}
+
 export default defineConfig(({ command, mode }) => {
   // Fail the build, not the first visitor: every value is checked before anything is bundled.
   const env = loadEnv(mode, process.cwd(), '');
@@ -38,6 +46,8 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       tanstackStart(),
       nitro({
+        // On Vercel the server runs on Node 24, the version in .nvmrc (not the build machine's).
+        vercel: { functions: { runtime: 'nodejs24.x' } },
         // Ship .br and .gz copies of the built files; the server picks one from Accept-Encoding.
         compressPublicAssets: true,
         // Checks the runtime environment once at server start (see the file).

@@ -91,7 +91,7 @@ describe('SiteHeader', () => {
     const user = userEvent.setup();
     await renderHeader('en');
     await user.click(await screen.findByRole('button', { name: 'Open menu' }));
-    await user.click(screen.getByRole('link', { name: 'Contact' }));
+    await user.click(screen.getByRole('link', { name: 'Questions' }));
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
       'aria-expanded',
       'false',

@@ -30,26 +30,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
-        <div>
-          <p className="font-bold">{t('footer.contactTitle')}</p>
-          <ul className="text-muted mt-2 space-y-1 text-sm">
-            <li>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="hover:text-text inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                {SITE.email}
-              </a>
-            </li>
-            <li dir="ltr" className="text-start">
-              {SITE.phone}
-            </li>
-            <li>{t('footer.address')}</li>
-          </ul>
-        </div>
       </Container>
       <Container className="border-border text-muted mt-8 border-t pt-6 text-sm">
-        {t('footer.rights')}
+        {t('footer.madeBy')}{' '}
+        <a href={SITE.author.url} className="hover:text-text underline underline-offset-4">
+          {SITE.author.name}
+        </a>
+        {' · '}
+        <a href={SITE.repository} className="hover:text-text underline underline-offset-4">
+          {t('footer.source')}
+        </a>
       </Container>
     </footer>
   );

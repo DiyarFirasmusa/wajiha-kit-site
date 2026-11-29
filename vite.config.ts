@@ -3,10 +3,18 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { nitro } from 'nitro/vite';
 import { defineConfig, loadEnv } from 'vite';
-import { validateEnv, validateProductionEnv, WEBHOOK_REQUIRED } from './src/shared/env/schema.ts';
+import { validateEnv, validateProductionEnv } from './src/shared/env/schema.ts';
 import { STATIC_FILE_HEADERS, STATIC_IMAGE_HEADERS } from './src/shared/server/security-headers.ts';
 
 export const DEV_PORT = 5190;
+
+// On Vercel the build knows where it goes: the live address, and search engines only for the production deployment
+// (a preview of a branch is never indexed). Values set in the Vercel project still win.
+if (process.env['VERCEL']) {
+  process.env['VITE_SITE_URL'] ??= 'https://www.wajihakit.com';
+  process.env['VITE_ALLOW_INDEXING'] ??=
+    process.env['VERCEL_ENV'] === 'production' ? 'true' : 'false';
+}
 
 export default defineConfig(({ command, mode }) => {
   // Fail the build, not the first visitor: every value is checked before anything is bundled.
@@ -25,11 +33,6 @@ export default defineConfig(({ command, mode }) => {
       );
       process.exit(1);
     }
-    if (result.ok && result.value.VITE_ALLOW_INDEXING && !result.value.CONTACT_WEBHOOK_URL) {
-      console.warn(
-        `\nNote: ${WEBHOOK_REQUIRED}. Set it where the server runs, or the server will refuse to start.\n`,
-      );
-    }
   }
 
   return {
@@ -43,6 +46,8 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       tanstackStart(),
       nitro({
+        // On Vercel the server runs on Node 24, the version in .nvmrc (not the build machine's).
+        vercel: { functions: { runtime: 'nodejs24.x' } },
         // Ship .br and .gz copies of the built files; the server picks one from Accept-Encoding.
         compressPublicAssets: true,
         // Checks the runtime environment once at server start (see the file).

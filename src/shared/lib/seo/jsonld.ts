@@ -25,7 +25,7 @@ export function organizationJsonLd(siteUrl: string, locale: Locale): JsonLd {
     '@type': 'Organization',
     name: siteName(locale),
     url: canonicalUrl(siteUrl, locale, ''),
-    email: SITE.email,
+    sameAs: [SITE.repository, SITE.author.url],
     logo: absoluteUrl(siteUrl, '/favicon.svg'),
   };
 }

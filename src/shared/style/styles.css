@@ -1,5 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/cairo/wght.css';
+@import '@fontsource-variable/familjen-grotesk/index.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 @import './tokens.css';
 
 /* Never look for class names in build output or reports. .gitignore lists these folders, but when the

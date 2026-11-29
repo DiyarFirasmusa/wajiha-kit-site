@@ -28,7 +28,6 @@ export const publicEnvSchema = z.object({
 /** Server-only values: read only inside *.server.ts files or server functions. */
 export const serverEnvSchema = z.object({
   CSP_MODE: z.preprocess(emptyToUndefined, z.enum(['enforce', 'report-only']).default('enforce')),
-  CONTACT_WEBHOOK_URL: z.preprocess(emptyToUndefined, z.url().optional()),
 });
 
 export const envSchema = publicEnvSchema.extend(serverEnvSchema.shape);
@@ -62,22 +61,10 @@ export function validateProductionEnv(raw: RawEnv): string[] {
   return problems;
 }
 
-export const WEBHOOK_REQUIRED =
-  'CONTACT_WEBHOOK_URL: required on the real site (VITE_ALLOW_INDEXING=true), otherwise contact messages would be lost';
-
-/**
- * Checks the values the server reads when it runs (they can differ from the build machine, for example in
- * Docker). The real site (indexing on) must have somewhere to deliver contact messages: demo mode, which
- * accepts and discards them, is only for local work and staging copies.
- */
-export function validateServerEnv(raw: RawEnv, options: { productionSite: boolean }): string[] {
+/** Checks the values the server reads when it runs (they can differ from the build machine, for example in Docker). */
+export function validateServerEnv(raw: RawEnv): string[] {
   const parsed = serverEnvSchema.safeParse(raw);
-  if (!parsed.success) {
-    return problemsOf(parsed.error);
-  }
-  return options.productionSite && parsed.data.CONTACT_WEBHOOK_URL === undefined
-    ? [WEBHOOK_REQUIRED]
-    : [];
+  return parsed.success ? [] : problemsOf(parsed.error);
 }
 
 export const ENV_KEYS: string[] = Object.keys(envSchema.shape);

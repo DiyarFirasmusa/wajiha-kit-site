@@ -7,26 +7,26 @@ describe('pageHead', () => {
   it('builds title, description, canonical and a Home > page breadcrumb from the NAV entry', () => {
     for (const locale of LOCALES) {
       const t = getFixedT(locale);
-      const head = pageHead(locale, '/$locale/about');
+      const head = pageHead(locale, '/$locale/docs');
       expect(head.meta).toContainEqual({
         name: 'description',
-        content: t('about.metaDescription'),
+        content: t('docs.metaDescription'),
       });
       const title = head.meta.find((entry) => 'title' in entry);
-      expect(title && 'title' in title ? title.title : '').toContain(t('about.metaTitle'));
+      expect(title && 'title' in title ? title.title : '').toContain(t('docs.metaTitle'));
       expect(head.links).toContainEqual({
         rel: 'canonical',
-        href: `https://example.test/${locale}/about`,
+        href: `https://example.test/${locale}/docs`,
       });
       const breadcrumb = head.scripts.map((script) => script.children).join('');
       expect(breadcrumb).toContain('BreadcrumbList');
       expect(breadcrumb).toContain(t('nav.home'));
-      expect(breadcrumb).toContain(t('nav.about'));
+      expect(breadcrumb).toContain(t('nav.docs'));
     }
   });
 
   it('the other plain pages get a head too', () => {
-    for (const to of ['/$locale/services', '/$locale/news', '/$locale/contact'] as const) {
+    for (const to of ['/$locale/modes', '/$locale/skills', '/$locale/questions'] as const) {
       expect(pageHead('en', to).meta.length).toBeGreaterThan(5);
     }
   });

@@ -1,26 +1,38 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About",
-    "services": "Services",
-    "news": "News",
-    "contact": "Contact",
+    "docs": "Guide",
+    "modes": "Ways of working",
+    "changelog": "Changelog",
+    "guide": "What is it?",
+    "getStarted": "Get started",
+    "skills": "Skills",
+    "agents": "Specialists",
+    "features": "Everything it does",
+    "projectTypes": "What can I build?",
+    "rules": "Rules",
+    "checks": "Safety checks",
+    "configuration": "Settings",
+    "refactor": "Fix an old project",
+    "examples": "What can I say?",
+    "questions": "Questions",
+    "developers": "For developers",
+    "licence": "Rights and licence",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
     "main": "Main menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
   "common": {
     "skipToContent": "Skip to content",
-    "switchTheme": "Switch between light and dark theme",
-    "readMore": "Read more",
-    "viewAll": "View all"
+    "switchTheme": "Switch between light and dark theme"
   },
   "footer": {
-    "blurb": "A fictional company offering consulting, training and support for small businesses. This site is a demo.",
+    "blurb": "A free kit for the Claude app: a tidy, fast frontend for people who build with AI and for backend developers.",
     "pages": "Pages",
-    "contactTitle": "Contact",
-    "rights": "All rights reserved. Demo content.",
-    "address": "Baghdad, Iraq (sample address)"
+    "madeBy": "Made by",
+    "source": "Source on GitHub"
   },
   "error": {
     "notFoundTitle": "Page not found",

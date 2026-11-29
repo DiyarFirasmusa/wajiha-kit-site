@@ -135,17 +135,17 @@ describe('buildResources', () => {
 describe('plurals', () => {
   it('Arabic picks the right form for 0, 1, 2, few, many and other', () => {
     const t = getFixedT('ar');
-    expect(t('news.readTime', { count: 0 })).toBe('أقل من دقيقة قراءة');
-    expect(t('news.readTime', { count: 1 })).toBe('دقيقة قراءة');
-    expect(t('news.readTime', { count: 2 })).toBe('دقيقتان قراءة');
-    expect(t('news.readTime', { count: 3 })).toBe('3 دقائق قراءة');
-    expect(t('news.readTime', { count: 11 })).toBe('11 دقيقة قراءة');
+    expect(t('skills.count', { count: 0 })).toBe('لا مهارات');
+    expect(t('skills.count', { count: 1 })).toBe('مهارة واحدة');
+    expect(t('skills.count', { count: 2 })).toBe('مهارتان');
+    expect(t('skills.count', { count: 3 })).toBe('3 مهارات');
+    expect(t('skills.count', { count: 11 })).toBe('11 مهارة');
   });
 
   it('English has one and other', () => {
     const t = getFixedT('en');
-    expect(t('news.readTime', { count: 1 })).toBe('1 minute read');
-    expect(t('news.readTime', { count: 4 })).toBe('4 minute read');
+    expect(t('skills.count', { count: 1 })).toBe('1 skill');
+    expect(t('skills.count', { count: 4 })).toBe('4 skills');
   });
 });
 

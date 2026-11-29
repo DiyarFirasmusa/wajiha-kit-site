@@ -14,23 +14,29 @@
   and --bg (dark) here: site.config.test.ts checks it. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#faf8f4, #0f1513);
-  --surface: light-dark(#ffffff, #172019);
-  --surface-sunken: light-dark(#f1ede5, #0c110f);
-  --text: light-dark(#1c2321, #eef3f0);
-  --text-muted: light-dark(#4a5753, #a9b7b1);
-  --border: light-dark(#d9d3c7, #2c3a34);
-  --input-border: light-dark(#767f7a, #7f908a);
-  --primary: light-dark(#0f6b5c, #5fd1b9);
-  --primary-hover: light-dark(#0b5246, #86e0cc);
-  --on-primary: light-dark(#ffffff, #08211c);
-  --accent: light-dark(#a84a12, #f0a36b);
-  --focus: light-dark(#0f6b5c, #5fd1b9);
-  --danger: light-dark(#b3261e, #ff8f86);
-  --success: light-dark(#1b6b3a, #6fd493);
+  /* Wajiha Kit identity (brand/colours.json): void, ivory, and the pair orange + turquoise.
+     Orange is only for buttons (the request and the action); turquoise marks what is done or lit. */
+  --bg: light-dark(#f4f0ea, #050607);
+  --surface: light-dark(#ebe6de, #0d0e10);
+  --surface-sunken: light-dark(#e3ddd3, #08090a);
+  --text: light-dark(#141413, #f1ede7);
+  --text-muted: light-dark(#46433e, #bcb8b1);
+  --text-faint: light-dark(#5e5a54, #96938d);
+  --border: light-dark(#cfc9bf, #2b2a28);
+  --input-border: light-dark(#69655e, #96938d);
+  --primary: light-dark(#d97757, #d97757);
+  --primary-hover: light-dark(#e8643a, #f2a183);
+  --on-primary: light-dark(#141413, #141413);
+  --accent: light-dark(#006c6d, #19abab);
+  --accent-soft: light-dark(#d3e6e2, #0b2a2a);
+  --amber: light-dark(#9a4424, #f2a183);
+  --turquoise-soft: light-dark(#0c8a8a, #57cdcd);
+  --focus: light-dark(#006c6d, #57cdcd);
+  --danger: light-dark(#a8402f, #e0776b);
+  --success: light-dark(#006c6d, #19abab);
   --shadow:
-    0 1px 2px light-dark(rgb(28 35 33 / 0.06), rgb(0 0 0 / 0.4)),
-    0 8px 24px light-dark(rgb(28 35 33 / 0.06), rgb(0 0 0 / 0.35));
+    0 1px 2px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.5)),
+    0 12px 32px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.45));
 }
 
 :root[data-theme='light'] {
@@ -42,13 +48,15 @@
 }
 
 /* ---------- Fonts ----------
-  Self-hosted (no font CDN). Arabic pages use Cairo (it also draws Latin); English pages use the system UI font,
-  so they download no font at all. Each stack ends in system fonts that exist on Windows, macOS, Android and Linux. */
+  Self-hosted (no font CDN), the identity's three faces: Familjen Grotesk for Latin, IBM Plex Sans Arabic for
+  Arabic pages (Latin inside them falls back to Familjen), IBM Plex Mono for code. Each stack ends in system fonts that exist on Windows, macOS, Android and Linux. */
 :root {
   --font-stack-arabic:
-    'Cairo Variable', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Geeza Pro', system-ui, sans-serif;
+    'IBM Plex Sans Arabic', 'Familjen Grotesk Variable', 'Segoe UI', Tahoma, 'Geeza Pro', system-ui,
+    sans-serif;
   --font-stack-latin:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    'Familjen Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-stack-code: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --font-body: var(--font-stack-latin);
 }
 
@@ -63,6 +71,10 @@
   --color-surface-sunken: var(--surface-sunken);
   --color-text: var(--text);
   --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --color-turquoise-soft: var(--turquoise-soft);
   --color-border: var(--border);
   --color-input-border: var(--input-border);
   --color-primary: var(--primary);
@@ -74,6 +86,7 @@
   --color-success: var(--success);
   --shadow-card: var(--shadow);
   --font-sans: var(--font-body);
+  --font-mono: var(--font-stack-code);
 }
 
 @theme {

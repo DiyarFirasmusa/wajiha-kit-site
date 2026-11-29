@@ -1,14 +1,14 @@
-import cairoArabicFont from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
-import cairoLatinFont from '@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2?url';
+import familjenLatinFont from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import plexArabicFont from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import type { Locale } from '@/shared/lib/i18n/languages';
 
 /**
- * Font files to preload per language (the `@font-face` rules come from the font package, imported in
- * styles.css). Arabic pages paint Arabic letters plus Latin digits and punctuation, so both files; English
- * uses the system font stack and preloads nothing. The type is a record over `Locale`, so a new language in
- * LOCALES fails the typecheck here until it says what it preloads (an empty list is a valid answer).
+ * Font files to preload per language (the `@font-face` rules come from the font packages, imported in
+ * styles.css). English pages paint Familjen Grotesk; Arabic pages paint IBM Plex Sans Arabic plus Familjen for
+ * the Latin words and digits inside them. At most two files per page (.claude/rules performance budget). The type
+ * is a record over `Locale`, so a new language in LOCALES fails the typecheck here until it says what it preloads.
  */
 export const PRELOAD_FONTS: Record<Locale, readonly string[]> = {
-  ar: [cairoArabicFont, cairoLatinFont],
-  en: [],
+  en: [familjenLatinFont],
+  ar: [plexArabicFont, familjenLatinFont],
 };

@@ -18,8 +18,8 @@ import {
 const UNSUPPORTED = 'zz';
 
 describe('languages', () => {
-  it('Arabic is the default and right-to-left; English is left-to-right', () => {
-    expect(DEFAULT_LOCALE).toBe('ar');
+  it('the default language is one of LOCALES; Arabic is right-to-left, English left-to-right', () => {
+    expect(LOCALES).toContain(DEFAULT_LOCALE);
     expect(directionOf('ar')).toBe('rtl');
     expect(directionOf('en')).toBe('ltr');
   });

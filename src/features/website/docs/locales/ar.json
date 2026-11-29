@@ -1,6 +1,29 @@
 {
   "docs": {
     "metaTitle": "الدليل",
-    "metaDescription": "ابدأ بالصفحات الأولى. وما بعدها يشرح ما يعمل لأجلك في الخلفية، ويمكنك تجاوزه."
+    "metaDescription": "ابدأ بالصفحات الأولى. وما بعدها يشرح ما يعمل لأجلك في الخلفية، ويمكنك تجاوزه.",
+    "start": "ابدأ من هنا",
+    "behind": "في الخلفية",
+    "behindLead": "لا تحتاجها لتبدأ. تشرح ما يعمل لأجلك.",
+    "more": "صفحات أخرى",
+    "glossaryTitle": "كلمات تُستعمل في هذا الدليل",
+    "termKit": "الإضافة",
+    "termKitText": "«واجهة» نفسها: ما تثبّته.",
+    "termClaude": "Claude",
+    "termClaudeText": "المساعد الذكي الذي تحادثه، من شركة Anthropic.",
+    "termSpecialist": "المختص",
+    "termSpecialistText": "مساعد له مهمة واحدة، مثل المراجِع أو المختبِر. وتسميه Claude Code «وكيلا» (agent).",
+    "termSkill": "المهارة",
+    "termSkillText": "تعليمات جاهزة لمهمة واحدة، مثل بناء جدول.",
+    "termRule": "القاعدة",
+    "termRuleText": "معيار مكتوب يتبعه المساعد أثناء العمل.",
+    "termMode": "النمط",
+    "termModeText": "درجة حذر المساعد: بناء جديد، أو إصلاح سريع، أو قراءة فقط.",
+    "termBackend": "الخادم الخلفي",
+    "termBackendText": "الخدمة التي تخزّن بياناتك وتنفذ العمل خلف صفحاتك.",
+    "termCommandWindow": "نافذة الأوامر",
+    "termCommandWindowText": "نافذة تكتب فيها الأوامر: ⁦Terminal⁩ على ماك، و⁦PowerShell⁩ على ويندوز.",
+    "termSafetyCheck": "فحص الأمان",
+    "termSafetyCheckText": "سكربت صغير يعمل وحده ويستطيع إيقاف أمر خطر. وتسميه Claude Code «خطّافا» (hook)."
   }
 }

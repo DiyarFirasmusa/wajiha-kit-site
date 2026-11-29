@@ -1,6 +1,17 @@
 {
   "projectTypes": {
     "metaTitle": "What can I build?",
-    "metaDescription": "A website, a dashboard, or both in one project. Pick what fits your idea and the kit prepares the rest."
+    "metaDescription": "A website, a dashboard, or both in one project. Pick what fits your idea and the kit prepares the rest.",
+    "which": "Pick what you want to build",
+    "whichLead": "The setup asks this after what you are doing. Pick the one closest to your idea.",
+    "gets": "What you get",
+    "describe": "How you could describe it in the setup",
+    "ask": "Later you could say",
+    "curious": "For the curious",
+    "curiousText": "The kit picks these tools for you, so every project has the same structure, and it may ask which framework you want.",
+    "stack": "The tools it uses",
+    "special": "Skills only this type has",
+    "neutral": "It has no extra skills. The shared skills adapt to your project.",
+    "rules": "Its rules, besides the shared ones"
   }
 }

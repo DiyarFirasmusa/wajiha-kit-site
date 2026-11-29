@@ -1,6 +1,22 @@
 {
   "getStarted": {
     "metaTitle": "Get started",
-    "metaDescription": "What to install, what to type, what you will be asked and what you get. Each step says what you will see."
+    "metaDescription": "What to install, what to type, what you will be asked and what you get. Each step says what you will see.",
+    "before": "What you need first",
+    "beforeLead": "Three things, once.",
+    "plainApp": "The Claude app, with a plan that includes the Code tab.",
+    "plainComputer": "A computer.",
+    "plainHelpers": "Claude installs the small helper programs for you, after you say yes.",
+    "details": "Technical details (versions, Windows notes)",
+    "install": "Install the kit",
+    "answer": "Answer a few questions",
+    "approve": "Say yes to the summary",
+    "built": "It builds your project",
+    "next": "Keep going in plain sentences",
+    "nextLead": "Say what you want, the way you would tell a person.",
+    "examples": "See what you can say",
+    "limits": "What to keep in mind",
+    "keep": "Update, share and remove",
+    "seeQuestions": "See every question the setup asks"
   }
 }

@@ -13,5 +13,13 @@
 .example,
 .get-it {
   border-image: linear-gradient(90deg, transparent, var(--accent), var(--turq), transparent) 1;
-  border-image: linear-gradient(in oklab 90deg, transparent, var(--accent), var(--ivory), var(--turq), transparent) 1;
+  border-image: linear-gradient(
+      in oklab 90deg,
+      transparent,
+      var(--accent),
+      var(--ivory),
+      var(--turq),
+      transparent
+    )
+    1;
 }

@@ -1,11 +1,11 @@
-import { developers as d } from '../../content/guide/developers.ts'
-import { content } from '../../content/index.ts'
-import type { Locale } from '../../content/types.ts'
-import { pageUrl } from '../../lib/links.ts'
-import { ruleUrl } from '../../lib/links.ts'
-import { REPO_URL } from '../../lib/plugin.ts'
-import { t } from '../../content/guide/text.ts'
-import { Block, CommandBox } from '../guide/blocks.tsx'
+import { developers as d } from '../../content/guide/developers.ts';
+import { t } from '../../content/guide/text.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { pageUrl } from '../../lib/links.ts';
+import { ruleUrl } from '../../lib/links.ts';
+import { REPO_URL } from '../../lib/plugin.ts';
+import { Block, CommandBox } from '../guide/blocks.tsx';
 
 const words = {
   readme: t('The kit’s README on GitHub', 'ملف README للإضافة على ⁦GitHub⁩'),
@@ -15,27 +15,38 @@ const words = {
   checks: t('Every safety check', 'كل فحوص الأمان'),
   examples: t('Example projects it built', 'مشاريع نموذجية بنتها'),
   jump: t('All the install steps', 'كل خطوات التثبيت'),
-}
-const esc = (x: string): string => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+};
+const esc = (x: string): string =>
+  x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // A long paragraph is read as short ones: one to two sentences each.
 const parts = (x: string): string[] => {
-  const sentences = x.split(/(?<=[.؟!])\s+/)
-  const out: string[] = []
-  for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(' '))
-  return out
-}
+  const sentences = x.split(/(?<=[.؟!])\s+/);
+  const out: string[] = [];
+  for (let i = 0; i < sentences.length; i += 2) {
+    out.push(sentences.slice(i, i + 2).join(' '));
+  }
+  return out;
+};
 // A point: its first sentence is the point, the rest is the detail.
 const point = (x: string): string => {
-  const at = x.search(/(?<=[.؟!])\s/)
-  if (at < 0) return f(x)
-  return '<strong>' + f(x.slice(0, at)) + '</strong> <span class="rest">' + f(x.slice(at + 1)) + '</span>'
-}
-const f = (x: string): string => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>')
+  const at = x.search(/(?<=[.؟!])\s/);
+  if (at < 0) {
+    return f(x);
+  }
+  return (
+    '<strong>' +
+    f(x.slice(0, at)) +
+    '</strong> <span class="rest">' +
+    f(x.slice(at + 1)) +
+    '</span>'
+  );
+};
+const f = (x: string): string => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
 /** The HTML of an element whose only child was <Fragment set:html={x} /> in the Astro page. */
-const html = (x: string) => ({ __html: x })
+const html = (x: string) => ({ __html: x });
 
 export function Developers({ locale }: { locale: Locale }) {
-  const { install } = content[locale]
+  const { install } = content[locale];
   return (
     <>
       <div className="dev-quick">
@@ -45,7 +56,12 @@ export function Developers({ locale }: { locale: Locale }) {
       <Block id="who" title={d.who.title[locale]} lead={d.who.lead[locale]}>
         <ul className="plain">
           {d.who.items.map((item, i) => (
-            <li key={i} dangerouslySetInnerHTML={html('<strong>' + f(item.name[locale]) + '.</strong> ' + f(item.text[locale]))} />
+            <li
+              key={i}
+              dangerouslySetInnerHTML={html(
+                '<strong>' + f(item.name[locale]) + '.</strong> ' + f(item.text[locale]),
+              )}
+            />
           ))}
         </ul>
       </Block>
@@ -68,9 +84,23 @@ export function Developers({ locale }: { locale: Locale }) {
       </Block>
       <Block id="existing" title={d.existing.title[locale]}>
         <p dangerouslySetInnerHTML={html(f(d.existing.text[locale]))} />
-        <p dangerouslySetInnerHTML={html(f(d.existing.messy[locale]) + ' <a href="' + esc(pageUrl(locale, 'refactor')) + '">' + f(d.existing.messyLink[locale]) + '</a>')} />
+        <p
+          dangerouslySetInnerHTML={html(
+            f(d.existing.messy[locale]) +
+              ' <a href="' +
+              esc(pageUrl(locale, 'refactor')) +
+              '">' +
+              f(d.existing.messyLink[locale]) +
+              '</a>',
+          )}
+        />
       </Block>
-      <Block id="install" tone="act" title={d.terminal.title[locale]} lead={d.terminal.lead[locale]}>
+      <Block
+        id="install"
+        tone="act"
+        title={d.terminal.title[locale]}
+        lead={d.terminal.lead[locale]}
+      >
         <ol className="explained">
           {d.terminal.commands.map((command) => (
             <li key={command}>
@@ -160,5 +190,5 @@ export function Developers({ locale }: { locale: Locale }) {
         </p>
       </Block>
     </>
-  )
+  );
 }

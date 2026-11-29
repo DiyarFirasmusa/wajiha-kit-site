@@ -1,12 +1,12 @@
-import { gate, guards, hookEffects, limits } from '../../content/guide/checks.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import { content } from '../../content/index.ts'
-import type { HookEvent, Locale } from '../../content/types.ts'
-import { hookUrl } from '../../lib/links.ts'
-import { hookEvents } from '../../lib/plugin.ts'
-import { hookScripts } from '../../lib/plugin-details.ts'
-import { Block, GateDemo } from '../guide/blocks.tsx'
+import { gate, guards, hookEffects, limits } from '../../content/guide/checks.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import { content } from '../../content/index.ts';
+import type { HookEvent, Locale } from '../../content/types.ts';
+import { hookUrl } from '../../lib/links.ts';
+import { hookScripts } from '../../lib/plugin-details.ts';
+import { hookEvents } from '../../lib/plugin.ts';
+import { Block, GateDemo } from '../guide/blocks.tsx';
 
 const words = {
   what: t('What a safety check is', 'ما هو فحص الأمان'),
@@ -18,14 +18,19 @@ const words = {
   guards: t('What the safety checks refuse', 'ماذا ترفض فحوص الأمان'),
   guardsLead: t('These are the known patterns they catch.', 'هذه الأنماط المعروفة التي تلتقطها.'),
   gate: t('The final check, step by step', 'الفحص الأخير خطوة بخطوة'),
-  gateLead: t('It runs when the assistant thinks it is finished.', 'يعمل عندما يظن المساعد أنه أنهى عمله.'),
+  gateLead: t(
+    'It runs when the assistant thinks it is finished.',
+    'يعمل عندما يظن المساعد أنه أنهى عمله.',
+  ),
   limits: t('What they cannot do', 'ما لا تستطيع فعله'),
-}
+};
 
 export function Checks({ locale }: { locale: Locale }) {
-  const copy = content[locale]
-  const { session } = copy
-  const moments = (Object.keys(session.events) as HookEvent[]).filter((event) => hookEvents.includes(event))
+  const copy = content[locale];
+  const { session } = copy;
+  const moments = (Object.keys(session.events) as HookEvent[]).filter((event) =>
+    hookEvents.includes(event),
+  );
   return (
     <>
       <Block id="what" title={words.what[locale]} lead={words.whatText[locale]} />
@@ -85,5 +90,5 @@ export function Checks({ locale }: { locale: Locale }) {
         </ul>
       </Block>
     </>
-  )
+  );
 }

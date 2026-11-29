@@ -924,8 +924,7 @@ html[data-theme='light'] .start-main .start-line-dot {
   }
 }
 @media (width < 48rem) {
-
-.board .path-stop:first-of-type {
+  .board .path-stop:first-of-type {
     border-block-start: 0;
   }
 }
@@ -946,7 +945,9 @@ html[data-theme='light'] .start-main .start-line-dot {
   inset-inline: 0;
   height: 1.5rem;
   border-block-end: 1px solid rgb(var(--ink-rgb) / 0.08);
-  background: #1a1a18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E") no-repeat calc(100% - 0.6rem) center / 0.8rem;
+  background: #1a1a18
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E")
+    no-repeat calc(100% - 0.6rem) center / 0.8rem;
 }
 
 [dir='rtl'] .path-picture::before {
@@ -974,8 +975,7 @@ html[data-theme='light'] .start-main .start-line-dot {
 }
 
 @media (width < 38.75rem) {
-
-:lang(ar) .path-picture {
+  :lang(ar) .path-picture {
     font-size: 0.75rem;
   }
 }
@@ -1002,23 +1002,56 @@ html[data-theme='light'] .start-main .start-line-dot {
     animation: show-window 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-nav, .mock-hero, .mock-products > span, .mock-side, .mock-stats > span, .mock-chart i, .mock-table > span) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-nav,
+      .mock-hero,
+      .mock-products > span,
+      .mock-side,
+      .mock-stats > span,
+      .mock-chart i,
+      .mock-table > span
+    ) {
     animation: show-piece 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-hero, .mock-stats > span:nth-child(1), .mock-chart i:nth-child(1), .mock-table > span:nth-child(1)) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-hero,
+      .mock-stats > span:nth-child(1),
+      .mock-chart i:nth-child(1),
+      .mock-table > span:nth-child(1)
+    ) {
     animation-delay: 0.12s;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(1), .mock-stats > span:nth-child(2), .mock-chart i:nth-child(2), .mock-table > span:nth-child(2)) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-products > span:nth-child(1),
+      .mock-stats > span:nth-child(2),
+      .mock-chart i:nth-child(2),
+      .mock-table > span:nth-child(2)
+    ) {
     animation-delay: 0.2s;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(2), .mock-stats > span:nth-child(3), .mock-chart i:nth-child(3), .mock-table > span:nth-child(3)) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-products > span:nth-child(2),
+      .mock-stats > span:nth-child(3),
+      .mock-chart i:nth-child(3),
+      .mock-table > span:nth-child(3)
+    ) {
     animation-delay: 0.28s;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(3), .mock-chart i:nth-child(4)) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(.mock-products > span:nth-child(3), .mock-chart i:nth-child(4)) {
     animation-delay: 0.36s;
   }
 
@@ -1114,7 +1147,12 @@ html[data-theme='light'] .start-main .start-line-dot {
   inset-inline-start: 0;
   width: 14%;
   border-radius: 999px;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(242 161 131 / 0.6) 45%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.95),
+    rgb(242 161 131 / 0.6) 45%,
+    transparent
+  );
   opacity: 0;
 }
 
@@ -1278,8 +1316,16 @@ html[data-theme='light'] .board.tone-orange .path-label * {
 [dir='rtl'] .ba::before {
   background:
     radial-gradient(circle at calc(100% - 0.95rem) 50%, var(--accent) 0.25rem, transparent 0.27rem),
-    radial-gradient(circle at calc(100% - 1.75rem) 50%, rgb(var(--ink-rgb) / 0.16) 0.25rem, transparent 0.27rem),
-    radial-gradient(circle at calc(100% - 2.55rem) 50%, rgb(var(--ink-rgb) / 0.16) 0.25rem, transparent 0.27rem),
+    radial-gradient(
+      circle at calc(100% - 1.75rem) 50%,
+      rgb(var(--ink-rgb) / 0.16) 0.25rem,
+      transparent 0.27rem
+    ),
+    radial-gradient(
+      circle at calc(100% - 2.55rem) 50%,
+      rgb(var(--ink-rgb) / 0.16) 0.25rem,
+      transparent 0.27rem
+    ),
     #1a1a18;
 }
 
@@ -1291,7 +1337,8 @@ html[data-theme='light'] .board.tone-orange .path-label * {
   inset-inline-end: 0.85rem;
   width: 1.125rem;
   height: 1.125rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -1771,10 +1818,14 @@ html[data-theme='light'] .board.tone-orange .path-label * {
 
 @keyframes ba-pulse {
   0% {
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45), 0 0 0 0 rgb(255 255 255 / 0.55);
+    box-shadow:
+      0 0.5rem 1.5rem rgb(0 0 0 / 0.45),
+      0 0 0 0 rgb(255 255 255 / 0.55);
   }
 
   100% {
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45), 0 0 0 1.25rem rgb(255 255 255 / 0);
+    box-shadow:
+      0 0.5rem 1.5rem rgb(0 0 0 / 0.45),
+      0 0 0 1.25rem rgb(255 255 255 / 0);
   }
 }

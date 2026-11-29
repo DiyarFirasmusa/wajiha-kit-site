@@ -1,18 +1,26 @@
-import { firstRun } from '../content/home9/chat.ts'
-import { floats as fl } from '../content/home9/floats.ts'
-import { home } from '../content/home9/home.ts'
-import type { Locale } from '../content/types.ts'
-import { pageUrl } from '../lib/links.ts'
-import { ChatEvent } from './ChatEvent.tsx'
-import { ChatWindow } from './ChatWindow.tsx'
-import { SectionMark } from './SectionMark.tsx'
-import { cx, v } from './util.ts'
+import { firstRun } from '../content/home9/chat.ts';
+import { floats as fl } from '../content/home9/floats.ts';
+import { home } from '../content/home9/home.ts';
+import type { Locale } from '../content/types.ts';
+import { pageUrl } from '../lib/links.ts';
+import { ChatEvent } from './ChatEvent.tsx';
+import { ChatWindow } from './ChatWindow.tsx';
+import { SectionMark } from './SectionMark.tsx';
+import { cx, v } from './util.ts';
 
 export function Hero({ locale }: { locale: Locale }) {
   return (
     <section id="intro" className="hero" data-hero="">
       <div className="column hero-copy">
-        <SectionMark locale={locale} part={-1} label={locale === 'ar' ? 'واجهة · إضافة مجانية لتطبيق Claude' : 'Wajiha Kit · a free kit for the Claude app'} />
+        <SectionMark
+          locale={locale}
+          part={-1}
+          label={
+            locale === 'ar'
+              ? 'واجهة · إضافة مجانية لتطبيق Claude'
+              : 'Wajiha Kit · a free kit for the Claude app'
+          }
+        />
         <h1 className="enter">
           {home.title[locale].split(/(?<=\.) /).map((part, i) => (
             <span key={i}>{part}</span>
@@ -36,7 +44,15 @@ export function Hero({ locale }: { locale: Locale }) {
         <ul className="hero-audience enter" aria-label={home.audienceLabel[locale]}>
           {home.audience.map(({ label, to }, i) => (
             <li key={i}>
-              <a href={to.startsWith('#') ? to : pageUrl(locale, 'developers') + to.replace('developers', '')}>{label[locale]}</a>
+              <a
+                href={
+                  to.startsWith('#')
+                    ? to
+                    : pageUrl(locale, 'developers') + to.replace('developers', '')
+                }
+              >
+                {label[locale]}
+              </a>
             </li>
           ))}
         </ul>
@@ -63,7 +79,11 @@ export function Hero({ locale }: { locale: Locale }) {
           </p>
           <ul dir="ltr">
             {home.proof.tree.map((line, i) => (
-              <li key={i} className={cx(i === home.proof.tree.length - 1 && 'is-map')} style={v({ '--i': i })}>
+              <li
+                key={i}
+                className={cx(i === home.proof.tree.length - 1 && 'is-map')}
+                style={v({ '--i': i })}
+              >
                 {line}
               </li>
             ))}
@@ -90,5 +110,5 @@ export function Hero({ locale }: { locale: Locale }) {
         </ChatWindow>
       </div>
     </section>
-  )
+  );
 }

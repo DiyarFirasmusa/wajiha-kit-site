@@ -128,7 +128,12 @@ body::before {
 
 /* The page: a faint light of its colour at the top, and the colour on what you scan for. */
 [dir='rtl'] .doc .column {
-  background: radial-gradient(52rem 24rem at 0 0, color-mix(in srgb, var(--kc) 17%, transparent), transparent 70%) no-repeat;
+  background: radial-gradient(
+      52rem 24rem at 0 0,
+      color-mix(in srgb, var(--kc) 17%, transparent),
+      transparent 70%
+    )
+    no-repeat;
 }
 .crumbs a {
   color: var(--kc);
@@ -247,5 +252,13 @@ body::before {
 .inside,
 .get-it {
   border-image: linear-gradient(90deg, transparent, var(--accent), var(--turq), transparent) 1;
-  border-image: linear-gradient(in oklab 90deg, transparent, var(--accent), var(--ivory), var(--turq), transparent) 1;
+  border-image: linear-gradient(
+      in oklab 90deg,
+      transparent,
+      var(--accent),
+      var(--ivory),
+      var(--turq),
+      transparent
+    )
+    1;
 }

@@ -87,7 +87,6 @@
 /* Two slow rows of the kit's own names. */
 
 @media (prefers-reduced-motion: no-preference) {
-
   @keyframes drift {
     to {
       translate: -100%;
@@ -224,10 +223,10 @@
 /* Cells answer a hand: they lift to a lighter ground. */
 
 @media (hover: hover) {
-
   .hero::after {
     background:
       linear-gradient(rgb(217 119 87 / 0.28) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
-      linear-gradient(90deg, rgb(217 119 87 / 0.28) 1px, transparent 1px) 0 0 / var(--cell) var(--cell);
+      linear-gradient(90deg, rgb(217 119 87 / 0.28) 1px, transparent 1px) 0 0 / var(--cell)
+        var(--cell);
   }
 }

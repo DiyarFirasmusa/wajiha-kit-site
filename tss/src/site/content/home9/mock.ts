@@ -1,4 +1,4 @@
-import { t } from '../guide/text.ts'
+import { t } from '../guide/text.ts';
 
 /** The words inside the detailed drawings of "What can you build": a made-up soap shop, its dashboard, and both. */
 export const mockWords = {
@@ -15,7 +15,13 @@ export const mockWords = {
 
   hello: t('Good morning, Layla', 'صباح الخير، ليلى'),
   search: t('Search orders…', 'ابحث في الطلبات…'),
-  side: [t('Home', 'الرئيسية'), t('Orders', 'الطلبات'), t('Customers', 'العملاء'), t('Products', 'المنتجات'), t('Settings', 'الإعدادات')],
+  side: [
+    t('Home', 'الرئيسية'),
+    t('Orders', 'الطلبات'),
+    t('Customers', 'العملاء'),
+    t('Products', 'المنتجات'),
+    t('Settings', 'الإعدادات'),
+  ],
   kpis: [
     { label: t('Orders today', 'طلبات اليوم'), value: '128', trend: '+12%' },
     { label: t('Being prepared', 'قيد التجهيز'), value: '14', trend: '−3' },
@@ -23,12 +29,38 @@ export const mockWords = {
     { label: t('New customers', 'عملاء جدد'), value: '23', trend: '+5' },
   ],
   chartTitle: t('Orders this week', 'طلبات هذا الأسبوع'),
-  week: [t('Sat', 'سبت'), t('Sun', 'أحد'), t('Mon', 'إثنين'), t('Tue', 'ثلاثاء'), t('Wed', 'أربعاء'), t('Thu', 'خميس'), t('Fri', 'جمعة')],
+  week: [
+    t('Sat', 'سبت'),
+    t('Sun', 'أحد'),
+    t('Mon', 'إثنين'),
+    t('Tue', 'ثلاثاء'),
+    t('Wed', 'أربعاء'),
+    t('Thu', 'خميس'),
+    t('Fri', 'جمعة'),
+  ],
   latest: t('Latest orders', 'أحدث الطلبات'),
   rows: [
-    { id: '#1042', who: t('Sara', 'سارة'), what: t('3 items', '3 قطع'), state: t('Delivered', 'تم التسليم'), tone: 'ok' },
-    { id: '#1041', who: t('Ali', 'علي'), what: t('1 item', 'قطعة واحدة'), state: t('Preparing', 'قيد التجهيز'), tone: 'wait' },
-    { id: '#1040', who: t('Noor', 'نور'), what: t('5 items', '5 قطع'), state: t('Delivered', 'تم التسليم'), tone: 'ok' },
+    {
+      id: '#1042',
+      who: t('Sara', 'سارة'),
+      what: t('3 items', '3 قطع'),
+      state: t('Delivered', 'تم التسليم'),
+      tone: 'ok',
+    },
+    {
+      id: '#1041',
+      who: t('Ali', 'علي'),
+      what: t('1 item', 'قطعة واحدة'),
+      state: t('Preparing', 'قيد التجهيز'),
+      tone: 'wait',
+    },
+    {
+      id: '#1040',
+      who: t('Noor', 'نور'),
+      what: t('5 items', '5 قطع'),
+      state: t('Delivered', 'تم التسليم'),
+      tone: 'ok',
+    },
   ],
 
   editTitle: t('Edit product', 'تعديل منتج'),
@@ -40,4 +72,4 @@ export const mockWords = {
   save: t('Save', 'حفظ'),
   saved: t('Saved', 'حُفظ'),
   live: t('Shows on the site at once', 'يظهر في الموقع فورا'),
-}
+};

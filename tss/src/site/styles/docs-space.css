@@ -511,7 +511,9 @@ body .top.is-scrolled {
   column-gap: 0.5rem;
   border-block-start-color: color-mix(in srgb, var(--side) 32%, transparent);
   padding-block: 0.6rem;
-  transition: background-color 0.2s ease, padding-inline-start 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    padding-inline-start 0.2s ease;
 }
 
 .board-list li::before {
@@ -594,8 +596,7 @@ body .top.is-scrolled {
   --side: #f1ede7;
 }
 @media (width >= 56.25rem) {
-
-#install .board {
+  #install .board {
     grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 0.24fr);
   }
 }

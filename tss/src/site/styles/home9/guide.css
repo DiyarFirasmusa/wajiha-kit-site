@@ -16,7 +16,9 @@
   color: var(--muted);
   font-size: var(--small);
   text-decoration: none;
-  transition: border-color 0.25s, background-color 0.25s;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
 }
 
 .card:hover {

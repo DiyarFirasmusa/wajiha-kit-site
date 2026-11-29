@@ -623,12 +623,24 @@
     padding-inline: 2.25rem;
   }
 
-  .path-stop:nth-child(3) { grid-area: 1 / 1; }
-  .path-stop:nth-child(4) { grid-area: 1 / 2; }
-  .path-stop:nth-child(5) { grid-area: 1 / 3; }
-  .path-stop:nth-child(6) { grid-area: 2 / 3; }
-  .path-stop:nth-child(7) { grid-area: 2 / 2; }
-  .path-stop:nth-child(8) { grid-area: 2 / 1; }
+  .path-stop:nth-child(3) {
+    grid-area: 1 / 1;
+  }
+  .path-stop:nth-child(4) {
+    grid-area: 1 / 2;
+  }
+  .path-stop:nth-child(5) {
+    grid-area: 1 / 3;
+  }
+  .path-stop:nth-child(6) {
+    grid-area: 2 / 3;
+  }
+  .path-stop:nth-child(7) {
+    grid-area: 2 / 2;
+  }
+  .path-stop:nth-child(8) {
+    grid-area: 2 / 1;
+  }
 
   .path-wave {
     position: absolute;
@@ -778,7 +790,6 @@
     display: none;
   }
 }
-
 
 /* ONE LINE (2026-11-29, owner: one clear line, so you know where it starts and where it ends): a dot where it starts,
    an arrowhead where it ends, and an arrow walking the whole way while the part is on screen. */

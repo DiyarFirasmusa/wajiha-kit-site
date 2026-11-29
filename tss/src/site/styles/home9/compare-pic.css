@@ -694,7 +694,12 @@
   inset-block: -9rem;
   inset-inline-start: 50%;
   inline-size: 1px;
-  background: linear-gradient(transparent, rgb(241 237 231 / 0.25) 30%, rgb(241 237 231 / 0.25) 70%, transparent);
+  background: linear-gradient(
+    transparent,
+    rgb(241 237 231 / 0.25) 30%,
+    rgb(241 237 231 / 0.25) 70%,
+    transparent
+  );
 }
 
 .vs-mid b {

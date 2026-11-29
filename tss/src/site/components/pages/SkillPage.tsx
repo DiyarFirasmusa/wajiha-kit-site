@@ -1,40 +1,48 @@
-import { content } from '../../content/index.ts'
-import { agents, skillGroups } from '../../content/catalogue.ts'
-import { PAGES } from '../../content/guide/pages.ts'
-import { projects } from '../../content/guide/projects.ts'
-import { skillPurpose } from '../../content/guide/purpose.ts'
-import { skillGuides } from '../../content/guide/skills/index.ts'
-import { ui } from '../../content/guide/ui.ts'
-import type { Locale } from '../../content/types.ts'
-import { agentUrl, skillUrl } from '../../lib/links.ts'
-import { manualSkills, REPO_URL } from '../../lib/plugin.ts'
-import { profilesOf } from '../../lib/plugin-details.ts'
-import { skillReference } from '../../lib/reference.ts'
-import { Block, CommandBox, InShort, Prompt, Source, SourceBlock } from '../guide/blocks.tsx'
+import { agents, skillGroups } from '../../content/catalogue.ts';
+import { PAGES } from '../../content/guide/pages.ts';
+import { projects } from '../../content/guide/projects.ts';
+import { skillPurpose } from '../../content/guide/purpose.ts';
+import { skillGuides } from '../../content/guide/skills/index.ts';
+import { ui } from '../../content/guide/ui.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { agentUrl, skillUrl } from '../../lib/links.ts';
+import { profilesOf } from '../../lib/plugin-details.ts';
+import { manualSkills, REPO_URL } from '../../lib/plugin.ts';
+import { skillReference } from '../../lib/reference.ts';
+import { Block, CommandBox, InShort, Prompt, Source, SourceBlock } from '../guide/blocks.tsx';
 
 export function SkillPage({ name, locale }: { name: string; locale: Locale }) {
   /** A skill page needs its entry in every list below; a missing one stops the build with the list it is missing from. */
   function need<T>(value: T | undefined, where: string): T {
-    if (value === undefined) throw new Error(`SkillPage: skill "${name}" (page /skills/${name}) is missing from ${where}.`)
-    return value
+    if (value === undefined) {
+      throw new Error(
+        `SkillPage: skill "${name}" (page /skills/${name}) is missing from ${where}.`,
+      );
+    }
+    return value;
   }
-  const { matches, argument, borrowed, files, mentionedBy } = need(skillReference[name], 'skillReference (lib/reference.ts)')
-  const [playbook, ...others] = files
-  const guide = need(skillGuides[name], 'skillGuides (content/guide/skills)')
-  const purpose = need(skillPurpose[name], 'skillPurpose (content/guide/purpose.ts)')
-  const on = profilesOf(name)
+  const { matches, argument, borrowed, files, mentionedBy } = need(
+    skillReference[name],
+    'skillReference (lib/reference.ts)',
+  );
+  const [playbook, ...others] = files;
+  const guide = need(skillGuides[name], 'skillGuides (content/guide/skills)');
+  const purpose = need(skillPurpose[name], 'skillPurpose (content/guide/purpose.ts)');
+  const on = profilesOf(name);
   const group = need(
     skillGroups.find(({ skills }) => name in skills),
     'skillGroups (content/catalogue.ts)',
-  )
+  );
   const types =
     on.length === projects.length
       ? ui.everyType[locale]
       : projects
           .filter(({ id }) => on.includes(id))
           .map((project) => project.name[locale])
-          .join(locale === 'ar' ? '، ' : ', ')
-  const describe = (skill: string) => skillGroups.find(({ skills }) => skill in skills)?.skills[skill]?.[locale]
+          .join(locale === 'ar' ? '، ' : ', ');
+  const describe = (skill: string) =>
+    skillGroups.find(({ skills }) => skill in skills)?.skills[skill]?.[locale];
   return (
     <>
       <dl className="glance">
@@ -120,7 +128,11 @@ export function SkillPage({ name, locale }: { name: string; locale: Locale }) {
         )}
       </Block>
 
-      <SourceBlock locale={locale} href={`${REPO_URL}/blob/main/plugins/wajiha-kit/skills/${name}/SKILL.md`} lead={borrowed ? ui.borrowed[locale] : undefined}>
+      <SourceBlock
+        locale={locale}
+        href={`${REPO_URL}/blob/main/plugins/wajiha-kit/skills/${name}/SKILL.md`}
+        lead={borrowed ? ui.borrowed[locale] : undefined}
+      >
         <details className="fold">
           <summary>
             <span>{ui.matches[locale]}</span>
@@ -148,13 +160,24 @@ export function SkillPage({ name, locale }: { name: string; locale: Locale }) {
           </dl>
         ) : (
           <>
-            <Source locale={locale} file={`plugins/wajiha-kit/${playbook}`} label={ui.playbook[locale]} name="SKILL.md" />
+            <Source
+              locale={locale}
+              file={`plugins/wajiha-kit/${playbook}`}
+              label={ui.playbook[locale]}
+              name="SKILL.md"
+            />
             {others.map((file) => (
-              <Source key={file} locale={locale} file={`plugins/wajiha-kit/${file}`} label={ui.referenceFile[locale]} name={file.replace(`skills/${name}/`, '')} />
+              <Source
+                key={file}
+                locale={locale}
+                file={`plugins/wajiha-kit/${file}`}
+                label={ui.referenceFile[locale]}
+                name={file.replace(`skills/${name}/`, '')}
+              />
             ))}
           </>
         )}
       </SourceBlock>
     </>
-  )
+  );
 }

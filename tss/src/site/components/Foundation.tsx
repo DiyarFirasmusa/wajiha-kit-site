@@ -1,15 +1,15 @@
-import { floats as fl } from '../content/home9/floats.ts'
-import { foundation as f } from '../content/home9/foundation.ts'
-import type { Locale } from '../content/types.ts'
-import { SectionMark } from './SectionMark.tsx'
-import { v } from './util.ts'
+import { floats as fl } from '../content/home9/floats.ts';
+import { foundation as f } from '../content/home9/foundation.ts';
+import type { Locale } from '../content/types.ts';
+import { SectionMark } from './SectionMark.tsx';
+import { v } from './util.ts';
 
 const blocks = [
   { x: 5, y: 5, w: 54, h: 12 },
   { x: 5, y: 21, w: 36, h: 20 },
   { x: 45, y: 21, w: 14, h: 38 },
   { x: 5, y: 45, w: 36, h: 14 },
-]
+];
 // The tools as they appear in the project's package.json, each with what it does (checked against the starters).
 const pkg = [
   { dep: 'react', role: { en: 'screens', ar: 'الواجهات' }, tone: 'a' },
@@ -20,17 +20,17 @@ const pkg = [
   { dep: 'react-hook-form', role: { en: 'forms', ar: 'النماذج' }, tone: 'a' },
   { dep: 'tailwindcss', role: { en: 'the look', ar: 'الشكل' }, tone: 'c' },
   { dep: 'vitest · playwright', role: { en: 'tests', ar: 'الاختبارات' }, tone: 'b' },
-]
+];
 const headers = [
   ['Content-Security-Policy', "default-src 'self'"],
   ['Strict-Transport-Security', 'max-age=…'],
   ['X-Frame-Options', 'DENY'],
   ['Referrer-Policy', 'strict-origin…'],
-]
+];
 
 /** "A foundation you can keep building on": four developer panes that keep working while on screen (hub.ts lights them). */
 export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: number }) {
-  const ar = locale === 'ar'
+  const ar = locale === 'ar';
   return (
     <section id="foundation" className="foundation">
       <div className="column section-head fd-head">
@@ -42,7 +42,13 @@ export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: n
       <div className="column fd-console">
         <div className="column fd-hub" data-hub="" data-alive="" data-aim="hub">
           {f.tabs.map(({ name, text }, i) => (
-            <article key={i} className={`fd-card is-${i + 1}`} data-n={i + 1} tabIndex={0} data-tilt="">
+            <article
+              key={i}
+              className={`fd-card is-${i + 1}`}
+              data-n={i + 1}
+              tabIndex={0}
+              data-tilt=""
+            >
               <span className="fd-line" aria-hidden="true" />
               <p className="fd-card-head">
                 <b dir="ltr">{i + 1}</b>
@@ -175,7 +181,10 @@ export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: n
                     ))}
                   </ul>
                   <p className="fd-foot is-env">
-                    <b>●</b> .env <small dir={ar ? 'rtl' : 'ltr'}>{ar ? 'في .gitignore، لا يُرفع' : 'in .gitignore, never committed'}</small>
+                    <b>●</b> .env{' '}
+                    <small dir={ar ? 'rtl' : 'ltr'}>
+                      {ar ? 'في .gitignore، لا يُرفع' : 'in .gitignore, never committed'}
+                    </small>
                   </p>
                 </div>
               )}
@@ -184,7 +193,9 @@ export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: n
                   <li>
                     <i aria-hidden="true">◆</i>
                     <code dir="ltr">npm audit</code>
-                    <small>{ar ? 'يكشف الحزم الخطيرة المعروفة' : 'flags known high-risk packages'}</small>
+                    <small>
+                      {ar ? 'يكشف الحزم الخطيرة المعروفة' : 'flags known high-risk packages'}
+                    </small>
                   </li>
                   <li>
                     <i aria-hidden="true">◆</i>
@@ -214,7 +225,15 @@ export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: n
             </div>
             <svg className="fd-mark" viewBox="0 0 64 64">
               {blocks.map((b, k) => (
-                <rect key={k} className={`b${k + 1}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" />
+                <rect
+                  key={k}
+                  className={`b${k + 1}`}
+                  x={b.x}
+                  y={b.y}
+                  width={b.w}
+                  height={b.h}
+                  rx="4"
+                />
               ))}
             </svg>
             <p dir="ltr">
@@ -224,5 +243,5 @@ export function Foundation({ locale, n, of }: { locale: Locale; n: number; of: n
         </div>
       </div>
     </section>
-  )
+  );
 }

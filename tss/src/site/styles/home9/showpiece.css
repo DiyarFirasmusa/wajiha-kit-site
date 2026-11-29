@@ -148,7 +148,9 @@
   block-size: 100%;
   min-block-size: 8em;
   border-radius: 0.9em;
-  background: radial-gradient(circle at 30% 30%, rgb(25 171 171 / 0.5), transparent 60%), linear-gradient(135deg, #2a2421, #1a1715);
+  background:
+    radial-gradient(circle at 30% 30%, rgb(25 171 171 / 0.5), transparent 60%),
+    linear-gradient(135deg, #2a2421, #1a1715);
 }
 
 .sp-hero-picture i {

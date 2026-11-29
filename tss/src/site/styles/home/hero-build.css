@@ -203,18 +203,32 @@
     animation-iteration-count: infinite;
   }
 
-  .hb-block.is-foot { animation-name: hb-fall-foot; }
-  .hb-block.is-side { animation-name: hb-fall-side; }
-  .hb-block.is-main { animation-name: hb-fall-main; }
-  .hb-block.is-top { animation-name: hb-fall-top; }
+  .hb-block.is-foot {
+    animation-name: hb-fall-foot;
+  }
+  .hb-block.is-side {
+    animation-name: hb-fall-side;
+  }
+  .hb-block.is-main {
+    animation-name: hb-fall-main;
+  }
+  .hb-block.is-top {
+    animation-name: hb-fall-top;
+  }
 
   .hb-block i {
     animation: hb-part 12s var(--glide, ease) infinite;
   }
 
-  .hb-block i:nth-child(2) { animation-delay: 0.1s; }
-  .hb-block i:nth-child(3) { animation-delay: 0.2s; }
-  .hb-block i:nth-child(4) { animation-delay: 0.3s; }
+  .hb-block i:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .hb-block i:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .hb-block i:nth-child(4) {
+    animation-delay: 0.3s;
+  }
 
   .hb-ready {
     animation: hb-ready 12s var(--spring, ease) infinite;
@@ -227,91 +241,252 @@
     animation-iteration-count: infinite;
   }
 
-  .hb-line.is-0 { animation-name: hb-line-0; }
-  .hb-line.is-1 { animation-name: hb-line-1; }
-  .hb-line.is-2 { animation-name: hb-line-2; }
-  .hb-line.is-3 { animation-name: hb-line-3; }
+  .hb-line.is-0 {
+    animation-name: hb-line-0;
+  }
+  .hb-line.is-1 {
+    animation-name: hb-line-1;
+  }
+  .hb-line.is-2 {
+    animation-name: hb-line-2;
+  }
+  .hb-line.is-3 {
+    animation-name: hb-line-3;
+  }
 
   /* Thinking: the plan shows as outlines, then the blocks take their places. */
   @keyframes hb-ghost {
-    0% { opacity: 0; }
-    5%, 16% { opacity: 1; }
-    40%, 100% { opacity: 0; }
+    0% {
+      opacity: 0;
+    }
+    5%,
+    16% {
+      opacity: 1;
+    }
+    40%,
+    100% {
+      opacity: 0;
+    }
   }
 
   /* From the bottom up, each block falls onto the one before it and settles with a small bounce. */
   @keyframes hb-fall-foot {
-    0%, 13% { opacity: 0; transform: translateY(-150cqh) rotate(-7deg); }
-    14% { opacity: 1; transform: translateY(-150cqh) rotate(-7deg); }
-    19% { transform: translateY(0) rotate(0deg); }
-    20.5% { transform: translateY(-5cqh); }
-    22%, 90% { opacity: 1; transform: none; }
-    97%, 100% { opacity: 0; transform: none; }
+    0%,
+    13% {
+      opacity: 0;
+      transform: translateY(-150cqh) rotate(-7deg);
+    }
+    14% {
+      opacity: 1;
+      transform: translateY(-150cqh) rotate(-7deg);
+    }
+    19% {
+      transform: translateY(0) rotate(0deg);
+    }
+    20.5% {
+      transform: translateY(-5cqh);
+    }
+    22%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   @keyframes hb-fall-side {
-    0%, 19% { opacity: 0; transform: translateY(-150cqh) rotate(9deg); }
-    20% { opacity: 1; transform: translateY(-150cqh) rotate(9deg); }
-    25% { transform: translateY(0) rotate(0deg); }
-    26.5% { transform: translateY(-5cqh); }
-    28%, 90% { opacity: 1; transform: none; }
-    97%, 100% { opacity: 0; transform: none; }
+    0%,
+    19% {
+      opacity: 0;
+      transform: translateY(-150cqh) rotate(9deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translateY(-150cqh) rotate(9deg);
+    }
+    25% {
+      transform: translateY(0) rotate(0deg);
+    }
+    26.5% {
+      transform: translateY(-5cqh);
+    }
+    28%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   @keyframes hb-fall-main {
-    0%, 25% { opacity: 0; transform: translateY(-150cqh) rotate(-5deg); }
-    26% { opacity: 1; transform: translateY(-150cqh) rotate(-5deg); }
-    31% { transform: translateY(0) rotate(0deg); }
-    32.5% { transform: translateY(-5cqh); }
-    34%, 90% { opacity: 1; transform: none; }
-    97%, 100% { opacity: 0; transform: none; }
+    0%,
+    25% {
+      opacity: 0;
+      transform: translateY(-150cqh) rotate(-5deg);
+    }
+    26% {
+      opacity: 1;
+      transform: translateY(-150cqh) rotate(-5deg);
+    }
+    31% {
+      transform: translateY(0) rotate(0deg);
+    }
+    32.5% {
+      transform: translateY(-5cqh);
+    }
+    34%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   @keyframes hb-fall-top {
-    0%, 31% { opacity: 0; transform: translateY(-150cqh) rotate(4deg); }
-    32% { opacity: 1; transform: translateY(-150cqh) rotate(4deg); }
-    37% { transform: translateY(0) rotate(0deg); }
-    38.5% { transform: translateY(-5cqh); }
-    40%, 90% { opacity: 1; transform: none; }
-    97%, 100% { opacity: 0; transform: none; }
+    0%,
+    31% {
+      opacity: 0;
+      transform: translateY(-150cqh) rotate(4deg);
+    }
+    32% {
+      opacity: 1;
+      transform: translateY(-150cqh) rotate(4deg);
+    }
+    37% {
+      transform: translateY(0) rotate(0deg);
+    }
+    38.5% {
+      transform: translateY(-5cqh);
+    }
+    40%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   /* Then each block becomes its part of the site. */
   @keyframes hb-part {
-    0%, 46% { opacity: 0; scale: 0.6; }
-    54%, 90% { opacity: var(--o, 0.35); scale: 1; }
-    97%, 100% { opacity: 0; }
+    0%,
+    46% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    54%,
+    90% {
+      opacity: var(--o, 0.35);
+      scale: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
   }
 
   @keyframes hb-ready {
-    0%, 66% { opacity: 0; scale: 0.6; }
-    70%, 90% { opacity: 1; scale: 1; }
-    97%, 100% { opacity: 0; }
+    0%,
+    66% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    70%,
+    90% {
+      opacity: 1;
+      scale: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
   }
 
   /* What Claude says, one line after another. */
   @keyframes hb-line-0 {
-    0% { opacity: 0; translate: 0 0.4em; }
-    3%, 17% { opacity: 1; translate: none; }
-    19%, 100% { opacity: 0; translate: 0 -0.4em; }
+    0% {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+    3%,
+    17% {
+      opacity: 1;
+      translate: none;
+    }
+    19%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.4em;
+    }
   }
 
   @keyframes hb-line-1 {
-    0%, 17% { opacity: 0; translate: 0 0.4em; }
-    19%, 42% { opacity: 1; translate: none; }
-    44%, 100% { opacity: 0; translate: 0 -0.4em; }
+    0%,
+    17% {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+    19%,
+    42% {
+      opacity: 1;
+      translate: none;
+    }
+    44%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.4em;
+    }
   }
 
   @keyframes hb-line-2 {
-    0%, 42% { opacity: 0; translate: 0 0.4em; }
-    44%, 64% { opacity: 1; translate: none; }
-    66%, 100% { opacity: 0; translate: 0 -0.4em; }
+    0%,
+    42% {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+    44%,
+    64% {
+      opacity: 1;
+      translate: none;
+    }
+    66%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.4em;
+    }
   }
 
   @keyframes hb-line-3 {
-    0%, 64% { opacity: 0; translate: 0 0.4em; }
-    66%, 92% { opacity: 1; translate: none; }
-    96%, 100% { opacity: 0; translate: 0 -0.4em; }
+    0%,
+    64% {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+    66%,
+    92% {
+      opacity: 1;
+      translate: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.4em;
+    }
   }
 }
 

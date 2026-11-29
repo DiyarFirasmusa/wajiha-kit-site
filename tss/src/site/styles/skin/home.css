@@ -3,7 +3,8 @@
    Layer `skin-page`, the last one (see home/index.css). In dark mode only the parts marked "both" apply.
    --------------------------------------------------------------------------------------------- */
 /* ---------- The windows: paper-white surfaces with ink words ---------- */
-html[data-theme='light'] :is(.chat, .browser, .ba, .path-picture, .dash, .mock, .start-window, .tree-hint, .ce-shot) {
+html[data-theme='light']
+  :is(.chat, .browser, .ba, .path-picture, .dash, .mock, .start-window, .tree-hint, .ce-shot) {
   --ink-rgb: var(--paper-ink-rgb);
   --ivory: var(--paper-ink);
   --line: rgb(var(--paper-ink-rgb) / 0.16);
@@ -49,7 +50,9 @@ html[data-theme='light'] :is(.ce-spark, .chat-title i) {
 }
 
 /* Messages, inputs and chips inside the windows. */
-html[data-theme='light'] :is(.chat, .start-window) :is(.ce-user, .chat-input, .chat-tools, .msg-command, .start-message, .ce-ask, .ce-tool) {
+html[data-theme='light']
+  :is(.chat, .start-window)
+  :is(.ce-user, .chat-input, .chat-tools, .msg-command, .start-message, .ce-ask, .ce-tool) {
   border-color: rgb(var(--paper-ink-rgb) / 0.16);
   background: var(--paper-bar);
   color: var(--paper-ink);
@@ -62,7 +65,9 @@ html[data-theme='light'] .start-window code {
 }
 
 /* Orange on a light surface that carries small text is ink instead. */
-html[data-theme='light'] :is(.chat, .start-window, .browser, .ba, .path-picture) :is(.ce-key, .jp-typed, .is-pick) {
+html[data-theme='light']
+  :is(.chat, .start-window, .browser, .ba, .path-picture)
+  :is(.ce-key, .jp-typed, .is-pick) {
   color: var(--paper-ink);
 }
 
@@ -297,7 +302,11 @@ html[data-theme='light'] .board .path-stop[data-who='kit'] .path-dot {
 }
 
 [dir='rtl'] .hero h1 > span:last-child {
-  background-image: linear-gradient(in oklab 270deg, var(--accent-bright) 36%, var(--dark-turq) 64%);
+  background-image: linear-gradient(
+    in oklab 270deg,
+    var(--accent-bright) 36%,
+    var(--dark-turq) 64%
+  );
 }
 
 html[data-theme='light'] .hero h1 > span:last-child {

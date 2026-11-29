@@ -1,10 +1,10 @@
-import type { Locale } from '../content/types.ts'
-import { v } from './util.ts'
+import type { Locale } from '../content/types.ts';
+import { v } from './util.ts';
 
 /** A tiny picture for each thing you get in "What you can build". Decorative: the card's words carry the meaning. */
 export function GetMini({ locale, kind, n }: { locale: Locale; kind: string; n: number }) {
-  const ar = locale === 'ar'
-  const key = `${kind}-${n}`
+  const ar = locale === 'ar';
+  const key = `${kind}-${n}`;
   return (
     <span className={`gm gm-${key}`} aria-hidden="true">
       {key === 'website-0' && (
@@ -22,7 +22,9 @@ export function GetMini({ locale, kind, n }: { locale: Locale; kind: string; n: 
         <span className="gm-serp">
           <small dir="ltr">my-shop.com › soap</small>
           <b>{ar ? 'صابون الريف · صابون طبيعي' : 'Rif Soap · natural soap'}</b>
-          <span>{ar ? 'يُصنع بكميات صغيرة ويصل إلى بابك.' : 'Made in small batches, sent to you.'}</span>
+          <span>
+            {ar ? 'يُصنع بكميات صغيرة ويصل إلى بابك.' : 'Made in small batches, sent to you.'}
+          </span>
         </span>
       )}
       {key === 'website-2' && (
@@ -97,5 +99,5 @@ export function GetMini({ locale, kind, n }: { locale: Locale; kind: string; n: 
         </span>
       )}
     </span>
-  )
+  );
 }

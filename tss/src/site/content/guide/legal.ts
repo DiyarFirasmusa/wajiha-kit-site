@@ -1,32 +1,32 @@
-import type { Bilingual } from '../catalogue.ts'
-import { t } from './text.ts'
+import type { Bilingual } from '../catalogue.ts';
+import { t } from './text.ts';
 
 /** The owner's name and profile: the only credit on the site. */
-export const MAKER = { name: 'Diyar Firas', href: 'https://github.com/DiyarFirasmusa' }
+export const MAKER = { name: 'Diyar Firas', href: 'https://github.com/DiyarFirasmusa' };
 /** His professional profile: the one other place to write to him, given by him. */
-export const LINKEDIN = 'https://www.linkedin.com/in/diyar-firas-118187259/'
-export const YEAR = 2026
+export const LINKEDIN = 'https://www.linkedin.com/in/diyar-firas-118187259/';
+export const YEAR = 2026;
 
 /** When these pages were last written. */
-export const updated = t('Last updated: 25 November 2026', 'آخر تحديث: 25 نوفمبر 2026')
+export const updated = t('Last updated: 25 November 2026', 'آخر تحديث: 25 نوفمبر 2026');
 
-export type LegalId = 'licence' | 'privacy' | 'terms'
+export type LegalId = 'licence' | 'privacy' | 'terms';
 
 export interface LegalLink {
-  label: Bilingual
+  label: Bilingual;
   /** A path in the repository, or a full address. */
-  to: string
+  to: string;
   /** `repo` joins the repository address; `site` is a page of this site. */
-  kind: 'repo' | 'outside' | 'site'
+  kind: 'repo' | 'outside' | 'site';
 }
 
 export interface LegalSection {
-  id: string
-  title: Bilingual
-  text: Bilingual[]
-  links?: LegalLink[]
+  id: string;
+  title: Bilingual;
+  text: Bilingual[];
+  links?: LegalLink[];
   /** Lines in English that stay left to right, such as a copyright notice. */
-  credits?: string[]
+  credits?: string[];
 }
 
 export const legal: Record<LegalId, LegalSection[]> = {
@@ -35,7 +35,10 @@ export const legal: Record<LegalId, LegalSection[]> = {
       id: 'owner',
       title: t('Who made it', 'من صنعها'),
       text: [
-        t(`Wajiha Kit is made by ${MAKER.name}. Copyright © ${YEAR} ${MAKER.name}.`, `صنع «واجهة» ديار فراس. حقوق النشر © ${YEAR} ديار فراس.`),
+        t(
+          `Wajiha Kit is made by ${MAKER.name}. Copyright © ${YEAR} ${MAKER.name}.`,
+          `صنع «واجهة» ديار فراس. حقوق النشر © ${YEAR} ديار فراس.`,
+        ),
       ],
       links: [
         { label: t('GitHub profile', 'الحساب على GitHub'), to: MAKER.href, kind: 'outside' },
@@ -50,9 +53,18 @@ export const legal: Record<LegalId, LegalSection[]> = {
           'Everything in the repository, including the kit’s code, this website’s source and its text, is released under the MIT licence unless a file says otherwise. You may use it, copy it, change it and share it, for free, including in work you sell, as long as you keep the copyright line and the licence text with it.',
           'كل ما في المستودع، بما فيه كود الإضافة وكود هذا الموقع ونصوصه، منشور برخصة ⁦MIT⁩ ما لم يذكر ملف غير ذلك. يحق لك أن تستخدمه وتنسخه وتعدله وتشاركه، مجانا، حتى في عمل تبيعه، بشرط أن تبقي سطر الحقوق ونص الرخصة معه.',
         ),
-        t('It comes without any warranty. The full text is in the file called LICENSE.', 'والإضافة تأتي دون أي ضمان. والنص الكامل في الملف المسمى ⁦LICENSE⁩.'),
+        t(
+          'It comes without any warranty. The full text is in the file called LICENSE.',
+          'والإضافة تأتي دون أي ضمان. والنص الكامل في الملف المسمى ⁦LICENSE⁩.',
+        ),
       ],
-      links: [{ label: t('Read the full licence', 'اقرأ الرخصة كاملة'), to: 'blob/main/LICENSE', kind: 'repo' }],
+      links: [
+        {
+          label: t('Read the full licence', 'اقرأ الرخصة كاملة'),
+          to: 'blob/main/LICENSE',
+          kind: 'repo',
+        },
+      ],
     },
     {
       id: 'names',
@@ -90,8 +102,16 @@ export const legal: Record<LegalId, LegalSection[]> = {
         'Astro, MIT licence',
       ],
       links: [
-        { label: t('Third-party notices', 'إشعارات الأطراف الثالثة'), to: 'blob/main/plugins/wajiha-kit/THIRD_PARTY_NOTICES.md', kind: 'repo' },
-        { label: t('Open Font Licence text', 'نص رخصة الخطوط المفتوحة'), to: 'https://openfontlicense.org', kind: 'outside' },
+        {
+          label: t('Third-party notices', 'إشعارات الأطراف الثالثة'),
+          to: 'blob/main/plugins/wajiha-kit/THIRD_PARTY_NOTICES.md',
+          kind: 'repo',
+        },
+        {
+          label: t('Open Font Licence text', 'نص رخصة الخطوط المفتوحة'),
+          to: 'https://openfontlicense.org',
+          kind: 'outside',
+        },
       ],
     },
     {
@@ -130,21 +150,54 @@ export const legal: Record<LegalId, LegalSection[]> = {
           'يُستضاف الموقع لدى ⁦Vercel⁩. وكأغلب شركات الاستضافة، تحتفظ ⁦Vercel⁩ بسجلات خادم عادية لكل زيارة، مثل عنوان ⁦IP⁩ والوقت والصفحة المطلوبة، لتشغيل خدمتها وحمايتها. ولا يضيف هذا الموقع فوق ذلك إلا قياس السرعة الموصوف أعلاه.',
         ),
       ],
-      links: [{ label: t('Vercel’s privacy policy', 'سياسة الخصوصية لدى Vercel'), to: 'https://vercel.com/legal/privacy-notice', kind: 'outside' }],
+      links: [
+        {
+          label: t('Vercel’s privacy policy', 'سياسة الخصوصية لدى Vercel'),
+          to: 'https://vercel.com/legal/privacy-notice',
+          kind: 'outside',
+        },
+      ],
     },
     {
       id: 'kit',
       title: t('The kit on your computer', 'الإضافة على جهازك'),
       text: [
-        t('Short version: the kit sends nothing to its maker. Claude and the tools you say yes to are covered below.', 'باختصار: لا ترسل الإضافة شيئا إلى صاحبها. أما ⁦Claude⁩ والأدوات التي توافق عليها فمشروحة أدناه.'),
-        t('Wajiha Kit runs on your computer, and the kit itself does not collect anything or send anything to its maker.', 'تعمل واجهة على جهازك، والإضافة نفسها لا تجمع شيئا ولا ترسل شيئا إلى صانعها.'),
-        t('Other services are still involved when you use it: Claude sends your messages, the files it reads and what commands print to Anthropic, under Anthropic’s terms and privacy policy; how long Anthropic keeps them depends on your plan and settings.', 'لكن تدخل خدمات أخرى في العمل عند استخدامها: يرسل ⁦Claude⁩ رسائلك والملفات التي يقرؤها وما تطبعه الأوامر إلى ⁦Anthropic⁩، وفق شروطها وسياسة الخصوصية لديها؛ ومدة حفظها عندها تتبع خطتك وإعداداتك.'),
-        t('Setup asks once whether to add a documentation lookup tool, Context7 (run by Upstash). If you say yes, it receives what the assistant searches for, plus your Context7 key if you add one.', 'ويسألك الإعداد مرة واحدة إن كنت تريد أداة بحث في التوثيق، هي ⁦Context7⁩ (تشغّلها ⁦Upstash⁩). وإن وافقت فتستقبل ما يبحث عنه المساعد، ومفتاحك فيها إن أضفته.'),
-        t('The kit’s checks are scripts that run on your computer with your permissions. One skill downloads one reviewed version of a guidelines file from GitHub when you ask for a design audit, and uses it as reference only. The upgrade specialist can also fetch the official upgrade guides of the libraries you use. Helper tools are downloaded from npm. A link you give, such as a design, is opened from your computer.', 'وفحوص الإضافة سكربتات تعمل على جهازك بصلاحياتك. ومهارة واحدة تنزّل نسخة واحدة تمت مراجعتها من ملف إرشادات من ⁦GitHub⁩ عند طلب مراجعة تصميم، وتستعملها للاطلاع فقط. ويستطيع مختص الترقية أيضا أن يجلب أدلة الترقية الرسمية للمكتبات التي تستخدمها. وتُنزَّل الأدوات المساعدة من ⁦npm⁩. وأي رابط تعطيه، مثل تصميم، يُفتح من جهازك.'),
-        t('Setup asks once whether to add two helper programs, Chrome DevTools and Playwright. If you say yes, they can open web pages and read what is on them, so use them only on pages that are not private.', 'ويسألك الإعداد مرة واحدة إن كنت تريد إضافة برنامجين مساعدين، هما ⁦Chrome DevTools⁩ و⁦Playwright⁩. وإن وافقت فيمكنهما فتح صفحات الويب وقراءة ما فيها، فاستخدمهما فقط في صفحات ليست خاصة.'),
-        t('If you are not sure about any of these questions, say no: the kit works without them.', 'وإن لم تكن متأكدا من أي من هذه الأسئلة فقل لا: فالإضافة تعمل بدونها.'),
+        t(
+          'Short version: the kit sends nothing to its maker. Claude and the tools you say yes to are covered below.',
+          'باختصار: لا ترسل الإضافة شيئا إلى صاحبها. أما ⁦Claude⁩ والأدوات التي توافق عليها فمشروحة أدناه.',
+        ),
+        t(
+          'Wajiha Kit runs on your computer, and the kit itself does not collect anything or send anything to its maker.',
+          'تعمل واجهة على جهازك، والإضافة نفسها لا تجمع شيئا ولا ترسل شيئا إلى صانعها.',
+        ),
+        t(
+          'Other services are still involved when you use it: Claude sends your messages, the files it reads and what commands print to Anthropic, under Anthropic’s terms and privacy policy; how long Anthropic keeps them depends on your plan and settings.',
+          'لكن تدخل خدمات أخرى في العمل عند استخدامها: يرسل ⁦Claude⁩ رسائلك والملفات التي يقرؤها وما تطبعه الأوامر إلى ⁦Anthropic⁩، وفق شروطها وسياسة الخصوصية لديها؛ ومدة حفظها عندها تتبع خطتك وإعداداتك.',
+        ),
+        t(
+          'Setup asks once whether to add a documentation lookup tool, Context7 (run by Upstash). If you say yes, it receives what the assistant searches for, plus your Context7 key if you add one.',
+          'ويسألك الإعداد مرة واحدة إن كنت تريد أداة بحث في التوثيق، هي ⁦Context7⁩ (تشغّلها ⁦Upstash⁩). وإن وافقت فتستقبل ما يبحث عنه المساعد، ومفتاحك فيها إن أضفته.',
+        ),
+        t(
+          'The kit’s checks are scripts that run on your computer with your permissions. One skill downloads one reviewed version of a guidelines file from GitHub when you ask for a design audit, and uses it as reference only. The upgrade specialist can also fetch the official upgrade guides of the libraries you use. Helper tools are downloaded from npm. A link you give, such as a design, is opened from your computer.',
+          'وفحوص الإضافة سكربتات تعمل على جهازك بصلاحياتك. ومهارة واحدة تنزّل نسخة واحدة تمت مراجعتها من ملف إرشادات من ⁦GitHub⁩ عند طلب مراجعة تصميم، وتستعملها للاطلاع فقط. ويستطيع مختص الترقية أيضا أن يجلب أدلة الترقية الرسمية للمكتبات التي تستخدمها. وتُنزَّل الأدوات المساعدة من ⁦npm⁩. وأي رابط تعطيه، مثل تصميم، يُفتح من جهازك.',
+        ),
+        t(
+          'Setup asks once whether to add two helper programs, Chrome DevTools and Playwright. If you say yes, they can open web pages and read what is on them, so use them only on pages that are not private.',
+          'ويسألك الإعداد مرة واحدة إن كنت تريد إضافة برنامجين مساعدين، هما ⁦Chrome DevTools⁩ و⁦Playwright⁩. وإن وافقت فيمكنهما فتح صفحات الويب وقراءة ما فيها، فاستخدمهما فقط في صفحات ليست خاصة.',
+        ),
+        t(
+          'If you are not sure about any of these questions, say no: the kit works without them.',
+          'وإن لم تكن متأكدا من أي من هذه الأسئلة فقل لا: فالإضافة تعمل بدونها.',
+        ),
       ],
-      links: [{ label: t('Anthropic’s privacy policy', 'سياسة الخصوصية لدى Anthropic'), to: 'https://www.anthropic.com/legal/privacy', kind: 'outside' }],
+      links: [
+        {
+          label: t('Anthropic’s privacy policy', 'سياسة الخصوصية لدى Anthropic'),
+          to: 'https://www.anthropic.com/legal/privacy',
+          kind: 'outside',
+        },
+      ],
     },
     {
       id: 'updates',
@@ -169,16 +222,38 @@ export const legal: Record<LegalId, LegalSection[]> = {
     {
       id: 'links',
       title: t('Links to other sites', 'روابط إلى مواقع أخرى'),
-      text: [t('This website links to GitHub, Anthropic and other sites. They have their own rules, and this page does not cover them.', 'يضع هذا الموقع روابط إلى ⁦GitHub⁩ و⁦Anthropic⁩ ومواقع أخرى. ولها قواعدها الخاصة، ولا تشملها هذه الصفحة.')],
+      text: [
+        t(
+          'This website links to GitHub, Anthropic and other sites. They have their own rules, and this page does not cover them.',
+          'يضع هذا الموقع روابط إلى ⁦GitHub⁩ و⁦Anthropic⁩ ومواقع أخرى. ولها قواعدها الخاصة، ولا تشملها هذه الصفحة.',
+        ),
+      ],
     },
     {
       id: 'questions',
       title: t('Questions', 'أسئلة'),
-      text: [t('If something here is unclear or wrong, write to Diyar Firas on GitHub or LinkedIn. If you found a security problem, report it privately on GitHub (the Security tab of the repository, then Report a vulnerability) and do not post the details in a public place.', 'إن كان شيء هنا غير واضح أو غير صحيح، فاكتب إلى ديار فراس على ⁦GitHub⁩ أو ⁦LinkedIn⁩. وإن وجدت مشكلة أمنية، فأبلغ عنها بشكل خاص على ⁦GitHub⁩ (تبويب ⁦Security⁩ في المستودع، ثم ⁦Report a vulnerability⁩) ولا تنشر تفاصيلها في مكان عام.')],
+      text: [
+        t(
+          'If something here is unclear or wrong, write to Diyar Firas on GitHub or LinkedIn. If you found a security problem, report it privately on GitHub (the Security tab of the repository, then Report a vulnerability) and do not post the details in a public place.',
+          'إن كان شيء هنا غير واضح أو غير صحيح، فاكتب إلى ديار فراس على ⁦GitHub⁩ أو ⁦LinkedIn⁩. وإن وجدت مشكلة أمنية، فأبلغ عنها بشكل خاص على ⁦GitHub⁩ (تبويب ⁦Security⁩ في المستودع، ثم ⁦Report a vulnerability⁩) ولا تنشر تفاصيلها في مكان عام.',
+        ),
+      ],
       links: [
-        { label: t('Diyar Firas on GitHub', 'ديار فراس على GitHub'), to: MAKER.href, kind: 'outside' },
-        { label: t('Diyar Firas on LinkedIn', 'ديار فراس على LinkedIn'), to: LINKEDIN, kind: 'outside' },
-        { label: t('Report a security problem privately', 'أبلغ عن مشكلة أمنية بشكل خاص'), to: 'security/advisories/new', kind: 'repo' },
+        {
+          label: t('Diyar Firas on GitHub', 'ديار فراس على GitHub'),
+          to: MAKER.href,
+          kind: 'outside',
+        },
+        {
+          label: t('Diyar Firas on LinkedIn', 'ديار فراس على LinkedIn'),
+          to: LINKEDIN,
+          kind: 'outside',
+        },
+        {
+          label: t('Report a security problem privately', 'أبلغ عن مشكلة أمنية بشكل خاص'),
+          to: 'security/advisories/new',
+          kind: 'repo',
+        },
       ],
     },
   ],
@@ -238,12 +313,22 @@ export const legal: Record<LegalId, LegalSection[]> = {
     {
       id: 'others',
       title: t('Other services', 'خدمات أخرى'),
-      text: [t('Claude, GitHub, npm, Context7 and Vercel are separate services with their own terms.', '⁦Claude⁩ و⁦GitHub⁩ و⁦npm⁩ و⁦Context7⁩ و⁦Vercel⁩ خدمات مستقلة، ولكل منها شروطها.')],
+      text: [
+        t(
+          'Claude, GitHub, npm, Context7 and Vercel are separate services with their own terms.',
+          '⁦Claude⁩ و⁦GitHub⁩ و⁦npm⁩ و⁦Context7⁩ و⁦Vercel⁩ خدمات مستقلة، ولكل منها شروطها.',
+        ),
+      ],
     },
     {
       id: 'changes',
       title: t('Changes', 'التغييرات'),
-      text: [t('The kit and these terms may change over time. The date at the top of this page shows when it was last written. If the Arabic and English texts differ, the English text is the reference.', 'قد تتغير الإضافة وهذه الشروط مع الوقت. والتاريخ في أعلى هذه الصفحة يبين متى حُدِّثت هذه الصفحة آخر مرة. وإن اختلف النصان العربي والإنجليزي، فالنص الإنجليزي هو المرجع.')],
+      text: [
+        t(
+          'The kit and these terms may change over time. The date at the top of this page shows when it was last written. If the Arabic and English texts differ, the English text is the reference.',
+          'قد تتغير الإضافة وهذه الشروط مع الوقت. والتاريخ في أعلى هذه الصفحة يبين متى حُدِّثت هذه الصفحة آخر مرة. وإن اختلف النصان العربي والإنجليزي، فالنص الإنجليزي هو المرجع.',
+        ),
+      ],
     },
   ],
-}
+};

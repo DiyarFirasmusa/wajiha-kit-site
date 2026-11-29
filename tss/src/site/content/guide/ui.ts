@@ -1,4 +1,4 @@
-import { t } from './text.ts'
+import { t } from './text.ts';
 
 /** The words of the pages' own furniture. */
 export const ui = {
@@ -7,8 +7,14 @@ export const ui = {
   when: t('When to use it', 'متى تستخدمها'),
   whenHe: t('When to use it', 'متى تستخدمه'),
   matches: t('What the assistant compares your request with', 'ما يقارنه المساعد بطلبك'),
-  matchesLead: t('A short description in its file. The assistant reads only this until it needs the skill.', 'وصف قصير في ملفها. هذا فقط ما يقرؤه المساعد قبل أن يحتاجها.'),
-  matchesHe: t('A short description in its file. The assistant hands out jobs by it.', 'وصف قصير في ملفه. المساعد يعطيه المهام بناء عليه.'),
+  matchesLead: t(
+    'A short description in its file. The assistant reads only this until it needs the skill.',
+    'وصف قصير في ملفها. هذا فقط ما يقرؤه المساعد قبل أن يحتاجها.',
+  ),
+  matchesHe: t(
+    'A short description in its file. The assistant hands out jobs by it.',
+    'وصف قصير في ملفه. المساعد يعطيه المهام بناء عليه.',
+  ),
   argument: t('It accepts', 'تقبل'),
   mentionedBy: t('Specialists that work with it', 'مختصون يستخدمونها'),
   skillsRead: t('Skills it works with', 'مهارات يستخدمها'),
@@ -18,9 +24,15 @@ export const ui = {
   playbook: t('The full instructions', 'التعليمات الكاملة'),
   instructions: t('Its full instructions', 'تعليماته الكاملة'),
   fullRule: t('The full rule', 'القاعدة كاملة'),
-  fullText: t('The file exactly as the assistant reads it, in English.', 'الملف كما يقرؤه المساعد، بالإنجليزية.'),
+  fullText: t(
+    'The file exactly as the assistant reads it, in English.',
+    'الملف كما يقرؤه المساعد، بالإنجليزية.',
+  ),
   otherFiles: t('Its reference files', 'ملفات مرجعية'),
-  borrowed: t('It comes from another project, so its text is linked rather than copied here.', 'جاءت من مشروع آخر. لذلك وضعنا رابط نصها بدل نسخه.'),
+  borrowed: t(
+    'It comes from another project, so its text is linked rather than copied here.',
+    'جاءت من مشروع آخر. لذلك وضعنا رابط نصها بدل نسخه.',
+  ),
   origin: t('Origin', 'المصدر'),
   licence: t('Licence', 'الرخصة'),
   seeInTour: t('See it in the full tour', 'شاهدها في الجولة الكاملة'),
@@ -33,7 +45,10 @@ export const ui = {
   previous: t('Previous', 'السابق'),
   whatItIs: t('What it is', 'ما هي'),
   youType: t('What you type', 'ماذا تكتب'),
-  anyWords: t('Your own words work too. These are examples.', 'هذه أمثلة فقط. يمكنك أن تكتب بكلماتك.'),
+  anyWords: t(
+    'Your own words work too. These are examples.',
+    'هذه أمثلة فقط. يمكنك أن تكتب بكلماتك.',
+  ),
   byName: t('Or call it by name', 'أو اكتب اسمها'),
   whatHappens: t('What the assistant then does', 'ماذا يفعل المساعد بعدها'),
   youGet: t('What you get', 'ماذا تحصل عليه'),
@@ -64,14 +79,24 @@ export const ui = {
   referenceFile: t('A reference file', 'ملف مرجعي'),
   inShort: t('In short', 'باختصار'),
   theSource: t('The source', 'النص الأصلي'),
-  sourceLead: t('What the assistant reads, exactly as written, in English.', 'ما يقرؤه المساعد كما هو مكتوب، بالإنجليزية.'),
+  sourceLead: t(
+    'What the assistant reads, exactly as written, in English.',
+    'ما يقرؤه المساعد كما هو مكتوب، بالإنجليزية.',
+  ),
   onGitHub: t('Read the original file on GitHub', 'اقرأ الملف الأصلي على GitHub'),
-}
+};
 
 export const skillUse = {
   title: t('Three ways a skill starts', 'ثلاث طرق لتشغيل المهارة'),
   ways: [
-    { name: t('Just ask', 'اطلب فقط'), text: t('Describe the job. The assistant picks the matching skill.', 'صف المهمة. يختار المساعد المهارة المناسبة.'), example: t('create a customers table', 'أنشئ جدول العملاء') },
+    {
+      name: t('Just ask', 'اطلب فقط'),
+      text: t(
+        'Describe the job. The assistant picks the matching skill.',
+        'صف المهمة. يختار المساعد المهارة المناسبة.',
+      ),
+      example: t('create a customers table', 'أنشئ جدول العملاء'),
+    },
     {
       name: t('Get a hint', 'احصل على تلميح'),
       text: t(
@@ -80,8 +105,15 @@ export const skillUse = {
       ),
       example: t('make the page faster', 'اجعل الصفحة أسرع'),
     },
-    { name: t('Call it', 'اكتب اسمها'), text: t('Type the skill’s name yourself.', 'اكتب اسم المهارة بنفسك.'), example: t('/wajiha-kit:verify', '/wajiha-kit:verify') },
+    {
+      name: t('Call it', 'اكتب اسمها'),
+      text: t('Type the skill’s name yourself.', 'اكتب اسم المهارة بنفسك.'),
+      example: t('/wajiha-kit:verify', '/wajiha-kit:verify'),
+    },
   ],
   anatomyTitle: t('A skill, up close', 'المهارة عن قرب'),
-  anatomy: t('Here is create-form. Every skill has a page like this one.', 'هذه مهارة ⁦create-form⁩. ولكل مهارة صفحة مثلها.'),
-}
+  anatomy: t(
+    'Here is create-form. Every skill has a page like this one.',
+    'هذه مهارة ⁦create-form⁩. ولكل مهارة صفحة مثلها.',
+  ),
+};

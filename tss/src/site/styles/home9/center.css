@@ -126,7 +126,6 @@ main.home .hero-side {
   }
 }
 
-
 .start-unknown {
   inline-size: min(100%, 56rem);
   margin-inline: auto;
@@ -155,7 +154,13 @@ main.home .chat {
   border-color: rgb(241 237 231 / 0.16);
 }
 
-main.home :is(.ce-ask li.is-pick, .chat.is-playing .ce-ask.is-picked li.is-pick, .jp-ask li.is-pick, .pp-options .is-pick) {
+main.home
+  :is(
+    .ce-ask li.is-pick,
+    .chat.is-playing .ce-ask.is-picked li.is-pick,
+    .jp-ask li.is-pick,
+    .pp-options .is-pick
+  ) {
   border-color: rgb(241 237 231 / 0.32);
   background: rgb(241 237 231 / 0.08);
 }

@@ -1,25 +1,33 @@
-import { skillGroups } from '../../content/catalogue.ts'
-import { agentGuides } from '../../content/guide/agents.ts'
-import { agentPurpose } from '../../content/guide/purpose.ts'
-import { ui } from '../../content/guide/ui.ts'
-import type { Locale } from '../../content/types.ts'
-import { REPO_URL } from '../../lib/plugin.ts'
-import { skillUrl } from '../../lib/links.ts'
-import { agentReference } from '../../lib/reference.ts'
-import { agentFacts } from '../../lib/plugin-details.ts'
-import { Block, InShort, Prompt, Source, SourceBlock } from '../guide/blocks.tsx'
+import { skillGroups } from '../../content/catalogue.ts';
+import { agentGuides } from '../../content/guide/agents.ts';
+import { agentPurpose } from '../../content/guide/purpose.ts';
+import { ui } from '../../content/guide/ui.ts';
+import type { Locale } from '../../content/types.ts';
+import { skillUrl } from '../../lib/links.ts';
+import { agentFacts } from '../../lib/plugin-details.ts';
+import { REPO_URL } from '../../lib/plugin.ts';
+import { agentReference } from '../../lib/reference.ts';
+import { Block, InShort, Prompt, Source, SourceBlock } from '../guide/blocks.tsx';
 
 export function AgentPage({ name, locale }: { name: string; locale: Locale }) {
   /** An agent page needs its entry in every list below; a missing one stops the build with the list it is missing from. */
   function need<T>(value: T | undefined, where: string): T {
-    if (value === undefined) throw new Error(`AgentPage: agent "${name}" (page /agents/${name}) is missing from ${where}.`)
-    return value
+    if (value === undefined) {
+      throw new Error(
+        `AgentPage: agent "${name}" (page /agents/${name}) is missing from ${where}.`,
+      );
+    }
+    return value;
   }
-  const guide = need(agentGuides[name], 'agentGuides (content/guide/agents.ts)')
-  const purpose = need(agentPurpose[name], 'agentPurpose (content/guide/purpose.ts)')
-  const { model, edits } = need(agentFacts[name], 'agentFacts (lib/plugin-details.ts)')
-  const { matches, effort, tools, skills } = need(agentReference[name], 'agentReference (lib/reference.ts)')
-  const describe = (skill: string) => skillGroups.find(({ skills: all }) => skill in all)?.skills[skill]?.[locale]
+  const guide = need(agentGuides[name], 'agentGuides (content/guide/agents.ts)');
+  const purpose = need(agentPurpose[name], 'agentPurpose (content/guide/purpose.ts)');
+  const { model, edits } = need(agentFacts[name], 'agentFacts (lib/plugin-details.ts)');
+  const { matches, effort, tools, skills } = need(
+    agentReference[name],
+    'agentReference (lib/reference.ts)',
+  );
+  const describe = (skill: string) =>
+    skillGroups.find(({ skills: all }) => skill in all)?.skills[skill]?.[locale];
   return (
     <>
       <dl className="glance">
@@ -79,7 +87,10 @@ export function AgentPage({ name, locale }: { name: string; locale: Locale }) {
         </Block>
       )}
 
-      <SourceBlock locale={locale} href={`${REPO_URL}/blob/main/plugins/wajiha-kit/agents/${name}.md`}>
+      <SourceBlock
+        locale={locale}
+        href={`${REPO_URL}/blob/main/plugins/wajiha-kit/agents/${name}.md`}
+      >
         <details className="fold">
           <summary>
             <span>{ui.matches[locale]}</span>
@@ -104,8 +115,13 @@ export function AgentPage({ name, locale }: { name: string; locale: Locale }) {
             ))}
           </ul>
         </details>
-        <Source locale={locale} file={`plugins/wajiha-kit/agents/${name}.md`} label={ui.instructions[locale]} name={`${name}.md`} />
+        <Source
+          locale={locale}
+          file={`plugins/wajiha-kit/agents/${name}.md`}
+          label={ui.instructions[locale]}
+          name={`${name}.md`}
+        />
       </SourceBlock>
     </>
-  )
+  );
 }

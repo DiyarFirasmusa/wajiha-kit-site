@@ -1,14 +1,14 @@
-import { agents } from '../../content/catalogue.ts'
-import { agentGuides } from '../../content/guide/agents.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import type { Locale } from '../../content/types.ts'
-import { agentUrl } from '../../lib/links.ts'
-import { AgentBasics, Block } from '../guide/blocks.tsx'
+import { agents } from '../../content/catalogue.ts';
+import { agentGuides } from '../../content/guide/agents.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import type { Locale } from '../../content/types.ts';
+import { agentUrl } from '../../lib/links.ts';
+import { AgentBasics, Block } from '../guide/blocks.tsx';
 
 const words = {
   team: t('The specialists', 'المختصون'),
-}
+};
 
 export function AgentList({ locale }: { locale: Locale }) {
   return (
@@ -33,5 +33,5 @@ export function AgentList({ locale }: { locale: Locale }) {
         </ul>
       </Block>
     </>
-  )
+  );
 }

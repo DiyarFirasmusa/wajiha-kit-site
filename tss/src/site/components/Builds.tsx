@@ -1,25 +1,31 @@
-import { buildChanges } from '../content/home9/console.ts'
-import { home } from '../content/home9/home.ts'
-import { showcase } from '../content/home9/showcase.ts'
-import type { Locale } from '../content/types.ts'
-import { Console } from './Console.tsx'
-import { GetMini } from './GetMini.tsx'
-import { SectionMark } from './SectionMark.tsx'
-import { Showpiece } from './Showpiece.tsx'
-import { v } from './util.ts'
+import { buildChanges } from '../content/home9/console.ts';
+import { home } from '../content/home9/home.ts';
+import { showcase } from '../content/home9/showcase.ts';
+import type { Locale } from '../content/types.ts';
+import { Console } from './Console.tsx';
+import { GetMini } from './GetMini.tsx';
+import { SectionMark } from './SectionMark.tsx';
+import { Showpiece } from './Showpiece.tsx';
+import { v } from './util.ts';
 
 // A small sign for each thing you get, in the order of the features of each kind.
 const icons: Record<string, string[]> = {
   website: ['◔', '⌕', '⤴', 'ع'],
   dashboard: ['☰', '✓', '⚿', '▥'],
   fullstack: ['⧉', '▣', '⇄', '◐'],
-}
+};
 
 export function Builds({ locale }: { locale: Locale }) {
   return (
     <section id="builds" className="builds" data-kinds="">
       <div className="column section-head">
-        <SectionMark locale={locale} part={0} n={1} of={5} label={locale === 'ar' ? 'ماذا تبني' : 'What you can build'} />
+        <SectionMark
+          locale={locale}
+          part={0}
+          n={1}
+          of={5}
+          label={locale === 'ar' ? 'ماذا تبني' : 'What you can build'}
+        />
         <h2>{home.builds.title[locale]}</h2>
         <p>{home.builds.lead[locale]}</p>
       </div>
@@ -88,5 +94,5 @@ export function Builds({ locale }: { locale: Locale }) {
         ))}
       </div>
     </section>
-  )
+  );
 }

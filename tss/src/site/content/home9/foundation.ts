@@ -1,4 +1,4 @@
-import { t } from '../guide/text.ts'
+import { t } from '../guide/text.ts';
 
 /**
  * "A foundation you can build on": what every project starts from. Each fact here was checked against the three
@@ -15,19 +15,31 @@ export const foundation = {
   tabs: [
     {
       name: t('Current tools', 'أحدث الأدوات'),
-      text: t('The tools most React teams choose today, already set up together.', 'الأدوات التي تختارها أغلب فرق React اليوم، مضبوطة معا.'),
+      text: t(
+        'The tools most React teams choose today, already set up together.',
+        'الأدوات التي تختارها أغلب فرق React اليوم، مضبوطة معا.',
+      ),
     },
     {
       name: t('A clear structure', 'هيكل واضح'),
-      text: t('One folder per feature, shared parts in one place, and a map of it all.', 'مجلد لكل ميزة، والأجزاء المشتركة في مكان واحد، وخريطة لكل شيء.'),
+      text: t(
+        'One folder per feature, shared parts in one place, and a map of it all.',
+        'مجلد لكل ميزة، والأجزاء المشتركة في مكان واحد، وخريطة لكل شيء.',
+      ),
     },
     {
       name: t('Checks on every change', 'فحوص مع كل تغيير'),
-      text: t('One command runs the types, the code style, the translations and the tests.', 'أمر واحد يفحص الأنواع وأسلوب الكود والترجمات والاختبارات.'),
+      text: t(
+        'One command runs the types, the code style, the translations and the tests.',
+        'أمر واحد يفحص الأنواع وأسلوب الكود والترجمات والاختبارات.',
+      ),
     },
     {
       name: t('Safe from day one', 'آمن من أول يوم'),
-      text: t('Security headers with their own tests, keys kept out of the code, and a check for known weak packages.', 'ترويسات أمان لها اختباراتها، والمفاتيح خارج الكود، وفحص للحزم الضعيفة المعروفة.'),
+      text: t(
+        'Security headers with their own tests, keys kept out of the code, and a check for known weak packages.',
+        'ترويسات أمان لها اختباراتها، والمفاتيح خارج الكود، وفحص للحزم الضعيفة المعروفة.',
+      ),
     },
   ],
   stack: [
@@ -47,11 +59,29 @@ export const foundation = {
     { name: 'i18n:validate', what: t('translations', 'الترجمات') },
     { name: 'test', what: t('tests', 'الاختبارات') },
   ],
-  full: t('Before a release: the build, the bundle size, and browser tests with accessibility', 'وقبل النشر: البناء وحجم الحزمة، واختبارات في المتصفح تشمل سهولة الوصول'),
+  full: t(
+    'Before a release: the build, the bundle size, and browser tests with accessibility',
+    'وقبل النشر: البناء وحجم الحزمة، واختبارات في المتصفح تشمل سهولة الوصول',
+  ),
   safety: [
-    { name: t('Security headers', 'ترويسات الأمان'), what: t('on every page of the site, with their own tests', 'على كل صفحة في الموقع، ولها اختباراتها') },
-    { name: t('Keys outside the code', 'المفاتيح خارج الكود'), what: t('in a .env file that is never committed', 'في ملف .env لا يُرفع مع الكود') },
-    { name: t('Weak packages', 'الحزم الضعيفة'), what: t('npm audit flags known high-risk ones', 'يكشف npm audit الخطيرة المعروفة') },
-    { name: t('Who sees what', 'من يرى ماذا'), what: t('pages and buttons by role in the dashboard', 'الصفحات والأزرار حسب الدور في اللوحة') },
+    {
+      name: t('Security headers', 'ترويسات الأمان'),
+      what: t(
+        'on every page of the site, with their own tests',
+        'على كل صفحة في الموقع، ولها اختباراتها',
+      ),
+    },
+    {
+      name: t('Keys outside the code', 'المفاتيح خارج الكود'),
+      what: t('in a .env file that is never committed', 'في ملف .env لا يُرفع مع الكود'),
+    },
+    {
+      name: t('Weak packages', 'الحزم الضعيفة'),
+      what: t('npm audit flags known high-risk ones', 'يكشف npm audit الخطيرة المعروفة'),
+    },
+    {
+      name: t('Who sees what', 'من يرى ماذا'),
+      what: t('pages and buttons by role in the dashboard', 'الصفحات والأزرار حسب الدور في اللوحة'),
+    },
   ],
-}
+};

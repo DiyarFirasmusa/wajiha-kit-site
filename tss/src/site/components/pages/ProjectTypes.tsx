@@ -1,28 +1,37 @@
-import { projects } from '../../content/guide/projects.ts'
-import { t } from '../../content/guide/text.ts'
-import type { Locale } from '../../content/types.ts'
-import { skillUrl } from '../../lib/links.ts'
-import { skillNames } from '../../lib/plugin.ts'
-import { profilesOf, ruleFiles } from '../../lib/plugin-details.ts'
-import { Block, Prompt } from '../guide/blocks.tsx'
+import { projects } from '../../content/guide/projects.ts';
+import { t } from '../../content/guide/text.ts';
+import type { Locale } from '../../content/types.ts';
+import { skillUrl } from '../../lib/links.ts';
+import { profilesOf, ruleFiles } from '../../lib/plugin-details.ts';
+import { skillNames } from '../../lib/plugin.ts';
+import { Block, Prompt } from '../guide/blocks.tsx';
 
 export function ProjectTypes({ locale }: { locale: Locale }) {
   const words = {
     which: t('Pick what you want to build', 'ماذا تستطيع أن تبني؟'),
-    whichLead: t('The setup asks this after what you are doing. Pick the one closest to your idea.', 'يسألك الإعداد هذا بعد أن يسألك ماذا تفعل. اختر الأقرب إلى فكرتك.'),
+    whichLead: t(
+      'The setup asks this after what you are doing. Pick the one closest to your idea.',
+      'يسألك الإعداد هذا بعد أن يسألك ماذا تفعل. اختر الأقرب إلى فكرتك.',
+    ),
     gets: t('What you get', 'ماذا تحصل عليه'),
     describe: t('How you could describe it in the setup', 'كيف تصفه في الإعداد'),
     ask: t('Later you could say', 'وبعد ذلك تستطيع أن تقول'),
     curious: t('For the curious', 'لمن يريد التفاصيل'),
-    curiousText: t('The kit picks these tools for you, so every project has the same structure, and it may ask which framework you want.', 'تختار الإضافة هذه الأدوات عنك، فيكون لكل مشروع الهيكل نفسه، وقد تسألك أي إطار تريد.'),
+    curiousText: t(
+      'The kit picks these tools for you, so every project has the same structure, and it may ask which framework you want.',
+      'تختار الإضافة هذه الأدوات عنك، فيكون لكل مشروع الهيكل نفسه، وقد تسألك أي إطار تريد.',
+    ),
     stack: t('The tools it uses', 'الأدوات التي يستخدمها'),
     special: t('Skills only this type has', 'مهارات خاصة بهذا النوع'),
-    neutral: t('It has no extra skills. The shared skills adapt to your project.', 'ليس له مهارات إضافية. والمهارات المشتركة تتكيف مع مشروعك.'),
+    neutral: t(
+      'It has no extra skills. The shared skills adapt to your project.',
+      'ليس له مهارات إضافية. والمهارات المشتركة تتكيف مع مشروعك.',
+    ),
     rules: t('Its rules, besides the shared ones', 'قواعده، غير القواعد المشتركة'),
-  }
-  const special = skillNames.filter((name) => profilesOf(name).length < projects.length)
+  };
+  const special = skillNames.filter((name) => profilesOf(name).length < projects.length);
   // Only the kinds a new project can be today; the kit's fourth profile is for existing projects in other tools.
-  const kinds = projects.filter(({ id }) => id !== 'react')
+  const kinds = projects.filter(({ id }) => id !== 'react');
   return (
     <>
       <Block id="which" title={words.which[locale]} lead={words.whichLead[locale]}>
@@ -38,10 +47,17 @@ export function ProjectTypes({ locale }: { locale: Locale }) {
         </dl>
       </Block>
       {kinds.map((project) => {
-        const own = special.filter((name) => profilesOf(name).includes(project.id))
-        const rules = new Set(project.rules.flatMap((group) => (ruleFiles[group] ?? []).map((rule) => rule.name)))
+        const own = special.filter((name) => profilesOf(name).includes(project.id));
+        const rules = new Set(
+          project.rules.flatMap((group) => (ruleFiles[group] ?? []).map((rule) => rule.name)),
+        );
         return (
-          <Block key={project.id} id={project.id} title={project.name[locale]} lead={project.fits[locale]}>
+          <Block
+            key={project.id}
+            id={project.id}
+            title={project.name[locale]}
+            lead={project.fits[locale]}
+          >
             <h3>{words.describe[locale]}</h3>
             <p className="big">{project.example[locale]}</p>
             <h3>{words.gets[locale]}</h3>
@@ -85,8 +101,8 @@ export function ProjectTypes({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </Block>
-        )
+        );
       })}
     </>
-  )
+  );
 }

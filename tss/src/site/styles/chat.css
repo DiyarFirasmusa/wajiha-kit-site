@@ -12,7 +12,9 @@
   color: #141413;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
 }
 
 .hero-start:hover {
@@ -28,7 +30,9 @@
   min-height: 2.75rem;
   border-radius: 0.5rem;
   color: inherit;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
 }
 
 .board-note a:hover {

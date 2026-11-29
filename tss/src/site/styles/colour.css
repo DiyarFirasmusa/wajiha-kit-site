@@ -92,7 +92,9 @@ body::after {
 .top.is-scrolled {
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 0.75rem rgb(var(--void-rgb) / 0.95), 0 0 0.25rem rgb(var(--void-rgb) / 0.9);
+  text-shadow:
+    0 0 0.75rem rgb(var(--void-rgb) / 0.95),
+    0 0 0.25rem rgb(var(--void-rgb) / 0.9);
 }
 
 .top .top-install {
@@ -318,7 +320,6 @@ body::after {
 /* NUMBERS: a small round badge with the digit, like the steps in the docs. No more 01, 02, 03. */
 /* The header's links lose the digits and get a small dot that lights for the place you are. */
 @media (width >= 80rem) {
-
   .top-nav a:hover::before,
   .top-nav a[aria-current]::before {
     opacity: 1;

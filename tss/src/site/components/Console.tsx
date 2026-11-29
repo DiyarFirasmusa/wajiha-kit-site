@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
-import { wajihaConsole as w, type Change } from '../content/home9/console.ts'
-import type { Locale } from '../content/types.ts'
-import { cx, v } from './util.ts'
-import { WjBox } from './WjBox.tsx'
-import { WjHead } from './WjHead.tsx'
+import type { ReactNode } from 'react';
+import { wajihaConsole as w, type Change } from '../content/home9/console.ts';
+import type { Locale } from '../content/types.ts';
+import { cx, v } from './util.ts';
+import { WjBox } from './WjBox.tsx';
+import { WjHead } from './WjHead.tsx';
 
-const tone = { '+': 'is-add', '~': 'is-edit', '✓': 'is-ok', '✕': 'is-bad' } as const
+const tone = { '+': 'is-add', '~': 'is-edit', '✓': 'is-ok', '✕': 'is-bad' } as const;
 
 /** The one console every part of the home page is drawn in: header, your message, the changes, the picture, the box. */
 export function Console({
@@ -17,13 +17,13 @@ export function Console({
   className,
   children,
 }: {
-  locale: Locale
-  ask?: string
-  say?: string
-  changes?: Change[] | undefined
-  failed?: boolean
-  className?: string
-  children?: ReactNode
+  locale: Locale;
+  ask?: string;
+  say?: string;
+  changes?: Change[] | undefined;
+  failed?: boolean;
+  className?: string;
+  children?: ReactNode;
 }) {
   return (
     <div className={cx('chat', 'console', className)} aria-hidden="true">
@@ -43,7 +43,12 @@ export function Console({
           <p className="wj-changes">
             <small>{w.changes[locale]}</small>
             {changes.map(({ mark, text, add, del, peek }, i) => (
-              <span key={i} className={cx(tone[mark], peek && 'has-peek')} style={v({ '--i': i })} dir="ltr">
+              <span
+                key={i}
+                className={cx(tone[mark], peek && 'has-peek')}
+                style={v({ '--i': i })}
+                dir="ltr"
+              >
                 <b>{mark}</b>
                 {text}
                 {add !== undefined && <em className="wj-add">+{add}</em>}
@@ -51,7 +56,13 @@ export function Console({
                 {peek && (
                   <code className="wj-peek">
                     {peek.map((line, k) => (
-                      <span key={k} className={cx(line.startsWith('+') && 'is-add', line.startsWith('-') && 'is-del')}>
+                      <span
+                        key={k}
+                        className={cx(
+                          line.startsWith('+') && 'is-add',
+                          line.startsWith('-') && 'is-del',
+                        )}
+                      >
                         {line}
                       </span>
                     ))}
@@ -65,5 +76,5 @@ export function Console({
       </div>
       <WjBox locale={locale} />
     </div>
-  )
+  );
 }

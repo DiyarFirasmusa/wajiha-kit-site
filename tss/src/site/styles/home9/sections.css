@@ -57,7 +57,6 @@
   outline-offset: 2px;
 }
 
-
 .show-panel {
   display: grid;
   align-items: center;
@@ -344,13 +343,28 @@
   background: linear-gradient(180deg, rgb(25 171 171 / 0.8), rgb(25 171 171 / 0.2));
 }
 
-.mock-chart i:nth-child(1) { height: 35%; }
-.mock-chart i:nth-child(2) { height: 55%; }
-.mock-chart i:nth-child(3) { height: 45%; }
-.mock-chart i:nth-child(4) { height: 70%; }
-.mock-chart i:nth-child(5) { height: 60%; }
-.mock-chart i:nth-child(6) { height: 85%; background: linear-gradient(180deg, var(--accent), rgb(217 119 87 / 0.2)); }
-.mock-chart i:nth-child(7) { height: 75%; }
+.mock-chart i:nth-child(1) {
+  height: 35%;
+}
+.mock-chart i:nth-child(2) {
+  height: 55%;
+}
+.mock-chart i:nth-child(3) {
+  height: 45%;
+}
+.mock-chart i:nth-child(4) {
+  height: 70%;
+}
+.mock-chart i:nth-child(5) {
+  height: 60%;
+}
+.mock-chart i:nth-child(6) {
+  height: 85%;
+  background: linear-gradient(180deg, var(--accent), rgb(217 119 87 / 0.2));
+}
+.mock-chart i:nth-child(7) {
+  height: 75%;
+}
 
 .mock-table {
   display: grid;
@@ -475,7 +489,6 @@
 .path-stop:hover .path-picture {
   translate: 0 -0.25rem;
 }
-
 
 .path-label {
   display: grid;
@@ -902,7 +915,6 @@
 }
 
 @media (max-width: 900px) {
-
   .start-split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -964,25 +976,78 @@
     animation: show-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(2) { animation-delay: 0.06s; }
-  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(3) { animation-delay: 0.12s; }
-  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(4) { animation-delay: 0.18s; }
+  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .show-words > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
 
   .builds.is-live .show-panel:not([data-hidden]) .browser {
     animation: show-window 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-nav, .mock-hero, .mock-products > span, .mock-side, .mock-stats > span, .mock-chart i, .mock-table > span) {
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-nav,
+      .mock-hero,
+      .mock-products > span,
+      .mock-side,
+      .mock-stats > span,
+      .mock-chart i,
+      .mock-table > span
+    ) {
     animation: show-piece 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-hero, .mock-stats > span:nth-child(1), .mock-chart i:nth-child(1), .mock-table > span:nth-child(1)) { animation-delay: 0.12s; }
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(1), .mock-stats > span:nth-child(2), .mock-chart i:nth-child(2), .mock-table > span:nth-child(2)) { animation-delay: 0.2s; }
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(2), .mock-stats > span:nth-child(3), .mock-chart i:nth-child(3), .mock-table > span:nth-child(3)) { animation-delay: 0.28s; }
-  .builds.is-live .show-panel:not([data-hidden]) :is(.mock-products > span:nth-child(3), .mock-chart i:nth-child(4)) { animation-delay: 0.36s; }
-  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(5) { animation-delay: 0.42s; }
-  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(6) { animation-delay: 0.48s; }
-  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(7) { animation-delay: 0.54s; }
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-hero,
+      .mock-stats > span:nth-child(1),
+      .mock-chart i:nth-child(1),
+      .mock-table > span:nth-child(1)
+    ) {
+    animation-delay: 0.12s;
+  }
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-products > span:nth-child(1),
+      .mock-stats > span:nth-child(2),
+      .mock-chart i:nth-child(2),
+      .mock-table > span:nth-child(2)
+    ) {
+    animation-delay: 0.2s;
+  }
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(
+      .mock-products > span:nth-child(2),
+      .mock-stats > span:nth-child(3),
+      .mock-chart i:nth-child(3),
+      .mock-table > span:nth-child(3)
+    ) {
+    animation-delay: 0.28s;
+  }
+  .builds.is-live
+    .show-panel:not([data-hidden])
+    :is(.mock-products > span:nth-child(3), .mock-chart i:nth-child(4)) {
+    animation-delay: 0.36s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(5) {
+    animation-delay: 0.42s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(6) {
+    animation-delay: 0.48s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .mock-chart i:nth-child(7) {
+    animation-delay: 0.54s;
+  }
 
   /* The bars of the chart grow from the bottom instead of sliding. */
   .builds.is-live .show-panel:not([data-hidden]) .mock-chart i {
@@ -1103,9 +1168,15 @@
     animation: show-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(2) { animation-delay: 0.08s; }
-  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(3) { animation-delay: 0.16s; }
-  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(4) { animation-delay: 0.24s; }
+  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .builds.is-live .show-panel:not([data-hidden]) .show-features li:nth-child(4) {
+    animation-delay: 0.24s;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1132,7 +1203,12 @@
   inset-inline-start: 0;
   width: 14%;
   border-radius: 999px;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(242 161 131 / 0.6) 45%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.95),
+    rgb(242 161 131 / 0.6) 45%,
+    transparent
+  );
   opacity: 0;
 }
 
@@ -1223,9 +1299,7 @@
   }
 }
 
-
 /* The message box and the copy button in the install window. */
-
 
 /* ---------- Why not just ask an AI: one console, split down the middle ----------
    The same project twice: on one side as an AI alone leaves it, on the other as the kit builds it.
@@ -1316,18 +1390,13 @@
   outline-offset: 3px;
 }
 
-
 /* The header has no line under it while scrolling: no edge and no reading bar. */
 
 .progress {
   display: none;
 }
 
-
-
-
 /* Both trees have the same number of lines, so every line sits level with the one opposite. */
-
 
 /* Each line of the reports: a few words, then a short example as it looks in the project. */
 
@@ -1335,7 +1404,6 @@
    Only the wrong files on the AI-alone side differ, in red with a warning. */
 
 /* Each point on two lines: a few words with the mark, then the example under them, set in like a tree line. */
-
 
 /* ---------- Why not just ask an AI: the same request, two results, a line you drag between them ---------- */
 @property --pos {
@@ -1490,10 +1558,14 @@
 
 @keyframes ba-pulse {
   0% {
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45), 0 0 0 0 rgb(255 255 255 / 0.55);
+    box-shadow:
+      0 0.5rem 1.5rem rgb(0 0 0 / 0.45),
+      0 0 0 0 rgb(255 255 255 / 0.55);
   }
   100% {
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45), 0 0 0 1.25rem rgb(255 255 255 / 0);
+    box-shadow:
+      0 0.5rem 1.5rem rgb(0 0 0 / 0.45),
+      0 0 0 1.25rem rgb(255 255 255 / 0);
   }
 }
 
@@ -1771,7 +1843,6 @@
   }
 }
 
-
 /* The two results stay a modest size, centred. */
 /* As wide as the other sections; kept short so it does not take the whole screen. */
 .ba {
@@ -1798,8 +1869,6 @@
 .ba-results {
   margin-block-start: 1.25rem;
 }
-
-
 
 /* The Arabic headline is the biggest words on the page, like the English one: it wraps inside its own column,
    balanced, so it never runs under the chat beside it. */
@@ -1839,7 +1908,6 @@
   font-size: 0.875rem;
 }
 
-
 /* Two quiet lines under the comparison: it is an illustration, and how this differs from a site builder. */
 .ba-note {
   margin: 0.75rem 0 0;
@@ -1853,4 +1921,3 @@
   margin-block-start: 1.5rem;
   color: var(--muted);
 }
-

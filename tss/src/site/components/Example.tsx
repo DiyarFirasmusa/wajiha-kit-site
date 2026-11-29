@@ -1,16 +1,22 @@
-import { home } from '../content/home9/home.ts'
-import { journeyWords as w } from '../content/home9/showcase.ts'
-import type { Locale } from '../content/types.ts'
-import { SectionMark } from './SectionMark.tsx'
-import { cx, v } from './util.ts'
-import { WjHead } from './WjHead.tsx'
+import { home } from '../content/home9/home.ts';
+import { journeyWords as w } from '../content/home9/showcase.ts';
+import type { Locale } from '../content/types.ts';
+import { SectionMark } from './SectionMark.tsx';
+import { cx, v } from './util.ts';
+import { WjHead } from './WjHead.tsx';
 
 /** "How it works": six steps in two rows of Wajiha consoles, joined by one line (client/road.ts draws it). */
 export function Example({ locale }: { locale: Locale }) {
   return (
     <section id="example" className="example">
       <div className="column section-head">
-        <SectionMark locale={locale} part={2} n={4} of={5} label={locale === 'ar' ? 'كيف تعمل' : 'How it works'} />
+        <SectionMark
+          locale={locale}
+          part={2}
+          n={4}
+          of={5}
+          label={locale === 'ar' ? 'كيف تعمل' : 'How it works'}
+        />
         <h2>{home.example[locale]}</h2>
         <p>{w.lead[locale]}</p>
       </div>
@@ -139,5 +145,5 @@ export function Example({ locale }: { locale: Locale }) {
         ))}
       </ol>
     </section>
-  )
+  );
 }

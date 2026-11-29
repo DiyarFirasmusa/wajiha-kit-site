@@ -45,7 +45,12 @@ html[data-theme='light'] .board-main input:focus-visible {
   box-shadow: 0 0 0 2px var(--paper);
 }
 
-html[data-theme='light'] .board .board-main :is(a, button, input):focus-visible:not(:is(.chat, .browser, .ba, .path-picture, .start-window, .dash, .mock, .command) *) {
+html[data-theme='light']
+  .board
+  .board-main
+  :is(a, button, input):focus-visible:not(
+    :is(.chat, .browser, .ba, .path-picture, .start-window, .dash, .mock, .command) *
+  ) {
   outline-color: #f4f0ea;
   box-shadow: 0 0 0 2px #0c0c0c;
 }
@@ -149,11 +154,39 @@ html[data-theme='light'] :is(.tree summary > span, [data-tree-group] > summary s
 
 /* The words in the black block, in light mode. The broad rule is kept at low weight (:where) so the
    narrower ones after it win by being more specific, never by !important. */
-html[data-theme='light'] .board .board-main :where(h1, h2, h3, p, strong, small, li, a, em, span, bdi, .path-label, .crumbs):where(:not(:is(.chat, .browser, .ba, .path-picture, .start-window, .dash, .mock, .command, .tree-hint, .ce-shot) *, .hero-start, .path-dot, .start-line-dot, .board-count)) {
+html[data-theme='light']
+  .board
+  .board-main
+  :where(h1, h2, h3, p, strong, small, li, a, em, span, bdi, .path-label, .crumbs):where(
+    :not(
+      :is(
+          .chat,
+          .browser,
+          .ba,
+          .path-picture,
+          .start-window,
+          .dash,
+          .mock,
+          .command,
+          .tree-hint,
+          .ce-shot
+        )
+        *,
+      .hero-start,
+      .path-dot,
+      .start-line-dot,
+      .board-count
+    )
+  ) {
   color: var(--dark-ivory);
 }
 
-html[data-theme='light'] .board .board-main :is(p, small, .doc-summary, .path-label p):not(:is(.chat, .browser, .ba, .path-picture, .start-window, .dash, .mock, .command) *) {
+html[data-theme='light']
+  .board
+  .board-main
+  :is(p, small, .doc-summary, .path-label p):not(
+    :is(.chat, .browser, .ba, .path-picture, .start-window, .dash, .mock, .command) *
+  ) {
   color: #d9d5cd;
 }
 

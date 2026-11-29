@@ -1,11 +1,11 @@
-import { PAGES } from '../content/guide/pages.ts'
-import { MAKER, YEAR } from '../content/guide/legal.ts'
-import { t } from '../content/guide/text.ts'
-import { content } from '../content/index.ts'
-import type { Locale } from '../content/types.ts'
-import { pageUrl, routeUrl } from '../lib/links.ts'
-import { REPO_URL, version } from '../lib/plugin.ts'
-import { KitMark } from './WjHead.tsx'
+import { MAKER, YEAR } from '../content/guide/legal.ts';
+import { PAGES } from '../content/guide/pages.ts';
+import { t } from '../content/guide/text.ts';
+import { content } from '../content/index.ts';
+import type { Locale } from '../content/types.ts';
+import { pageUrl, routeUrl } from '../lib/links.ts';
+import { REPO_URL, version } from '../lib/plugin.ts';
+import { KitMark } from './WjHead.tsx';
 
 const words = {
   about: t(
@@ -23,14 +23,15 @@ const words = {
     'An independent project, not made or endorsed by Anthropic. Claude is a name of Anthropic.',
     'مشروع مستقل، لم تصنعه ⁦Anthropic⁩ ولم تزكّه. و⁦Claude⁩ اسم تملكه ⁦Anthropic⁩.',
   ),
-}
-const siteLinks = t('Site links', 'روابط الموقع')
+};
+const siteLinks = t('Site links', 'روابط الموقع');
 
 /** The footer: a console window - the kit's strip on top, the links inside, the closing line as its status bar. */
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const { footer } = content[locale]
-  const home = routeUrl(locale, { kind: 'home' })
-  const page = (id: Parameters<typeof pageUrl>[1]) => [pageUrl(locale, id), PAGES[id].name[locale]] as const
+  const { footer } = content[locale];
+  const home = routeUrl(locale, { kind: 'home' });
+  const page = (id: Parameters<typeof pageUrl>[1]) =>
+    [pageUrl(locale, id), PAGES[id].name[locale]] as const;
   const columns = [
     {
       title: words.start,
@@ -42,19 +43,28 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         page('developers'),
       ],
     },
-    { title: words.kit, links: [page('docs'), page('skills'), page('agents'), page('rules'), page('checks')] },
-    { title: words.help, links: [page('questions'), page('changelog'), page('configuration'), page('modes')] },
+    {
+      title: words.kit,
+      links: [page('docs'), page('skills'), page('agents'), page('rules'), page('checks')],
+    },
+    {
+      title: words.help,
+      links: [page('questions'), page('changelog'), page('configuration'), page('modes')],
+    },
     {
       title: words.project,
       links: [
         [REPO_URL, footer.source],
         [`${REPO_URL}/blob/main/plugins/wajiha-kit/THIRD_PARTY_NOTICES.md`, footer.notices],
         [`${REPO_URL}/issues`, t('Report a problem', 'أبلغ عن مشكلة')[locale]],
-        [`${REPO_URL}/security/advisories/new`, t('Report a security problem', 'أبلغ عن مشكلة أمنية')[locale]],
+        [
+          `${REPO_URL}/security/advisories/new`,
+          t('Report a security problem', 'أبلغ عن مشكلة أمنية')[locale],
+        ],
       ],
     },
     { title: words.legal, links: [page('licence'), page('privacy'), page('terms')] },
-  ]
+  ];
   return (
     <footer className="foot">
       <div className="foot-window">
@@ -112,5 +122,5 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
     </footer>
-  )
+  );
 }

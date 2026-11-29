@@ -5,7 +5,12 @@
   position: absolute;
   inset: -15% -10%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgb(217 119 87 / 0.32), rgb(242 161 131 / 0.08) 60%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(217 119 87 / 0.32),
+    rgb(242 161 131 / 0.08) 60%,
+    transparent
+  );
   pointer-events: none;
 }
 

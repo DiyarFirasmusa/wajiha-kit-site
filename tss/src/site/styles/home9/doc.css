@@ -2,7 +2,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-
     @keyframes banner-away {
       to {
         opacity: 0.25;

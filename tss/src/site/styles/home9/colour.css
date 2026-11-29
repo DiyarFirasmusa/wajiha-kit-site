@@ -42,7 +42,12 @@ body::after {
   position: absolute;
   inset: -15% -10%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgb(217 119 87 / 0.32), rgb(242 161 131 / 0.08) 60%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(217 119 87 / 0.32),
+    rgb(242 161 131 / 0.08) 60%,
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -142,4 +147,3 @@ body::after {
 /* NUMBERS: a small round badge with the digit, like the steps in the docs. No more 01, 02, 03. */
 
 /* The header's links lose the digits and get a small dot that lights for the place you are. */
-

@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { NotFound } from '@/features/fallback/not-found';
 import { isLocale, type Locale } from '@/shared/lib/i18n/languages';
+import { NotFound } from '@/site/components/NotFound';
 
 // The language is the first part of every public URL: /ar/... and /en/... (LOCALES). `params.parse` returns
 // false for any other first segment, so the route does not match: the root splat (`$.tsx`) answers a real 404,

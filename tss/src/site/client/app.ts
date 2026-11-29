@@ -1,27 +1,27 @@
-import { initAlive } from './alive.ts'
-import { initBoardLife } from './board-life.ts'
-import { initCopy } from './copy-button.ts'
-import { initTree } from './docs-tree.ts'
-import { initExternalLinks } from './external-links.ts'
-import { initFinder } from './finder.ts'
-import { initGate } from './gate.ts'
-import { initLife } from './life.ts'
-import { initLive } from './live.ts'
-import { initBeforeAfter } from './before-after.ts'
-import { initChrome } from './page-chrome.ts'
-import { initShareLink } from './share-link.ts'
-import { initPointer } from './pointer.ts'
-import { initReveal } from './reveal.ts'
-import { initTilt } from './tilt.ts'
-import { initTabs } from './tabs.ts'
-import { initToc } from './toc.ts'
-import { initTopSearch } from './top-search.ts'
-import { initVs } from './vs.ts'
-import { initHub } from './hub.ts'
-import { initSelect } from './select.ts'
-import { initRoad } from './road.ts'
-import { initAim } from './aim.ts'
-import { initCalm } from './calm.ts'
+import { initAim } from './aim.ts';
+import { initAlive } from './alive.ts';
+import { initBeforeAfter } from './before-after.ts';
+import { initBoardLife } from './board-life.ts';
+import { initCalm } from './calm.ts';
+import { initCopy } from './copy-button.ts';
+import { initTree } from './docs-tree.ts';
+import { initExternalLinks } from './external-links.ts';
+import { initFinder } from './finder.ts';
+import { initGate } from './gate.ts';
+import { initHub } from './hub.ts';
+import { initLife } from './life.ts';
+import { initLive } from './live.ts';
+import { initChrome } from './page-chrome.ts';
+import { initPointer } from './pointer.ts';
+import { initReveal } from './reveal.ts';
+import { initRoad } from './road.ts';
+import { initSelect } from './select.ts';
+import { initShareLink } from './share-link.ts';
+import { initTabs } from './tabs.ts';
+import { initTilt } from './tilt.ts';
+import { initToc } from './toc.ts';
+import { initTopSearch } from './top-search.ts';
+import { initVs } from './vs.ts';
 
 /**
  * Starts the page's scripts once React has put the page in the document (useSiteScripts in
@@ -53,12 +53,12 @@ export function startSiteScripts(signal: AbortSignal): void {
     ['road', () => initRoad(signal)],
     ['aim', () => initAim(signal)],
     ['calm', () => initCalm(signal)],
-  ]
+  ];
   for (const [name, start] of starters) {
     try {
-      start()
+      start();
     } catch (error) {
-      console.error(`Wajiha Kit: the ${name} script did not start`, error)
+      console.error(`Wajiha Kit: the ${name} script did not start`, error);
     }
   }
 }

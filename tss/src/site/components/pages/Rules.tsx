@@ -1,14 +1,14 @@
-import { ruleGuides } from '../../content/guide/rules.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import { content } from '../../content/index.ts'
-import type { Locale } from '../../content/types.ts'
-import { ruleUrl } from '../../lib/links.ts'
-import { ruleFiles } from '../../lib/plugin-details.ts'
-import { Block } from '../guide/blocks.tsx'
+import { ruleGuides } from '../../content/guide/rules.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { ruleUrl } from '../../lib/links.ts';
+import { ruleFiles } from '../../lib/plugin-details.ts';
+import { Block } from '../guide/blocks.tsx';
 
 export function Rules({ locale }: { locale: Locale }) {
-  const { rules } = content[locale]
+  const { rules } = content[locale];
   const words = {
     what: t('What a rule is', 'ما هي القاعدة'),
     whatText: t(
@@ -18,20 +18,47 @@ export function Rules({ locale }: { locale: Locale }) {
     show: t('The {n} rules', 'القواعد ({n})'),
     how: t('How a rule works', 'كيف تعمل القاعدة'),
     steps: [
-      t('Setup copies the rules for your project type into the folder .claude/rules/ and adapts them to the tools your project uses.', 'ينسخ الإعداد قواعد نوع مشروعك إلى مجلد ⁦.claude/rules/⁩ ويضبطها لتناسب الأدوات التي يستخدمها مشروعك.'),
-      t('At the top of most files is a list of paths. The assistant reads the rule when it works on a file that matches one of them.', 'في أعلى أغلب الملفات قائمة مسارات. وعندما يعمل المساعد على ملف يطابق أحدها، يقرأ القاعدة.'),
-      t('They are ordinary files in your project folder. Edit them, and your team reviews the change like any other.', 'هي ملفات عادية في مجلد مشروعك. عدّلها، وسيراجع فريقك التغيير كأي تغيير آخر.'),
+      t(
+        'Setup copies the rules for your project type into the folder .claude/rules/ and adapts them to the tools your project uses.',
+        'ينسخ الإعداد قواعد نوع مشروعك إلى مجلد ⁦.claude/rules/⁩ ويضبطها لتناسب الأدوات التي يستخدمها مشروعك.',
+      ),
+      t(
+        'At the top of most files is a list of paths. The assistant reads the rule when it works on a file that matches one of them.',
+        'في أعلى أغلب الملفات قائمة مسارات. وعندما يعمل المساعد على ملف يطابق أحدها، يقرأ القاعدة.',
+      ),
+      t(
+        'They are ordinary files in your project folder. Edit them, and your team reviews the change like any other.',
+        'هي ملفات عادية في مجلد مشروعك. عدّلها، وسيراجع فريقك التغيير كأي تغيير آخر.',
+      ),
     ],
     bar: t('The quality bar, the most important rule', 'معيار الجودة، وهو أهم قاعدة'),
     barItems: [
-      t('Strict types: no any (a way to skip checks), no forced conversions, no ignored errors.', 'أنواع صارمة: لا any (وهي طريقة لتجاوز الفحص)، ولا تحويل بالإجبار، ولا أخطاء متجاهلة.'),
-      t('Small files with honest names, and no unused code.', 'ملفات صغيرة بأسماء صادقة، وبلا كود غير مستخدم.'),
-      t('Every screen has a design for loading, error, empty and success.', 'لكل شاشة تصميم لحالات التحميل والخطأ والفراغ والنجاح.'),
-      t('Buttons big enough to touch (at least 44 pixels), and use by keyboard and screen readers.', 'أزرار كبيرة بما يكفي للمس (لا تقل عن 44 بكسل)، وتعمل بلوحة المفاتيح وقارئات الشاشة.'),
-      t('Arabic and English, with right-to-left handled by logical CSS (styling that follows the reading direction).', 'دعم العربية والإنجليزية، مع معالجة الاتجاه من اليمين إلى اليسار بـ CSS منطقي (تنسيق يتبع اتجاه القراءة).'),
-      t('Tests with every change, and no claim of a check that did not run.', 'اختبارات مع كل تغيير، ولا يقول المساعد إنه فحص شيئا لم يفحصه.'),
+      t(
+        'Strict types: no any (a way to skip checks), no forced conversions, no ignored errors.',
+        'أنواع صارمة: لا any (وهي طريقة لتجاوز الفحص)، ولا تحويل بالإجبار، ولا أخطاء متجاهلة.',
+      ),
+      t(
+        'Small files with honest names, and no unused code.',
+        'ملفات صغيرة بأسماء صادقة، وبلا كود غير مستخدم.',
+      ),
+      t(
+        'Every screen has a design for loading, error, empty and success.',
+        'لكل شاشة تصميم لحالات التحميل والخطأ والفراغ والنجاح.',
+      ),
+      t(
+        'Buttons big enough to touch (at least 44 pixels), and use by keyboard and screen readers.',
+        'أزرار كبيرة بما يكفي للمس (لا تقل عن 44 بكسل)، وتعمل بلوحة المفاتيح وقارئات الشاشة.',
+      ),
+      t(
+        'Arabic and English, with right-to-left handled by logical CSS (styling that follows the reading direction).',
+        'دعم العربية والإنجليزية، مع معالجة الاتجاه من اليمين إلى اليسار بـ CSS منطقي (تنسيق يتبع اتجاه القراءة).',
+      ),
+      t(
+        'Tests with every change, and no claim of a check that did not run.',
+        'اختبارات مع كل تغيير، ولا يقول المساعد إنه فحص شيئا لم يفحصه.',
+      ),
     ],
-  }
+  };
   // The first few globs say enough.
   // The paths in plain words: a reader sees "screen files", not a pattern like **/*.{jsx,tsx}. The exact paths are on each rule's page.
   const KINDS = [
@@ -39,16 +66,21 @@ export function Rules({ locale }: { locale: Locale }) {
     [/\.(tsx|jsx|vue|svelte)|components|pages|routes/, t('screen files', 'ملفات الشاشات')],
     [/test|spec|e2e/, t('test files', 'ملفات الاختبار')],
     [/\.(css|scss)|styles?/, t('style files', 'ملفات التنسيق')],
-    [/api|services?|auth|query|queries|hooks?/, t('data and service files', 'ملفات البيانات والخدمات')],
+    [
+      /api|services?|auth|query|queries|hooks?/,
+      t('data and service files', 'ملفات البيانات والخدمات'),
+    ],
     [/\.(json|ya?ml)|config/, t('settings files', 'ملفات الإعدادات')],
     [/\.mdx?|docs/, t('documents', 'المستندات')],
     [/\.(ts|js|mjs)/, t('code files', 'ملفات الكود')],
-  ] as const
+  ] as const;
   const plain = (paths: string[]): string => {
-    const text = paths.join(' ')
-    const found = KINDS.filter(([pattern]) => pattern.test(text)).map(([, name]) => name[locale])
-    return (found.length > 0 ? found.slice(0, 3) : [t('matching files', 'الملفات المطابقة')[locale]]).join(locale === 'ar' ? '، ' : ', ')
-  }
+    const text = paths.join(' ');
+    const found = KINDS.filter(([pattern]) => pattern.test(text)).map(([, name]) => name[locale]);
+    return (
+      found.length > 0 ? found.slice(0, 3) : [t('matching files', 'الملفات المطابقة')[locale]]
+    ).join(locale === 'ar' ? '، ' : ', ');
+  };
   return (
     <>
       <Block id="what" title={words.what[locale]} lead={words.whatText[locale]} />
@@ -68,16 +100,19 @@ export function Rules({ locale }: { locale: Locale }) {
       </Block>
       {Object.entries(ruleFiles).map(([group, files], g) => {
         // The "read when" line is said once for each run of rules that share it.
-        let last = ''
+        let last = '';
         return (
           <Block key={group} title={rules.groups[group] ?? group}>
             <details className="fold-all" open={g === 0}>
               <summary>{words.show[locale].replace('{n}', String(files.length))}</summary>
               <dl className="rows">
                 {files.map(({ key, name, paths }) => {
-                  const when = paths.length > 0 ? `${ui.loadsFor[locale]}: ${plain(paths)}` : ui.always[locale]
-                  const said = when === last
-                  last = when
+                  const when =
+                    paths.length > 0
+                      ? `${ui.loadsFor[locale]}: ${plain(paths)}`
+                      : ui.always[locale];
+                  const said = when === last;
+                  last = when;
                   return (
                     <div key={key}>
                       <dt>
@@ -90,13 +125,13 @@ export function Rules({ locale }: { locale: Locale }) {
                         {!said && <small>{when}</small>}
                       </dd>
                     </div>
-                  )
+                  );
                 })}
               </dl>
             </details>
           </Block>
-        )
+        );
       })}
     </>
-  )
+  );
 }

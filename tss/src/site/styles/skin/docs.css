@@ -207,7 +207,8 @@ html:not([data-theme='light']) .doc .hub-kinds a {
   letter-spacing: 0;
 }
 
-html[data-theme='light'] :is(.toc a:not([aria-current]), .toc-mini a, .doc .crumbs a, .tree a:not([aria-current])) {
+html[data-theme='light']
+  :is(.toc a:not([aria-current]), .toc-mini a, .doc .crumbs a, .tree a:not([aria-current])) {
   color: rgb(var(--paper-ink-rgb) / 0.74);
 }
 

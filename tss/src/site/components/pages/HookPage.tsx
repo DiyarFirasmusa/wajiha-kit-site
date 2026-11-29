@@ -1,29 +1,32 @@
-import { gate, guards, hookEffects } from '../../content/guide/checks.ts'
-import { hookPurpose } from '../../content/guide/purpose.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import { content } from '../../content/index.ts'
-import type { HookEvent, Locale } from '../../content/types.ts'
-import { REPO_URL } from '../../lib/plugin.ts'
-import { hookRuns } from '../../lib/reference.ts'
-import { Block, InShort } from '../guide/blocks.tsx'
+import { gate, guards, hookEffects } from '../../content/guide/checks.ts';
+import { hookPurpose } from '../../content/guide/purpose.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import { content } from '../../content/index.ts';
+import type { HookEvent, Locale } from '../../content/types.ts';
+import { REPO_URL } from '../../lib/plugin.ts';
+import { hookRuns } from '../../lib/reference.ts';
+import { Block, InShort } from '../guide/blocks.tsx';
 
 const words = {
   effect: t('What it can do', 'ماذا يستطيع أن يفعل'),
   runs: t('Scripts', 'السكربتات'),
   does: t('What happens', 'ماذا يحدث'),
   exact: t('Script by script', 'سكربت بعد سكربت'),
-  exactLead: t('Each script’s own description, exactly as written at the top of its file, in English.', 'وصف كل سكربت كما هو مكتوب في أعلى ملفه، بالإنجليزية.'),
+  exactLead: t(
+    'Each script’s own description, exactly as written at the top of its file, in English.',
+    'وصف كل سكربت كما هو مكتوب في أعلى ملفه، بالإنجليزية.',
+  ),
   matcher: t('Runs on', 'يعمل عند'),
   any: t('Every time', 'كل مرة'),
   limit: t('Time limit', 'المهلة'),
   seconds: t('seconds', 'ثانية'),
   refuses: t('What it refuses', 'ماذا يرفض'),
   gate: t('The final check, step by step', 'الفحص الأخير خطوة بخطوة'),
-}
+};
 
 export function HookPage({ event, locale }: { event: HookEvent; locale: Locale }) {
-  const runs = hookRuns(event)
+  const runs = hookRuns(event);
   return (
     <>
       <dl className="glance">
@@ -101,7 +104,10 @@ export function HookPage({ event, locale }: { event: HookEvent; locale: Locale }
                 .replace(/([^\n])\n[ \t]*(?=[^\n])/g, '$1 ')
                 .replace(/^[ \t]+/gm, '')}
             </pre>
-            <a className="source-link" href={`${REPO_URL}/blob/main/plugins/wajiha-kit/scripts/${script}`}>
+            <a
+              className="source-link"
+              href={`${REPO_URL}/blob/main/plugins/wajiha-kit/scripts/${script}`}
+            >
               {ui.onGitHub[locale]}
               <span className="sr-only">: {script}</span>
             </a>
@@ -109,5 +115,5 @@ export function HookPage({ event, locale }: { event: HookEvent; locale: Locale }
         ))}
       </Block>
     </>
-  )
+  );
 }

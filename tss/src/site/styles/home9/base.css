@@ -129,7 +129,9 @@ main:focus,
   border-inline-start: 1px solid rgb(241 237 231 / 0.32);
   text-align: center;
   outline-offset: -5px;
-  transition: background-color 0.25s, color 0.25s;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .js .command button {

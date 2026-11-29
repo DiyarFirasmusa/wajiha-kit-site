@@ -1,35 +1,57 @@
-import { after, build, installFlow, limits, maintenance, needs, questions, questionsLead, summary } from '../../content/guide/start.ts'
-import { t } from '../../content/guide/text.ts'
-import { content } from '../../content/index.ts'
-import type { Locale } from '../../content/types.ts'
-import { pageUrl } from '../../lib/links.ts'
-import { Block, CommandBox } from '../guide/blocks.tsx'
+import {
+  after,
+  build,
+  installFlow,
+  limits,
+  maintenance,
+  needs,
+  questions,
+  questionsLead,
+  summary,
+} from '../../content/guide/start.ts';
+import { t } from '../../content/guide/text.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { pageUrl } from '../../lib/links.ts';
+import { Block, CommandBox } from '../guide/blocks.tsx';
 
 const words = {
   before: t('What you need first', 'ما تحتاجه أولا'),
   beforeLead: t('Three things, once.', 'ثلاثة أشياء، مرة واحدة.'),
   plain: [
-    t('The Claude app, with a plan that includes the Code tab.', 'تطبيق ⁦Claude⁩ بخطة تتضمن تبويب ⁦Code⁩.'),
+    t(
+      'The Claude app, with a plan that includes the Code tab.',
+      'تطبيق ⁦Claude⁩ بخطة تتضمن تبويب ⁦Code⁩.',
+    ),
     t('A computer.', 'حاسوب.'),
-    t('Claude installs the small helper programs for you, after you say yes.', 'يثبّت ⁦Claude⁩ البرامج المساعدة الصغيرة لك بعد موافقتك.'),
+    t(
+      'Claude installs the small helper programs for you, after you say yes.',
+      'يثبّت ⁦Claude⁩ البرامج المساعدة الصغيرة لك بعد موافقتك.',
+    ),
   ],
-  details: t('Technical details (versions, Windows notes)', 'تفاصيل تقنية (الإصدارات وملاحظات ويندوز)'),
+  details: t(
+    'Technical details (versions, Windows notes)',
+    'تفاصيل تقنية (الإصدارات وملاحظات ويندوز)',
+  ),
   install: t('Install the kit', 'ثبّت الإضافة'),
   answer: t('Answer a few questions', 'أجب عن بضعة أسئلة'),
   approve: t('Say yes to the summary', 'وافق على الملخص'),
   built: t('It builds your project', 'يُبنى مشروعك'),
   files: t('What you get', 'ماذا تحصل عليه'),
-  filesLead: t('Your project is ready to open and change. Besides your pages, the kit adds these files.', 'مشروعك جاهز لتفتحه وتغيّره. وإلى جانب صفحاتك، تضيف الإضافة هذه الملفات.'),
+  filesLead: t(
+    'Your project is ready to open and change. Besides your pages, the kit adds these files.',
+    'مشروعك جاهز لتفتحه وتغيّره. وإلى جانب صفحاتك، تضيف الإضافة هذه الملفات.',
+  ),
   next: t('Keep going in plain sentences', 'تابع بجمل بسيطة'),
   nextLead: t('Say what you want, the way you would tell a person.', 'قل ما تريده كما تقوله لشخص.'),
   examples: t('See what you can say', 'شاهد ما يمكنك أن تقوله'),
   limits: t('What to keep in mind', 'ما يجب أن تتذكره'),
   keep: t('Update, share and remove', 'التحديث والمشاركة والإزالة'),
   seeQuestions: t('See every question the setup asks', 'شاهد كل سؤال يسأله الإعداد'),
-}
+};
 
 export function GetStarted({ locale }: { locale: Locale }) {
-  const { install } = content[locale]
+  const { install } = content[locale];
   return (
     <>
       <Block id="before" title={words.before[locale]} lead={words.beforeLead[locale]}>
@@ -63,7 +85,13 @@ export function GetStarted({ locale }: { locale: Locale }) {
             <li key={i}>
               <h3>{title[locale]}</h3>
               <p>{text[locale]}</p>
-              {copy && <CommandBox command={typeof copy === 'string' ? copy : copy[locale]} install={install} message={typeof copy !== 'string'} />}
+              {copy && (
+                <CommandBox
+                  command={typeof copy === 'string' ? copy : copy[locale]}
+                  install={install}
+                  message={typeof copy !== 'string'}
+                />
+              )}
             </li>
           ))}
         </ol>
@@ -119,5 +147,5 @@ export function GetStarted({ locale }: { locale: Locale }) {
         </div>
       </Block>
     </>
-  )
+  );
 }

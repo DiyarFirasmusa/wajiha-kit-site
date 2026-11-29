@@ -1,4 +1,4 @@
-import { t } from '../guide/text.ts'
+import { t } from '../guide/text.ts';
 
 /** The small cards that float beside the windows of "What you can build" and "Start", like the two beside the opening chat. */
 export const floats = {
@@ -43,4 +43,4 @@ export const floats = {
     head: t('You say yes twice', 'توافق مرتين فقط'),
     rows: [t('The plan', 'الخطة'), t('Saving', 'الحفظ')],
   },
-}
+};

@@ -386,7 +386,6 @@
   }
 }
 
-
 @media (max-width: 620px) {
   .chat.live {
     height: 27rem;
@@ -429,7 +428,6 @@
   background: var(--amber, #f2a183);
 }
 
-
 /* A copy box that holds a sentence: it wraps, reads in the page's language and keeps the plain font. */
 .command.is-message {
   text-align: start;
@@ -441,7 +439,6 @@
   line-height: 1.65;
   white-space: pre-line;
 }
-
 
 /* The small pause button in the corner of the playing chat. */
 .chat.live {
@@ -486,6 +483,3 @@
 [dir='rtl'] .chat.is-paused .chat-pause i {
   scale: -1 1;
 }
-
-
-

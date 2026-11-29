@@ -1,15 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { ARTICLE } from '../fixtures/app';
 import { tags } from '../fixtures/html';
 
-const HTML_PATHS = [
-  '/ar',
-  '/en/about',
-  '/en/contact',
-  `/ar/news/${ARTICLE.slug}`,
-  '/en/nope',
-  '/zz',
-];
+const HTML_PATHS = ['/ar', '/en/about', '/en/contact', '/ar/skills/review/', '/en/nope', '/zz'];
 
 test.describe('security headers on every HTML response', () => {
   for (const path of HTML_PATHS) {

@@ -1,5 +1,5 @@
-import type { Bilingual } from '../catalogue.ts'
-import { t } from './text.ts'
+import type { Bilingual } from '../catalogue.ts';
+import { t } from './text.ts';
 
 export type PageId =
   | 'docs'
@@ -20,20 +20,20 @@ export type PageId =
   | 'developers'
   | 'licence'
   | 'privacy'
-  | 'terms'
+  | 'terms';
 
 export interface PageInfo {
-  id: PageId
-  name: Bilingual
-  title: Bilingual
-  lead: Bilingual
+  id: PageId;
+  name: Bilingual;
+  title: Bilingual;
+  lead: Bilingual;
   /** Which frame of the film stands behind its title. */
-  still: string
+  still: string;
 }
 
 export interface PageSection {
-  title: Bilingual
-  pages: PageId[]
+  title: Bilingual;
+  pages: PageId[];
 }
 
 export const PAGES: Record<PageId, PageInfo> = {
@@ -41,7 +41,10 @@ export const PAGES: Record<PageId, PageInfo> = {
     id: 'docs',
     still: 'skills',
     name: t('Guide', 'الدليل'),
-    title: t('The guide: from your first idea to a working project.', 'الدليل: من فكرتك الأولى إلى مشروع يعمل.'),
+    title: t(
+      'The guide: from your first idea to a working project.',
+      'الدليل: من فكرتك الأولى إلى مشروع يعمل.',
+    ),
     lead: t(
       'Start with the first pages. The rest explains what works for you behind the scenes, and you can skip it.',
       'ابدأ بالصفحات الأولى. وما بعدها يشرح ما يعمل لأجلك في الخلفية، ويمكنك تجاوزه.',
@@ -109,14 +112,20 @@ export const PAGES: Record<PageId, PageInfo> = {
     still: 'dashboard',
     name: t('Everything it does', 'كل ما تفعله'),
     title: t('Everything it does, in one page.', 'كل ما تفعله الإضافة، في صفحة واحدة.'),
-    lead: t('A plain list of what the current version gives you, with a link to the part that explains each.', 'قائمة بسيطة بما يعطيك إياه الإصدار الحالي، مع رابط إلى شرح كل جزء.'),
+    lead: t(
+      'A plain list of what the current version gives you, with a link to the part that explains each.',
+      'قائمة بسيطة بما يعطيك إياه الإصدار الحالي، مع رابط إلى شرح كل جزء.',
+    ),
   },
   'project-types': {
     id: 'project-types',
     still: 'both',
     name: t('What can I build?', 'ماذا تستطيع أن تبني؟'),
     title: t('What can I build?', 'ماذا تستطيع أن تبني؟'),
-    lead: t('A website, a dashboard, or both in one project. Pick what fits your idea and the kit prepares the rest.', 'موقع أو لوحة تحكم أو الاثنان في مشروع واحد. اختر ما يناسب فكرتك، وتجهز الإضافة الباقي.'),
+    lead: t(
+      'A website, a dashboard, or both in one project. Pick what fits your idea and the kit prepares the rest.',
+      'موقع أو لوحة تحكم أو الاثنان في مشروع واحد. اختر ما يناسب فكرتك، وتجهز الإضافة الباقي.',
+    ),
   },
   rules: {
     id: 'rules',
@@ -132,7 +141,10 @@ export const PAGES: Record<PageId, PageInfo> = {
     id: 'checks',
     still: 'checks',
     name: t('Safety checks', 'فحوص الأمان'),
-    title: t('Safety checks: they work even when the assistant forgets.', 'فحوص الأمان: تعمل حتى لو نسي المساعد.'),
+    title: t(
+      'Safety checks: they work even when the assistant forgets.',
+      'فحوص الأمان: تعمل حتى لو نسي المساعد.',
+    ),
     lead: t(
       'Small programs that run by themselves at fixed moments. They stop risky actions and check the work, so the checks themselves do not depend on the assistant remembering.',
       'برامج صغيرة تعمل وحدها في لحظات محددة. توقف الأفعال الخطرة وتفحص العمل، فلا تعتمد الفحوص نفسها على أن يتذكر المساعد.',
@@ -143,66 +155,105 @@ export const PAGES: Record<PageId, PageInfo> = {
     still: 'website',
     name: t('Settings', 'الإعدادات'),
     title: t('One file for the settings.', 'ملف واحد للإعدادات.'),
-    lead: t('Setup writes .claude/wajiha-kit.json. Change a value there and the skills, specialists and safety checks follow.', 'الملف ⁦.claude/wajiha-kit.json⁩ يكتبه الإعداد. غيّر قيمة فيه، فتتبعها المهارات والمختصون وفحوص الأمان.'),
+    lead: t(
+      'Setup writes .claude/wajiha-kit.json. Change a value there and the skills, specialists and safety checks follow.',
+      'الملف ⁦.claude/wajiha-kit.json⁩ يكتبه الإعداد. غيّر قيمة فيه، فتتبعها المهارات والمختصون وفحوص الأمان.',
+    ),
   },
   refactor: {
     id: 'refactor',
     still: 'broken',
     name: t('Fix an old project', 'إصلاح مشروع قديم'),
     title: t('Fix an old, messy project.', 'أصلح مشروعا قديما وفوضويا.'),
-    lead: t('Refactor mode measures the mess, plans seven phases and runs one at a time, without changing what the app does.', 'نمط إعادة الهيكلة يقيس حجم الفوضى، ثم يخطط سبع مراحل وينفذها واحدة واحدة، دون أن يغير ما يفعله التطبيق.'),
+    lead: t(
+      'Refactor mode measures the mess, plans seven phases and runs one at a time, without changing what the app does.',
+      'نمط إعادة الهيكلة يقيس حجم الفوضى، ثم يخطط سبع مراحل وينفذها واحدة واحدة، دون أن يغير ما يفعله التطبيق.',
+    ),
   },
   examples: {
     id: 'examples',
     still: 'mark',
     name: t('What can I say?', 'ماذا أقول؟'),
     title: t('What can I say?', 'ماذا أقول؟'),
-    lead: t('Find what you want to do, copy the sentence, or say it in your own words.', 'ابحث عما تريد فعله، وانسخ الجملة، أو قلها بكلماتك.'),
+    lead: t(
+      'Find what you want to do, copy the sentence, or say it in your own words.',
+      'ابحث عما تريد فعله، وانسخ الجملة، أو قلها بكلماتك.',
+    ),
   },
   questions: {
     id: 'questions',
     still: 'gate',
     name: t('Questions', 'الأسئلة'),
     title: t('Questions and problems.', 'أسئلة ومشكلات.'),
-    lead: t('Honest answers about cost, safety and limits, and what to do when something does not work.', 'إجابات صريحة عن التكلفة والأمان والحدود، وماذا تفعل عندما لا يعمل شيء.'),
+    lead: t(
+      'Honest answers about cost, safety and limits, and what to do when something does not work.',
+      'إجابات صريحة عن التكلفة والأمان والحدود، وماذا تفعل عندما لا يعمل شيء.',
+    ),
   },
   developers: {
     id: 'developers',
     still: 'skills',
     name: t('For developers', 'للمطورين'),
     title: t('For developers and vibe coders.', 'للمطورين ولمن يبني بالذكاء الاصطناعي.'),
-    lead: t('Install from a terminal, what setup writes into your project, what the checks do and do not do.', 'التثبيت من الطرفية، وما يكتبه الإعداد في مشروعك، وماذا تفعل الفحوص وماذا لا تفعل.'),
+    lead: t(
+      'Install from a terminal, what setup writes into your project, what the checks do and do not do.',
+      'التثبيت من الطرفية، وما يكتبه الإعداد في مشروعك، وماذا تفعل الفحوص وماذا لا تفعل.',
+    ),
   },
   licence: {
     id: 'licence',
     still: 'skills',
     name: t('Rights and licence', 'الحقوق والترخيص'),
     title: t('Rights and licence.', 'الحقوق والترخيص.'),
-    lead: t('Who made Wajiha Kit, what you may do with it, and whose names are whose.', 'من صنع واجهة، وماذا يحق لك أن تفعل بها، ولمن تعود الأسماء.'),
+    lead: t(
+      'Who made Wajiha Kit, what you may do with it, and whose names are whose.',
+      'من صنع واجهة، وماذا يحق لك أن تفعل بها، ولمن تعود الأسماء.',
+    ),
   },
   privacy: {
     id: 'privacy',
     still: 'skills',
     name: t('Privacy', 'الخصوصية'),
     title: t('Privacy.', 'الخصوصية.'),
-    lead: t('What this website and the kit do with your information, in plain words.', 'ماذا يفعل هذا الموقع والإضافة بمعلوماتك، بكلمات بسيطة.'),
+    lead: t(
+      'What this website and the kit do with your information, in plain words.',
+      'ماذا يفعل هذا الموقع والإضافة بمعلوماتك، بكلمات بسيطة.',
+    ),
   },
   terms: {
     id: 'terms',
     still: 'skills',
     name: t('Terms of use', 'شروط الاستخدام'),
     title: t('Terms of use.', 'شروط الاستخدام.'),
-    lead: t('The simple rules for using this website and the kit.', 'القواعد البسيطة لاستخدام هذا الموقع والإضافة.'),
+    lead: t(
+      'The simple rules for using this website and the kit.',
+      'القواعد البسيطة لاستخدام هذا الموقع والإضافة.',
+    ),
   },
-}
+};
 
 export const SECTIONS: PageSection[] = [
-  { title: t('Start here', 'ابدأ من هنا'), pages: ['docs', 'guide', 'get-started', 'project-types', 'examples', 'developers'] },
+  {
+    title: t('Start here', 'ابدأ من هنا'),
+    pages: ['docs', 'guide', 'get-started', 'project-types', 'examples', 'developers'],
+  },
   { title: t('Help', 'مساعدة'), pages: ['questions'] },
-  { title: t('Behind the scenes', 'في الخلفية'), pages: ['skills', 'agents', 'rules', 'checks', 'features'] },
-  { title: t('More ways to work', 'طرق أخرى للعمل'), pages: ['modes', 'configuration', 'refactor'] },
+  {
+    title: t('Behind the scenes', 'في الخلفية'),
+    pages: ['skills', 'agents', 'rules', 'checks', 'features'],
+  },
+  {
+    title: t('More ways to work', 'طرق أخرى للعمل'),
+    pages: ['modes', 'configuration', 'refactor'],
+  },
   { title: t('About', 'عن واجهة'), pages: ['changelog', 'licence', 'privacy', 'terms'] },
-]
+];
 
 /** The links in the header. */
-export const HEADER_PAGES: PageId[] = ['guide', 'get-started', 'project-types', 'examples', 'questions']
+export const HEADER_PAGES: PageId[] = [
+  'guide',
+  'get-started',
+  'project-types',
+  'examples',
+  'questions',
+];

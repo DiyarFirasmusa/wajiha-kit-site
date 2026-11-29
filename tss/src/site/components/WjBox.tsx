@@ -1,5 +1,5 @@
-import { wajihaConsole as w } from '../content/home9/console.ts'
-import type { Locale } from '../content/types.ts'
+import { wajihaConsole as w } from '../content/home9/console.ts';
+import type { Locale } from '../content/types.ts';
 
 /** Wajiha's own box at the bottom of every console: where you write, what is promised, and the send button. */
 export function WjBox({ locale, live = false }: { locale: Locale; live?: boolean }) {
@@ -20,5 +20,5 @@ export function WjBox({ locale, live = false }: { locale: Locale; live?: boolean
         </span>
       </p>
     </div>
-  )
+  );
 }

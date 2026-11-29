@@ -2,11 +2,11 @@ import { createRouter } from '@tanstack/react-router';
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import type { i18n as I18n } from 'i18next';
-import { NotFound } from '@/features/fallback/not-found';
 import { DefaultCatchBoundary } from '@/features/fallback/route-error';
 import { createI18n } from '@/shared/lib/i18n/create-i18n';
 import { DEFAULT_LOCALE, localeFromPath, type Locale } from '@/shared/lib/i18n/languages';
 import { nonceFor } from '@/shared/server/security-headers';
+import { NotFound } from '@/site/components/NotFound';
 import { routeTree } from './routeTree.gen';
 
 export type RouterContext = { i18n: I18n };

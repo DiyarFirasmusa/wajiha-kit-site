@@ -1,25 +1,34 @@
-import { floats as fl } from '../content/home9/floats.ts'
-import { installWords as w } from '../content/home9/showcase.ts'
-import { installFlow, installMessage, needs } from '../content/home9/start.ts'
-import type { Locale } from '../content/types.ts'
-import { SectionMark } from './SectionMark.tsx'
-import { WjHead } from './WjHead.tsx'
+import { floats as fl } from '../content/home9/floats.ts';
+import { installWords as w } from '../content/home9/showcase.ts';
+import { installFlow, installMessage, needs } from '../content/home9/start.ts';
+import type { Locale } from '../content/types.ts';
+import { SectionMark } from './SectionMark.tsx';
+import { WjHead } from './WjHead.tsx';
 
-const isolates = new RegExp('[⁦⁩]', 'g')
+const isolates = new RegExp('[⁦⁩]', 'g');
 
 /** "Start": the two steps, and the message to copy into Claude (client/copy-button.ts). */
 export function GetIt({ locale }: { locale: Locale }) {
-  const message = installMessage[locale]
+  const message = installMessage[locale];
   // The message is one line of words and then the commands: each command is shown as a line of code, left to right.
   const lines = message.split(String.fromCharCode(10)).map((line) => {
-    const text = line.replace(isolates, '')
-    return { text: text.startsWith('claude plugin') ? text : line, command: text.startsWith('claude plugin') }
-  })
+    const text = line.replace(isolates, '');
+    return {
+      text: text.startsWith('claude plugin') ? text : line,
+      command: text.startsWith('claude plugin'),
+    };
+  });
   return (
     <section id="install" className="get-it">
       <div className="column start-split" data-alive="" data-aim="copy">
         <div className="start-side">
-          <SectionMark locale={locale} part={3} n={5} of={5} label={locale === 'ar' ? 'ابدأ' : 'Start'} />
+          <SectionMark
+            locale={locale}
+            part={3}
+            n={5}
+            of={5}
+            label={locale === 'ar' ? 'ابدأ' : 'Start'}
+          />
           <h2>{w.title[locale]}</h2>
           <p className="start-lead">{w.lead[locale]}</p>
           <ol className="start-line">
@@ -119,5 +128,5 @@ export function GetIt({ locale }: { locale: Locale }) {
         </div>
       </div>
     </section>
-  )
+  );
 }

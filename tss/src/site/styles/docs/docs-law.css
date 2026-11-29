@@ -1156,7 +1156,8 @@ body:has(main.doc) .top.is-scrolled,
 /* ---------------------------------------------------------------------------------------------
    Final review: one body size in every row, code windows as wide as the column and wrapping at spaces.
    --------------------------------------------------------------------------------------------- */
-.doc-article :is(.rows dd, .rows dd p, #related li p, #related p, #source li, #source p:not(.block-lead)) {
+.doc-article
+  :is(.rows dd, .rows dd p, #related li p, #related p, #source li, #source p:not(.block-lead)) {
   font-size: 1rem;
 }
 

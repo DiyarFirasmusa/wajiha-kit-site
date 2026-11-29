@@ -574,7 +574,11 @@
 }
 
 .hub-kinds a {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gc) 8%, transparent), transparent 70%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gc) 8%, transparent),
+    transparent 70%
+  );
 }
 
 .hub-kinds a:hover {
@@ -595,8 +599,6 @@
 
 /* The header keeps the same room from the edge on the guide as on the home page. */
 
-
-
 /* ---------- Calm ground: one soft light at the top, a faint grid, no shades or boxes ---------- */
 body::before,
 [dir='rtl'] body::before {
@@ -616,7 +618,6 @@ body::before,
    The logo lines up with the page list below it; the search starts where the words start. */
 
 @media (min-width: 901px) {
-
   /* The search lives in the header now, so the page list starts straight with its sections. */
   .doc .tree-search {
     display: none !important;
@@ -740,7 +741,6 @@ body::after {
   content: none;
 }
 
-
 /* ---------- The footer: who made it, where everything is, and the legal pages ----------
    Plain words on the page's own ground: no boxes and no lines, only space between the groups. */
 .foot {
@@ -862,7 +862,6 @@ body::after {
   font-size: 0.875rem;
 }
 
-
 /* ---------- Wide screens, touch and no script ---------- */
 /* Past 1920px the page keeps a 110rem column in the middle instead of stretching to the edges. */
 @media (min-width: 120rem) {
@@ -898,7 +897,6 @@ html:not(.js) .show-tabs,
 html:not(.js) .start-copy {
   display: none;
 }
-
 
 /* ---------- Accessibility: focus, contrast, targets and one pause for all motion ---------- */
 .tree-search input:focus-visible,
@@ -1039,7 +1037,6 @@ html:not([dir='rtl']) {
     padding-block-start: 1rem;
   }
 }
-
 
 /* ---------- Art director's pass ---------- */
 /* The credits on the rights page: one line each, left to right. */
@@ -1230,7 +1227,6 @@ html[lang='ar'] .credits {
     align-items: flex-start;
   }
 }
-
 
 /* While you search, each hit shows one line of what the page is about. */
 .tree .leaf-about {
@@ -1423,7 +1419,6 @@ html[lang='ar'] .credits {
   font-weight: 600;
 }
 
-
 /* ---------- Round 8: designer's list ---------- */
 /* The link under the hero text is its own line, not the tail of the sentence. */
 .hero-for a {
@@ -1573,7 +1568,8 @@ html[lang='ar'] .credits {
   width: 1.125rem;
   margin-block: auto;
   height: 1.125rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
   opacity: 0.85;
 }
 
@@ -1616,7 +1612,9 @@ html[lang='ar'] .credits {
   inset-inline: 0;
   height: 1.5rem;
   border-block-end: 1px solid rgb(241 237 231 / 0.08);
-  background: #1a1a18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E") no-repeat calc(100% - 0.6rem) center / 0.8rem;
+  background: #1a1a18
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E")
+    no-repeat calc(100% - 0.6rem) center / 0.8rem;
 }
 
 [dir='rtl'] .path-picture::before {
@@ -1653,7 +1651,8 @@ html[lang='ar'] .credits {
   translate: -50% 0;
   width: 1.125rem;
   height: 1.125rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='12' rx='4' fill='%23f1ede7'/%3E%3Crect x='45' y='21' width='14' height='38' rx='4' fill='%2319abab'/%3E%3Crect x='5' y='21' width='36' height='20' rx='4' fill='%23d97757'/%3E%3Crect x='5' y='45' width='36' height='14' rx='4' fill='%23f1ede7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -1701,7 +1700,11 @@ html[lang='ar'] .credits {
   z-index: -1;
   width: min(52rem, 90vw);
   height: 26rem;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sec) 11%, transparent), transparent);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sec) 11%, transparent),
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -1904,7 +1907,11 @@ html[lang='ar'] .credits {
   #example::before,
   #why::before,
   #install::before {
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--sec) 18%, transparent), transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--sec) 18%, transparent),
+      transparent
+    );
   }
 
   .ba-results {
@@ -1932,8 +1939,16 @@ html[lang='ar'] .credits {
 [dir='rtl'] .ba::before {
   background:
     radial-gradient(circle at calc(100% - 0.95rem) 50%, var(--accent) 0.25rem, transparent 0.27rem),
-    radial-gradient(circle at calc(100% - 1.75rem) 50%, rgb(241 237 231 / 0.16) 0.25rem, transparent 0.27rem),
-    radial-gradient(circle at calc(100% - 2.55rem) 50%, rgb(241 237 231 / 0.16) 0.25rem, transparent 0.27rem),
+    radial-gradient(
+      circle at calc(100% - 1.75rem) 50%,
+      rgb(241 237 231 / 0.16) 0.25rem,
+      transparent 0.27rem
+    ),
+    radial-gradient(
+      circle at calc(100% - 2.55rem) 50%,
+      rgb(241 237 231 / 0.16) 0.25rem,
+      transparent 0.27rem
+    ),
     #1a1a18;
 }
 
@@ -1973,7 +1988,11 @@ html[lang='ar'] .credits {
 #example::before,
 #why::before,
 #install::before {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sec) 18%, transparent), transparent);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sec) 18%, transparent),
+    transparent
+  );
 }
 
 #builds,
@@ -2099,7 +2118,11 @@ body:has(main.doc)::after {
 #example::before,
 #why::before,
 #install::before {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sec) 24%, transparent), transparent);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sec) 24%, transparent),
+    transparent
+  );
 }
 
 /* The guide's related pages are rows, not boxes. */

@@ -219,7 +219,13 @@ const DYNAMIC_CALL = /(?<![\w$])(?:[\w$]+\.)?t\(\s*`[^`]*\$\{/g;
 const SUCCESS_MESSAGE =
   /(?:successMessage|message|labelKey):\s*'([a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9_]*)'/g;
 walk(SRC, (file) => {
-  if (!/\.(ts|tsx)$/.test(file) || /\.test\.tsx?$/.test(file) || file.includes('/src/test/')) {
+  // src/site holds its words as t('English', 'العربية') pairs (its own helper, not i18next): not scanned here.
+  if (
+    !/\.(ts|tsx)$/.test(file) ||
+    /\.test\.tsx?$/.test(file) ||
+    file.includes('/src/test/') ||
+    file.split(sep).join('/').includes('/src/site/')
+  ) {
     return;
   }
   const text = readFileSync(file, 'utf8');

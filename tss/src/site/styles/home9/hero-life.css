@@ -36,7 +36,13 @@
   }
 
   .chat.is-playing .cs-think {
-    background: linear-gradient(90deg, var(--faint, #77736c) 30%, var(--ivory, #f1ede7) 50%, var(--faint, #77736c) 70%) 0 0 / 300% 100%;
+    background: linear-gradient(
+        90deg,
+        var(--faint, #77736c) 30%,
+        var(--ivory, #f1ede7) 50%,
+        var(--faint, #77736c) 70%
+      )
+      0 0 / 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

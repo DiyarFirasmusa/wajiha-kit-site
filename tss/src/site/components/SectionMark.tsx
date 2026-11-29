@@ -1,4 +1,4 @@
-import type { Locale } from '../content/types.ts'
+import type { Locale } from '../content/types.ts';
 
 // The mark's four blocks, one for each part of the home page. The block of the part you are reading shows in its own
 // colour, the others stay dim: as you go down the page the kit's mark is put together, one block at a time.
@@ -7,14 +7,33 @@ const blocks = [
   { x: 5, y: 21, w: 36, h: 20, fill: '#d97757' },
   { x: 45, y: 21, w: 14, h: 38, fill: '#19abab' },
   { x: 5, y: 45, w: 36, h: 14, fill: '#f1ede7' },
-]
+];
 
-export function SectionMark({ part, label, n = part + 1, of = 4 }: { locale: Locale; part: -1 | 0 | 1 | 2 | 3; n?: number; of?: number; label: string }) {
+export function SectionMark({
+  part,
+  label,
+  n = part + 1,
+  of = 4,
+}: {
+  locale: Locale;
+  part: -1 | 0 | 1 | 2 | 3;
+  n?: number;
+  of?: number;
+  label: string;
+}) {
   return (
     <p className="eyebrow">
       <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
         {blocks.map((b, i) => (
-          <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={i === part || part === -1 ? b.fill : 'rgb(241 237 231 / 0.3)'} />
+          <rect
+            key={i}
+            x={b.x}
+            y={b.y}
+            width={b.w}
+            height={b.h}
+            rx="4"
+            fill={i === part || part === -1 ? b.fill : 'rgb(241 237 231 / 0.3)'}
+          />
         ))}
       </svg>
       <span className="eyebrow-count" dir="ltr">
@@ -22,5 +41,5 @@ export function SectionMark({ part, label, n = part + 1, of = 4 }: { locale: Loc
       </span>
       <span className="eyebrow-label">{label}</span>
     </p>
-  )
+  );
 }

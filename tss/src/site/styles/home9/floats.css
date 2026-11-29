@@ -165,7 +165,6 @@
     color: var(--faint);
     font-size: 0.75rem;
   }
-
 }
 
 /* The demo pointer: it glides (transform only) and dips with a ring when it presses. */
@@ -361,7 +360,8 @@
 /* The build window grows in from a little smaller as it comes up the screen (reveal.ts gives it --p). */
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll='zoom'] {
-    transform: perspective(1200px) translateY(calc((1 - var(--p, 1)) * 3rem)) scale(calc(0.86 + var(--p, 1) * 0.14));
+    transform: perspective(1200px) translateY(calc((1 - var(--p, 1)) * 3rem))
+      scale(calc(0.86 + var(--p, 1) * 0.14));
   }
 }
 
@@ -425,7 +425,10 @@
   .float-card,
   .hero-proof {
     --depth: -0.018;
-    transform: translate(calc((var(--px, 50vw) - 50vw) * var(--depth)), calc((var(--py, 50vh) - 50vh) * var(--depth)));
+    transform: translate(
+      calc((var(--px, 50vw) - 50vw) * var(--depth)),
+      calc((var(--py, 50vh) - 50vh) * var(--depth))
+    );
     transition:
       transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
       border-color 0.3s,

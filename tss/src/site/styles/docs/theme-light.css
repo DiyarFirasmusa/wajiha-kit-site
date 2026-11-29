@@ -1,6 +1,7 @@
 /* Headings, strong words, current items and titles that were hard-coded white are ink on ivory (as theme-light.css
    does for every page; repeated here, in the page layer, because the guide's own colours sit in this layer too). */
-html[data-theme='light'] :is(h1, h2, h3, h4, strong, th):not(.board *):not(.chat *):not(.browser *):not(.ba *) {
+html[data-theme='light']
+  :is(h1, h2, h3, h4, strong, th):not(.board *):not(.chat *):not(.browser *):not(.ba *) {
   color: var(--ivory);
   -webkit-text-fill-color: currentColor;
 }

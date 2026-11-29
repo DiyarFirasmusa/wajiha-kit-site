@@ -1,19 +1,24 @@
-import { visualWords as vw, type ChatEvent as Event } from '../content/home9/chat.ts'
-import type { Locale } from '../content/types.ts'
-import { cx, v } from './util.ts'
+import { visualWords as vw, type ChatEvent as Event } from '../content/home9/chat.ts';
+import type { Locale } from '../content/types.ts';
+import { cx, v } from './util.ts';
 
 /** One step of the opening run: your message, Claude's line, a tool, a question, a picture, the finished project. */
 export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
-  const say = (text: string | { en: string; ar: string } | undefined) => (typeof text === 'string' ? text : text?.[locale])
+  const say = (text: string | { en: string; ar: string } | undefined) =>
+    typeof text === 'string' ? text : text?.[locale];
   switch (event.kind) {
     case 'user':
       return (
         <div className="ce ce-user" data-ev="user">
-          <p className={cx(event.command && 'is-command')} dir={event.command ? 'ltr' : 'auto'} data-say="">
+          <p
+            className={cx(event.command && 'is-command')}
+            dir={event.command ? 'ltr' : 'auto'}
+            data-say=""
+          >
             {say(event.text)}
           </p>
         </div>
-      )
+      );
     case 'claude':
       return (
         <div className="ce ce-claude" data-ev="claude">
@@ -28,7 +33,7 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
             ))}
           </p>
         </div>
-      )
+      );
     case 'tool':
       return (
         <div className={cx('ce ce-tool', event.mark && `is-${event.mark}`)} data-ev="tool">
@@ -49,7 +54,7 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
             ›
           </i>
         </div>
-      )
+      );
     case 'ask':
       return (
         <div className="ce ce-ask" data-ev="ask">
@@ -65,9 +70,9 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
             ))}
           </ol>
         </div>
-      )
+      );
     case 'visual':
-      if (event.show === 'plan')
+      if (event.show === 'plan') {
         return (
           <div className="ce ce-visual is-plan" data-ev="visual">
             <p className="cv-head">
@@ -96,8 +101,9 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
               ))}
             </p>
           </div>
-        )
-      if (event.show === 'todo')
+        );
+      }
+      if (event.show === 'todo') {
         return (
           <div className="ce ce-visual is-todo" data-ev="visual">
             <p className="cv-head">
@@ -112,7 +118,8 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
               ))}
             </ul>
           </div>
-        )
+        );
+      }
       return (
         <div className="ce ce-visual is-build" data-ev="visual">
           <p className="cv-head">
@@ -140,7 +147,7 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
             ))}
           </p>
         </div>
-      )
+      );
     case 'ready':
       return (
         <div className="ce ce-ready is-rich" data-ev="ready">
@@ -182,8 +189,8 @@ export function ChatEvent({ locale, event }: { locale: Locale; event: Event }) {
             <i aria-hidden="true">✓</i> {vw.report[locale]} · <small>{say(event.text)}</small>
           </p>
         </div>
-      )
+      );
     default:
-      return null
+      return null;
   }
 }

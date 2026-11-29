@@ -1,13 +1,13 @@
-import { rescue } from '../../content/guide/refactor.ts'
-import { t } from '../../content/guide/text.ts'
-import { content } from '../../content/index.ts'
-import type { Locale } from '../../content/types.ts'
-import { skillUrl } from '../../lib/links.ts'
-import { REPO_URL } from '../../lib/plugin.ts'
-import { Block, CommandBox } from '../guide/blocks.tsx'
+import { rescue } from '../../content/guide/refactor.ts';
+import { t } from '../../content/guide/text.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { skillUrl } from '../../lib/links.ts';
+import { REPO_URL } from '../../lib/plugin.ts';
+import { Block, CommandBox } from '../guide/blocks.tsx';
 
 export function Refactor({ locale }: { locale: Locale }) {
-  const { refactor, install } = content[locale]
+  const { refactor, install } = content[locale];
   const words = {
     intro: t('You do not need this to start', 'لا تحتاج هذه الصفحة لتبدأ'),
     introText: t(
@@ -20,7 +20,7 @@ export function Refactor({ locale }: { locale: Locale }) {
     phases: t('The phases', 'المراحل'),
     example: t('See a real example', 'شاهد مثالا حقيقيا'),
     skill: t('The skill behind it', 'المهارة التي يستخدمها'),
-  }
+  };
   return (
     <>
       <Block id="intro" title={words.intro[locale]} lead={words.introText[locale]} />
@@ -57,5 +57,5 @@ export function Refactor({ locale }: { locale: Locale }) {
         </p>
       </Block>
     </>
-  )
+  );
 }

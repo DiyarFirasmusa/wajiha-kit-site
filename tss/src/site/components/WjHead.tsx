@@ -1,6 +1,6 @@
-import { wajihaConsole as w } from '../content/home9/console.ts'
-import type { Locale } from '../content/types.ts'
-import { cx } from './util.ts'
+import { wajihaConsole as w } from '../content/home9/console.ts';
+import type { Locale } from '../content/types.ts';
+import { cx } from './util.ts';
 
 /** Wajiha's own console header: the kit's mark and name, the project, and its state. A failed console is Claude's alone. */
 export function WjHead({ locale, failed = false }: { locale: Locale; failed?: boolean }) {
@@ -31,7 +31,7 @@ export function WjHead({ locale, failed = false }: { locale: Locale; failed?: bo
       </span>
       <span className="wj-line" />
     </div>
-  )
+  );
 }
 
 /** The kit's mark in its four colours. */
@@ -43,5 +43,5 @@ export function KitMark({ className }: { className?: string }) {
       <rect x="45" y="21" width="14" height="38" rx="4" fill="#19abab" />
       <rect x="5" y="45" width="36" height="14" rx="4" fill="#f1ede7" />
     </svg>
-  )
+  );
 }

@@ -62,7 +62,9 @@
 
 .path-stop .path-picture,
 .path-stop .path-label {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .path-stop:not(.is-current):not(.is-done) .path-picture,
@@ -117,7 +119,6 @@
 }
 
 @media (width >= 62rem) {
-
   /* A wider side column: four features sit in four short rows, so the board is as tall as the picture. */
   .builds .board {
     grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.38fr);
@@ -129,7 +130,6 @@
 }
 
 @media (width >= 62rem) {
-
   .builds.builds {
     padding-block: 2.5rem;
   }
@@ -183,7 +183,6 @@
 }
 
 @media (width >= 56.25rem) {
-
   #install .start-line {
     align-self: stretch;
     align-content: space-evenly;
@@ -191,7 +190,6 @@
 }
 
 @media (width >= 56.25rem) {
-
   #install .start-window .start-body {
     padding: 0.7rem 0.9rem;
   }
@@ -226,7 +224,6 @@
 /* The same air between every part of the home page: 8rem from the end of one board to the next title,
    the same as between the opening screen and the first part. */
 @media (width >= 62rem) {
-
   .home .intro,
   .home .hero {
     padding-block-end: 4rem;

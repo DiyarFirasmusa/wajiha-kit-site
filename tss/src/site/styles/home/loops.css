@@ -38,7 +38,12 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 30%, rgb(var(--ink-rgb) / 0.18) 50%, transparent 70%);
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(var(--ink-rgb) / 0.18) 50%,
+      transparent 70%
+    );
     translate: -120% 0;
   }
 
@@ -136,7 +141,12 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 65%
+    );
     translate: -120% 0;
   }
 

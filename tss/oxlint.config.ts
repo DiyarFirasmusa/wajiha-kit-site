@@ -74,5 +74,24 @@ export default defineConfig({
         'typescript/no-non-null-assertion': 'off',
       },
     },
+    // The site's own pages and scripts, ported from the Astro site as they were (src/site/**): the same HTML as the
+    // live site (cards that take focus, role="status" announcers), fixed lists keyed by their place, data that is
+    // always there, scripts that play a sequence one step after another, and long word files. Tighten them one rule
+    // at a time, checking each page against the live one; the template's own code keeps every rule.
+    {
+      files: ['src/site/**'],
+      rules: {
+        'react/no-array-index-key': 'off',
+        'typescript/no-non-null-assertion': 'off',
+        'jsx-a11y/no-noninteractive-tabindex': 'off',
+        'jsx-a11y/prefer-tag-over-role': 'off',
+        'eslint/no-await-in-loop': 'off',
+        'unicorn/consistent-function-scoping': 'off',
+        'eslint/max-lines': 'off',
+        'unicorn/no-array-sort': 'off',
+        'eslint/no-shadow': 'off',
+        'react/exhaustive-effect-dependencies': 'off',
+      },
+    },
   ],
 });

@@ -1177,7 +1177,11 @@
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 0%), rgb(241 237 231 / 0.06), transparent 60%);
+  background: radial-gradient(
+    18rem circle at var(--mx, 50%) var(--my, 0%),
+    rgb(241 237 231 / 0.06),
+    transparent 60%
+  );
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s;
@@ -1232,7 +1236,14 @@
     z-index: 2;
     padding: 1px;
     border-radius: inherit;
-    background: conic-gradient(from var(--fd-turn), transparent 0 62%, #d97757 74%, #f1ede7 82%, #19abab 90%, transparent 100%);
+    background: conic-gradient(
+      from var(--fd-turn),
+      transparent 0 62%,
+      #d97757 74%,
+      #f1ede7 82%,
+      #19abab 90%,
+      transparent 100%
+    );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);

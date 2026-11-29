@@ -1,16 +1,19 @@
-import { exampleProjects, recipes } from '../../content/guide/examples.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import type { Locale } from '../../content/types.ts'
-import { skillUrl } from '../../lib/links.ts'
-import { REPO_URL } from '../../lib/plugin.ts'
-import { Block, Journey, Prompt } from '../guide/blocks.tsx'
+import { exampleProjects, recipes } from '../../content/guide/examples.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import type { Locale } from '../../content/types.ts';
+import { skillUrl } from '../../lib/links.ts';
+import { REPO_URL } from '../../lib/plugin.ts';
+import { Block, Journey, Prompt } from '../guide/blocks.tsx';
 
 const words = {
   full: t('A whole example, step by step', 'مثال كامل، خطوة بخطوة'),
   projects: t('Projects the kit was tried on', 'مشاريع جُربت عليها الإضافة'),
-  projectsLead: t('Small projects that show what setup does with different tools. They are for the curious: you do not need them to start.', 'مشاريع صغيرة تعرض ما يفعله الإعداد مع أدوات مختلفة. وهي لمن يريد التفاصيل: لا تحتاجها لتبدأ.'),
-}
+  projectsLead: t(
+    'Small projects that show what setup does with different tools. They are for the curious: you do not need them to start.',
+    'مشاريع صغيرة تعرض ما يفعله الإعداد مع أدوات مختلفة. وهي لمن يريد التفاصيل: لا تحتاجها لتبدأ.',
+  ),
+};
 
 export function Examples({ locale }: { locale: Locale }) {
   return (
@@ -55,5 +58,5 @@ export function Examples({ locale }: { locale: Locale }) {
         </dl>
       </Block>
     </>
-  )
+  );
 }

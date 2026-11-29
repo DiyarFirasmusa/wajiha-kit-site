@@ -47,7 +47,9 @@ async function existingPath(path: string, site: CanonicalSite): Promise<string |
     return undefined;
   }
   const stored = await resolve(decoded);
-  return stored === undefined ? undefined : `${language ? `/${language}` : ''}/${parent}/${encodePathSegment(stored)}`;
+  return stored === undefined
+    ? undefined
+    : `${language ? `/${language}` : ''}/${parent}/${encodePathSegment(stored)}`;
 }
 
 /**

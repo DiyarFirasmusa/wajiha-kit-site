@@ -1,14 +1,14 @@
-import { compareChanges } from '../content/home9/console.ts'
-import { floats as fl } from '../content/home9/floats.ts'
-import { compare } from '../content/home9/showcase.ts'
-import type { Locale } from '../content/types.ts'
-import { Console } from './Console.tsx'
-import { SectionMark } from './SectionMark.tsx'
-import { cx, v } from './util.ts'
-import { KitMark } from './WjHead.tsx'
+import { compareChanges } from '../content/home9/console.ts';
+import { floats as fl } from '../content/home9/floats.ts';
+import { compare } from '../content/home9/showcase.ts';
+import type { Locale } from '../content/types.ts';
+import { Console } from './Console.tsx';
+import { SectionMark } from './SectionMark.tsx';
+import { cx, v } from './util.ts';
+import { KitMark } from './WjHead.tsx';
 
-const w = compare.slider
-const rows = [w.row1, w.row2, w.row3, w.row4]
+const w = compare.slider;
+const rows = [w.row1, w.row2, w.row3, w.row4];
 
 function BrowserBar() {
   return (
@@ -22,15 +22,21 @@ function BrowserBar() {
         localhost:3000/orders
       </span>
     </div>
-  )
+  );
 }
 
 export function Compare({ locale }: { locale: Locale }) {
-  const dir = locale === 'ar' ? 'rtl' : 'ltr'
+  const dir = locale === 'ar' ? 'rtl' : 'ltr';
   return (
     <section id="why" className="compare-section">
       <div className="column section-head">
-        <SectionMark locale={locale} part={1} n={2} of={5} label={locale === 'ar' ? 'قارن' : 'Compare'} />
+        <SectionMark
+          locale={locale}
+          part={1}
+          n={2}
+          of={5}
+          label={locale === 'ar' ? 'قارن' : 'Compare'}
+        />
         <h2>{compare.title[locale]}</h2>
         <p>{w.lead[locale]}</p>
       </div>
@@ -233,7 +239,9 @@ export function Compare({ locale }: { locale: Locale }) {
                             <i className="dash-avatar">{row[locale].slice(0, 1)}</i>
                             {row[locale]}
                           </span>
-                          <i className={cx('dash-pill', i === 1 ? 'is-wait' : 'is-done')}>{i === 1 ? w.wait[locale] : w.done[locale]}</i>
+                          <i className={cx('dash-pill', i === 1 ? 'is-wait' : 'is-done')}>
+                            {i === 1 ? w.wait[locale] : w.done[locale]}
+                          </i>
                         </p>
                       ))}
                     </div>
@@ -253,5 +261,5 @@ export function Compare({ locale }: { locale: Locale }) {
         </figure>
       </div>
     </section>
-  )
+  );
 }

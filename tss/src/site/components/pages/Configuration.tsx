@@ -1,9 +1,9 @@
-import { sample, settings } from '../../content/guide/configuration.ts'
-import { projects } from '../../content/guide/projects.ts'
-import { t } from '../../content/guide/text.ts'
-import type { Locale } from '../../content/types.ts'
-import { templateJson } from '../../lib/reference.ts'
-import { Block } from '../guide/blocks.tsx'
+import { sample, settings } from '../../content/guide/configuration.ts';
+import { projects } from '../../content/guide/projects.ts';
+import { t } from '../../content/guide/text.ts';
+import type { Locale } from '../../content/types.ts';
+import { templateJson } from '../../lib/reference.ts';
+import { Block } from '../guide/blocks.tsx';
 
 const words = {
   intro: t('You do not need this to start', 'لا تحتاج هذه الصفحة لتبدأ'),
@@ -13,9 +13,15 @@ const words = {
   ),
   sample: t('An example', 'مثال'),
   shipped: t('What each project type starts with', 'بماذا يبدأ كل نوع مشروع'),
-  shippedLead: t('The whole settings file and the whole permissions file that setup starts from, before it fills in your values.', 'محتوى ملف الإعدادات وملف الصلاحيات كاملا، كما يبدأ الإعداد منه قبل أن يضع قيمك.'),
-  sampleLead: t('A dashboard with the most useful keys. Setup fills in the rest.', 'لوحة تحكم فيها أهم المفاتيح. ويضيف الإعداد الباقي.'),
-}
+  shippedLead: t(
+    'The whole settings file and the whole permissions file that setup starts from, before it fills in your values.',
+    'محتوى ملف الإعدادات وملف الصلاحيات كاملا، كما يبدأ الإعداد منه قبل أن يضع قيمك.',
+  ),
+  sampleLead: t(
+    'A dashboard with the most useful keys. Setup fills in the rest.',
+    'لوحة تحكم فيها أهم المفاتيح. ويضيف الإعداد الباقي.',
+  ),
+};
 
 export function Configuration({ locale }: { locale: Locale }) {
   return (
@@ -58,5 +64,5 @@ export function Configuration({ locale }: { locale: Locale }) {
         </div>
       </Block>
     </>
-  )
+  );
 }

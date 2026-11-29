@@ -1,22 +1,26 @@
-import { content } from './content/index.ts'
-import type { Locale } from './content/types.ts'
-import { asset, routeUrl } from './lib/links.ts'
-import { REPO_URL, version } from './lib/plugin.ts'
-import type { Route } from './lib/routes.ts'
+import { content } from './content/index.ts';
+import type { Locale } from './content/types.ts';
+import { asset, routeUrl } from './lib/links.ts';
+import { REPO_URL, version } from './lib/plugin.ts';
+import type { Route } from './lib/routes.ts';
 
 // The live site's address: canonical links, hreflang and the share image use it (VITE_SITE_URL overrides it).
-const SITE = (import.meta.env['VITE_SITE_URL'] as string | undefined) || 'https://www.wajihakit.com'
-const absolute = (path: string) => new URL(path, SITE).href
+const SITE =
+  (import.meta.env['VITE_SITE_URL'] as string | undefined) || 'https://www.wajihakit.com';
+const absolute = (path: string) => new URL(path, SITE).href;
 
-const SECTION = { skill: 'skills', agent: 'agents', rule: 'rules', hook: 'checks' } as const
+const SECTION = { skill: 'skills', agent: 'agents', rule: 'rules', hook: 'checks' } as const;
 
 /** The <head> of a page, as the Astro layout wrote it: title, description, canonical and hreflang, share card, JSON-LD. */
 export function pageHead(locale: Locale, route: Route, title: string, description: string) {
-  const copy = content[locale]
-  const url = absolute(routeUrl(locale, route))
-  const lang = locale === 'ar' ? '-ar' : ''
-  const share = route.kind === 'home' ? `og${lang}.jpg` : `og/${route.kind === 'page' ? route.id : SECTION[route.kind]}${lang}.jpg`
-  const image = absolute(asset(share))
+  const copy = content[locale];
+  const url = absolute(routeUrl(locale, route));
+  const lang = locale === 'ar' ? '-ar' : '';
+  const share =
+    route.kind === 'home'
+      ? `og${lang}.jpg`
+      : `og/${route.kind === 'page' ? route.id : SECTION[route.kind]}${lang}.jpg`;
+  const image = absolute(asset(share));
   const product = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -33,11 +37,21 @@ export function pageHead(locale: Locale, route: Route, title: string, descriptio
         sameAs: REPO_URL,
         downloadUrl: REPO_URL,
         isAccessibleForFree: true,
-        author: { '@type': 'Person', name: 'Diyar Firas', url: 'https://github.com/DiyarFirasmusa' },
+        author: {
+          '@type': 'Person',
+          name: 'Diyar Firas',
+          url: 'https://github.com/DiyarFirasmusa',
+        },
       },
-      { '@type': 'WebSite', name: 'Wajiha Kit', alternateName: ['واجهة', 'Wajiha'], url: absolute('/'), inLanguage: ['en', 'ar'] },
+      {
+        '@type': 'WebSite',
+        name: 'Wajiha Kit',
+        alternateName: ['واجهة', 'Wajiha'],
+        url: absolute('/'),
+        inLanguage: ['en', 'ar'],
+      },
     ],
-  }
+  };
   return {
     meta: [
       { title },
@@ -67,6 +81,14 @@ export function pageHead(locale: Locale, route: Route, title: string, descriptio
       { rel: 'alternate', hrefLang: 'x-default', href: absolute(routeUrl('en', route)) },
       { rel: 'sitemap', href: asset('sitemap.xml') },
     ],
-    scripts: route.kind === 'home' ? [{ type: 'application/ld+json', children: JSON.stringify(product).replace(/</g, '\\u003c') }] : [],
-  }
+    scripts:
+      route.kind === 'home'
+        ? [
+            {
+              type: 'application/ld+json',
+              children: JSON.stringify(product).replace(/</g, '\\u003c'),
+            },
+          ]
+        : [],
+  };
 }

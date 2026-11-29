@@ -40,7 +40,11 @@ function walk(dir: string, visit: (file: string) => void): void {
   }
 }
 
+// src/site/styles is the live site's CSS, ported as it is (its left/right are deliberate there): not checked here.
 walk(join(ROOT, 'src'), (file) => {
+  if (file.split(sep).join('/').includes('/src/site/styles/')) {
+    return;
+  }
   if (!FILE.test(file) || file.endsWith('routeTree.gen.ts') || /\.test\.tsx?$/.test(file)) {
     return;
   }

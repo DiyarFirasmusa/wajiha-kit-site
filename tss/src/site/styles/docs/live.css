@@ -86,7 +86,9 @@
   }
 
   .doc .hub-path p {
-    transition: translate 0.4s var(--spring, ease), color 0.3s;
+    transition:
+      translate 0.4s var(--spring, ease),
+      color 0.3s;
   }
 
   .doc .hub-path > li:hover {

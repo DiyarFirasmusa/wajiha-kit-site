@@ -148,7 +148,9 @@
 }
 
 @keyframes wj-beat {
-  50% { opacity: 0.35; }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 /* The opening console keeps its pause button in that corner: the state steps in beside it. */

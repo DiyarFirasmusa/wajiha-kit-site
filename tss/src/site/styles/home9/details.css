@@ -62,7 +62,9 @@
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--line);
   overflow-wrap: anywhere;
-  transition: background-color 0.25s, color 0.25s;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .gate-commands button:hover {
@@ -101,7 +103,9 @@
 .gate-reason {
   margin-block: 0.625rem;
   color: var(--ivory);
-  font: 500 0.875rem / 1.6 var(--code), var(--type);
+  font:
+    500 0.875rem / 1.6 var(--code),
+    var(--type);
   overflow-wrap: anywhere;
 }
 
@@ -173,12 +177,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .questions summary::after,
-.command button,
-.gate-commands button {
+  .command button,
+  .gate-commands button {
     transition: none;
   }
 }
-
 
 @media (max-width: 560px) {
   .inventory {

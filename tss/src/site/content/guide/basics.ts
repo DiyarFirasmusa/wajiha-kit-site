@@ -1,4 +1,4 @@
-import { t } from './text.ts'
+import { t } from './text.ts';
 
 /** What the kit is, what you do, what you get. */
 export const basics = {
@@ -13,15 +13,24 @@ export const basics = {
     '«واجهة» إضافة تعمل داخل ⁦Claude Code⁩، وهو مساعد ذكاء اصطناعي يعمل داخل مجلد مشروعك. تجيب عن بضعة أسئلة بسيطة، فتبني الإضافة مشروعا كاملا ومرتبا بإعداد ثابت، فيبقى الكود مقروءا وهو يكبر. ثم تفحص النتيجة قبل أن تراها. أجب بكلماتك.',
   ),
   youDo: t('What you do', 'ماذا تفعل أنت'),
-  youDoLead: t('Five steps. A few words may be new, and each one is explained where it appears.', 'خمس خطوات. وقد تمر بكلمات جديدة، ويُشرح كل منها عند ظهوره.'),
+  youDoLead: t(
+    'Five steps. A few words may be new, and each one is explained where it appears.',
+    'خمس خطوات. وقد تمر بكلمات جديدة، ويُشرح كل منها عند ظهوره.',
+  ),
   steps: [
     {
       title: t('Install it', 'ثبّتها'),
-      text: t('Open the Claude app and send Claude one message: it installs the kit for you. The Get started page has the message.', 'افتح تطبيق ⁦Claude⁩ وأرسل له رسالة واحدة، فيثبت الإضافة بنفسه. تجد الرسالة في صفحة «ابدأ».'),
+      text: t(
+        'Open the Claude app and send Claude one message: it installs the kit for you. The Get started page has the message.',
+        'افتح تطبيق ⁦Claude⁩ وأرسل له رسالة واحدة، فيثبت الإضافة بنفسه. تجد الرسالة في صفحة «ابدأ».',
+      ),
     },
     {
       title: t('Start a new project', 'ابدأ مشروعا جديدا'),
-      text: t('Right after the install, in the same chat, Claude asks what you are doing. Choose “new project”.', 'بعد التثبيت مباشرة، وفي المحادثة نفسها، يسألك ⁦Claude⁩ ماذا تفعل. اختر «مشروع جديد».'),
+      text: t(
+        'Right after the install, in the same chat, Claude asks what you are doing. Choose “new project”.',
+        'بعد التثبيت مباشرة، وفي المحادثة نفسها، يسألك ⁦Claude⁩ ماذا تفعل. اختر «مشروع جديد».',
+      ),
     },
     {
       title: t('Answer a few questions', 'أجب عن بضعة أسئلة'),
@@ -32,25 +41,49 @@ export const basics = {
     },
     {
       title: t('Say yes to the summary', 'وافق على الملخص'),
-      text: t('The kit shows a short summary in plain words and asks: shall I start?', 'تعرض الإضافة ملخصا قصيرا بكلمات بسيطة وتسأل: هل أبدأ؟'),
+      text: t(
+        'The kit shows a short summary in plain words and asks: shall I start?',
+        'تعرض الإضافة ملخصا قصيرا بكلمات بسيطة وتسأل: هل أبدأ؟',
+      ),
     },
     {
       title: t('Keep asking in plain sentences', 'تابع الطلب بجمل عادية'),
-      text: t('Your project is built and checked. Later you write things like “add a customers page” or “make it faster”.', 'يُبنى مشروعك ويُفحص. وبعد ذلك تكتب أشياء مثل «أضف صفحة للعملاء» أو «اجعله أسرع».'),
+      text: t(
+        'Your project is built and checked. Later you write things like “add a customers page” or “make it faster”.',
+        'يُبنى مشروعك ويُفحص. وبعد ذلك تكتب أشياء مثل «أضف صفحة للعملاء» أو «اجعله أسرع».',
+      ),
     },
   ],
   youGet: t('What you get', 'ماذا تحصل عليه'),
-  youGetLead: t('Not a sketch, but a project you can keep building on.', 'ليس مجرد رسم أولي، بل مشروع تكمل البناء عليه.'),
+  youGetLead: t(
+    'Not a sketch, but a project you can keep building on.',
+    'ليس مجرد رسم أولي، بل مشروع تكمل البناء عليه.',
+  ),
   gets: [
-    t('A complete project with the pages you described, in a tidy structure that is easy to grow.', 'مشروع كامل فيه الصفحات التي وصفتها، ببنية مرتبة يسهل أن تكبر.'),
-    t('Your design: its colours, fonts and general feel, or a style you chose.', 'تصميمك: ألوانه وخطوطه وشكله العام، أو أسلوب اخترته.'),
-    t('Arabic, English or both, with right-to-left (Arabic) layout done properly.', 'العربية أو الإنجليزية أو الاثنتان، مع اتجاه الكتابة من اليمين إلى اليسار مضبوطا.'),
-    t('Light and dark mode, and sign-in and permissions when your project needs them.', 'الوضع الفاتح والداكن، وتسجيل الدخول والصلاحيات إذا احتاجها مشروعك.'),
-    t('Safety checks that run by themselves, so mistakes are caught before you see them.', 'فحوص أمان تعمل من تلقاء نفسها، فتُكتشف الأخطاء قبل أن تراها.'),
+    t(
+      'A complete project with the pages you described, in a tidy structure that is easy to grow.',
+      'مشروع كامل فيه الصفحات التي وصفتها، ببنية مرتبة يسهل أن تكبر.',
+    ),
+    t(
+      'Your design: its colours, fonts and general feel, or a style you chose.',
+      'تصميمك: ألوانه وخطوطه وشكله العام، أو أسلوب اخترته.',
+    ),
+    t(
+      'Arabic, English or both, with right-to-left (Arabic) layout done properly.',
+      'العربية أو الإنجليزية أو الاثنتان، مع اتجاه الكتابة من اليمين إلى اليسار مضبوطا.',
+    ),
+    t(
+      'Light and dark mode, and sign-in and permissions when your project needs them.',
+      'الوضع الفاتح والداكن، وتسجيل الدخول والصلاحيات إذا احتاجها مشروعك.',
+    ),
+    t(
+      'Safety checks that run by themselves, so mistakes are caught before you see them.',
+      'فحوص أمان تعمل من تلقاء نفسها، فتُكتشف الأخطاء قبل أن تراها.',
+    ),
   ],
   expect: t('What to expect', 'ما الذي تتوقعه'),
   expectText: t(
     'It is a helper, not magic. You still look at the result and approve it. Putting your project online comes later, as a separate step.',
     'الإضافة مساعد وليست سحرا. يبقى عليك أن تنظر إلى النتيجة ويوافق عليها. ونشر مشروعك على الإنترنت يأتي لاحقا، كخطوة منفصلة.',
   ),
-}
+};

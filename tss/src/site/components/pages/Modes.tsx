@@ -1,38 +1,84 @@
-import { modeGroups } from '../../content/guide/modes.ts'
-import { t } from '../../content/guide/text.ts'
-import { content } from '../../content/index.ts'
-import type { Bilingual } from '../../content/catalogue.ts'
-import type { Locale } from '../../content/types.ts'
-import { pageUrl, skillUrl } from '../../lib/links.ts'
-import { Block, CommandBox, Source } from '../guide/blocks.tsx'
+import type { Bilingual } from '../../content/catalogue.ts';
+import { modeGroups } from '../../content/guide/modes.ts';
+import { t } from '../../content/guide/text.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { pageUrl, skillUrl } from '../../lib/links.ts';
+import { Block, CommandBox, Source } from '../guide/blocks.tsx';
 
-type Mode = (typeof modeGroups)[number]['modes'][number][0]
+type Mode = (typeof modeGroups)[number]['modes'][number][0];
 
-const keepsTests = t('No removed or skipped tests, and no refreshed test snapshots (saved results that tests compare with).', 'لا يحذف المساعد أي اختبار ولا يتخطاه، ولا يجدد لقطات الاختبار (النتائج المحفوظة التي تقارن بها الاختبارات).')
-const also = (en: string, ar: string): Bilingual => t(`${keepsTests.en} ${en}`, `${keepsTests.ar} ${ar}`)
+const keepsTests = t(
+  'No removed or skipped tests, and no refreshed test snapshots (saved results that tests compare with).',
+  'لا يحذف المساعد أي اختبار ولا يتخطاه، ولا يجدد لقطات الاختبار (النتائج المحفوظة التي تقارن بها الاختبارات).',
+);
+const also = (en: string, ar: string): Bilingual =>
+  t(`${keepsTests.en} ${en}`, `${keepsTests.ar} ${ar}`);
 // What `/wajiha-kit:mode list` says is enforced.
 const held: Record<Mode, Bilingual> = {
   new: t('Nothing extra.', 'لا شيء إضافي.'),
   existing: t('Nothing extra. It is the default.', 'لا شيء إضافي. هذا هو النمط الافتراضي.'),
   maintenance: also('No new libraries.', 'ولا يضيف مكتبات جديدة.'),
   refactor: also('No new comments that hide warnings.', 'ولا يضيف تعليقات جديدة تخفي التحذيرات.'),
-  upgrade: also('No new comments that hide warnings, and no forced installs.', 'ولا يضيف تعليقات جديدة تخفي التحذيرات، ولا يثبّت المكتبات بالإجبار.'),
-  freeze: also('No edits to package.json (the list of libraries), lock files or tool settings.', 'ولا يغير \u2066package.json\u2069 (قائمة المكتبات)، ولا ملفات القفل، ولا إعدادات الأدوات.'),
-  hotfix: also('No edits to package.json (the list of libraries), lock files or tool settings, and at most five code files unless you set another number.', 'ولا يغير \u2066package.json\u2069 (قائمة المكتبات)، ولا ملفات القفل، ولا إعدادات الأدوات، ولا يلمس أكثر من خمسة ملفات كود إلا إذا حددت رقما آخر.'),
-  'read-only': t('No edit outside the report folder. In the command window and in tools that connect to other services, it only reads.', 'لا يغير شيئا خارج مجلد التقارير. وفي نافذة الأوامر والأدوات التي تتصل بخدمات أخرى يقرأ فقط.'),
-  prototype: t('No edit outside the prototype folder, no library changes, and no saving a version or uploading.', 'لا يغير شيئا خارج مجلد النموذج الأولي، ولا يغير المكتبات، ولا يحفظ نسخة ولا يرفع شيئا.'),
-}
+  upgrade: also(
+    'No new comments that hide warnings, and no forced installs.',
+    'ولا يضيف تعليقات جديدة تخفي التحذيرات، ولا يثبّت المكتبات بالإجبار.',
+  ),
+  freeze: also(
+    'No edits to package.json (the list of libraries), lock files or tool settings.',
+    'ولا يغير \u2066package.json\u2069 (قائمة المكتبات)، ولا ملفات القفل، ولا إعدادات الأدوات.',
+  ),
+  hotfix: also(
+    'No edits to package.json (the list of libraries), lock files or tool settings, and at most five code files unless you set another number.',
+    'ولا يغير \u2066package.json\u2069 (قائمة المكتبات)، ولا ملفات القفل، ولا إعدادات الأدوات، ولا يلمس أكثر من خمسة ملفات كود إلا إذا حددت رقما آخر.',
+  ),
+  'read-only': t(
+    'No edit outside the report folder. In the command window and in tools that connect to other services, it only reads.',
+    'لا يغير شيئا خارج مجلد التقارير. وفي نافذة الأوامر والأدوات التي تتصل بخدمات أخرى يقرأ فقط.',
+  ),
+  prototype: t(
+    'No edit outside the prototype folder, no library changes, and no saving a version or uploading.',
+    'لا يغير شيئا خارج مجلد النموذج الأولي، ولا يغير المكتبات، ولا يحفظ نسخة ولا يرفع شيئا.',
+  ),
+};
 const why: Record<Mode, Bilingual> = {
-  new: t('An empty folder has no habits yet, so the shortcuts of day one become the structure.', 'المجلد الفارغ لا عادات فيه بعد، فتصبح اختصارات اليوم الأول هي البنية.'),
-  existing: t('A working project already has a shape. Forcing another shape turns each change into a rewrite.', 'المشروع الذي يعمل له شكله. وإذا فرضت عليه شكلا آخر، صار كل تغيير إعادة كتابة.'),
-  maintenance: t('An old app that earns money should not be modernised by accident.', 'التطبيق القديم الذي يجلب المال يجب ألا يُحدَّث دون قصد.'),
-  refactor: t('Cleaning the whole project while adding features breaks both.', 'إذا نظفت المشروع كله وأنت تضيف ميزات، يفسد الأمر كله.'),
-  upgrade: t('An upgrade mixed with other work cannot be tested on its own or undone.', 'إذا اختلطت الترقية بعمل آخر، لا تستطيع اختبارها وحدها ولا التراجع عنها.'),
-  freeze: t('The last days before a release are for making it stable, not bigger.', 'الأيام الأخيرة قبل الإصدار لجعله مستقرا، لا لجعله أكبر.'),
-  hotfix: t('When the live site is broken, every extra line adds risk.', 'عندما يتعطل الموقع المنشور، كل سطر إضافي يزيد الخطر.'),
-  'read-only': t('A review is worth more when the code cannot change while you read it.', 'قيمة المراجعة أكبر حين لا يتغير الكود أثناء قراءتك له.'),
-  prototype: t('An experiment is fast only when it cannot leak into real code.', 'تكون التجربة سريعة فقط حين لا تختلط بالكود الحقيقي.'),
-}
+  new: t(
+    'An empty folder has no habits yet, so the shortcuts of day one become the structure.',
+    'المجلد الفارغ لا عادات فيه بعد، فتصبح اختصارات اليوم الأول هي البنية.',
+  ),
+  existing: t(
+    'A working project already has a shape. Forcing another shape turns each change into a rewrite.',
+    'المشروع الذي يعمل له شكله. وإذا فرضت عليه شكلا آخر، صار كل تغيير إعادة كتابة.',
+  ),
+  maintenance: t(
+    'An old app that earns money should not be modernised by accident.',
+    'التطبيق القديم الذي يجلب المال يجب ألا يُحدَّث دون قصد.',
+  ),
+  refactor: t(
+    'Cleaning the whole project while adding features breaks both.',
+    'إذا نظفت المشروع كله وأنت تضيف ميزات، يفسد الأمر كله.',
+  ),
+  upgrade: t(
+    'An upgrade mixed with other work cannot be tested on its own or undone.',
+    'إذا اختلطت الترقية بعمل آخر، لا تستطيع اختبارها وحدها ولا التراجع عنها.',
+  ),
+  freeze: t(
+    'The last days before a release are for making it stable, not bigger.',
+    'الأيام الأخيرة قبل الإصدار لجعله مستقرا، لا لجعله أكبر.',
+  ),
+  hotfix: t(
+    'When the live site is broken, every extra line adds risk.',
+    'عندما يتعطل الموقع المنشور، كل سطر إضافي يزيد الخطر.',
+  ),
+  'read-only': t(
+    'A review is worth more when the code cannot change while you read it.',
+    'قيمة المراجعة أكبر حين لا يتغير الكود أثناء قراءتك له.',
+  ),
+  prototype: t(
+    'An experiment is fast only when it cannot leak into real code.',
+    'تكون التجربة سريعة فقط حين لا تختلط بالكود الحقيقي.',
+  ),
+};
 const words = {
   intro: t('You do not need this to start', 'لا تحتاج هذه الصفحة لتبدأ'),
   introText: t(
@@ -59,15 +105,20 @@ const words = {
     'A separate switch. These change how the assistant writes its report, not how it works. Their text, in English:',
     'مفتاح منفصل. يغير شكل التقرير الذي يكتبه المساعد، لا طريقة عمله. هذا نصها بالإنجليزية:',
   ),
-}
-const commands = ['/wajiha-kit:mode list', '/wajiha-kit:mode status', '/wajiha-kit:mode off']
+};
+const commands = ['/wajiha-kit:mode list', '/wajiha-kit:mode status', '/wajiha-kit:mode off'];
 
 export function Modes({ locale }: { locale: Locale }) {
-  const { install } = content[locale]
+  const { install } = content[locale];
   return (
     <>
       <Block id="intro" title={words.intro[locale]} lead={words.introText[locale]} />
-      <Block id="switch" tone="act" title={words.switching[locale]} lead={words.switchingLead[locale]}>
+      <Block
+        id="switch"
+        tone="act"
+        title={words.switching[locale]}
+        lead={words.switchingLead[locale]}
+      >
         <ol className="explained">
           {commands.map((command) => (
             <li key={command}>
@@ -112,10 +163,20 @@ export function Modes({ locale }: { locale: Locale }) {
       </Block>
       <Block id="report" title={words.report[locale]} lead={words.reportLead[locale]}>
         <div className="folds">
-          <Source locale={locale} file="plugins/wajiha-kit/output-styles/frontend-report.md" label="Frontend report" name="frontend-report.md" />
-          <Source locale={locale} file="plugins/wajiha-kit/output-styles/audit-report.md" label="Audit report" name="audit-report.md" />
+          <Source
+            locale={locale}
+            file="plugins/wajiha-kit/output-styles/frontend-report.md"
+            label="Frontend report"
+            name="frontend-report.md"
+          />
+          <Source
+            locale={locale}
+            file="plugins/wajiha-kit/output-styles/audit-report.md"
+            label="Audit report"
+            name="audit-report.md"
+          />
         </div>
       </Block>
     </>
-  )
+  );
 }

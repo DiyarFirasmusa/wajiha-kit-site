@@ -57,7 +57,9 @@
   font-weight: 600;
   text-align: center;
   outline-offset: -5px;
-  transition: background-color 0.25s, color 0.25s;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .command button * {

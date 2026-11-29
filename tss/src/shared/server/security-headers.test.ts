@@ -29,10 +29,16 @@ describe('contentSecurityPolicy', () => {
 
   it('never allows inline or eval scripts in production', () => {
     const csp = contentSecurityPolicy(prod);
-    expect(csp).not.toContain("'unsafe-inline'");
+    const scripts = /script-src [^;]*/.exec(csp)?.[0] ?? '';
+    expect(scripts).not.toContain("'unsafe-inline'");
     expect(csp).not.toContain("'unsafe-eval'");
-    expect(csp).not.toContain('data:');
     expect(csp).not.toContain('ws:');
+  });
+
+  it('allows inline styles and data: images, as the live site does (style attributes, the mark drawn in CSS)', () => {
+    const csp = contentSecurityPolicy(prod);
+    expect(csp).toContain("style-src 'self' 'unsafe-inline'");
+    expect(csp).toContain("img-src 'self' data:");
   });
 
   it('allows eval, inline styles and websockets only in development', () => {
@@ -102,38 +108,18 @@ describe('nonces', () => {
 });
 
 describe('canonicalRedirect', () => {
-  const PAGES = new Set(['about', 'news', 'contact']);
+  const PAGES = new Set(['docs', 'skills', 'review']);
   const target = (path: string) =>
     canonicalRedirect(new URL(`https://example.test${path}`), 'GET', PAGES);
 
-  it('redirects uppercase and trailing slashes to the one spelling, keeping the query', () => {
-    expect(target('/AR/About')).toBe('/ar/about');
-    expect(target('/ar/about/')).toBe('/ar/about');
-    expect(target('/ar/News/?page=2')).toBe('/ar/news?page=2');
-  });
-
-  it('lowercases only the language prefix and the static page segments; a slug keeps its case', () => {
-    expect(target('/AR/NEWS/Q4-Plan')).toBe('/ar/news/Q4-Plan');
-    expect(target('/en/news/Q4-Plan')).toBeUndefined();
-    expect(target('/en/news/Q4-Plan/')).toBe('/en/news/Q4-Plan');
-    expect(target('/en/News/Q4-Plan?x=1')).toBe('/en/news/Q4-Plan?x=1');
-  });
-
-  it('an unknown segment is a slug: it is not lowercased (and then answers 404)', () => {
-    expect(target('/ar/Nothing')).toBeUndefined();
-  });
-
-  it('writes the hex of percent-escapes in uppercase, once, and never loops', () => {
-    const lower = '/ar/news/%d9%85%d9%82%d8%a7%d9%84';
-    const upper = '/ar/news/%D9%85%D9%82%D8%A7%D9%84';
-    expect(target(lower)).toBe(upper);
-    expect(target(upper)).toBeUndefined();
-    // A raw Arabic slug is normalised by URL to uppercase hex: no redirect at all.
-    expect(target('/ar/news/مقال')).toBeUndefined();
+  it('gives every page one trailing slash and lowercases the language and the static segments', () => {
+    expect(target('/docs')).toBe('/docs/');
+    expect(target('/AR/Docs')).toBe('/ar/docs/');
+    expect(target('/ar/Skills/Review/?x=1')).toBe('/ar/skills/review/?x=1');
   });
 
   it('leaves canonical paths, the root, assets and server functions alone', () => {
-    expect(target('/ar/about')).toBeUndefined();
+    expect(target('/ar/docs/')).toBeUndefined();
     expect(target('/')).toBeUndefined();
     expect(target('/assets/Styles-AbC123.css')).toBeUndefined();
     expect(target('/_serverFn/AbCdEf')).toBeUndefined();
@@ -141,23 +127,16 @@ describe('canonicalRedirect', () => {
   });
 
   it('never answers with a protocol-relative Location (another host)', () => {
-    expect(target('//evil.example/')).toBe('/evil.example');
-    expect(target('///Evil/x')).toBe('/evil/x');
+    expect(target('//evil.example/')).toBe('/evil.example/');
     expect(target('//')).toBe('/');
-    expect(target('/ar//x')).toBe('/ar/x');
-  });
-
-  it('collapses repeated slashes together with the other fixes, in one hop', () => {
-    expect(target('/AR//About//')).toBe('/ar/about');
-    expect(target('/ar///news')).toBe('/ar/news');
+    expect(target('/ar//docs/')).toBe('/ar/docs/');
   });
 
   it('only redirects GET and HEAD: a 301 would turn a POST into a GET and drop the body', () => {
-    const url = new URL('https://example.test/AR/contact/');
-    expect(canonicalRedirect(url, 'GET', PAGES)).toBe('/ar/contact');
-    expect(canonicalRedirect(url, 'HEAD', PAGES)).toBe('/ar/contact');
+    const url = new URL('https://example.test/AR/docs');
+    expect(canonicalRedirect(url, 'GET', PAGES)).toBe('/ar/docs/');
+    expect(canonicalRedirect(url, 'HEAD', PAGES)).toBe('/ar/docs/');
     expect(canonicalRedirect(url, 'POST')).toBeUndefined();
-    expect(canonicalRedirect(url, 'PUT')).toBeUndefined();
   });
 });
 

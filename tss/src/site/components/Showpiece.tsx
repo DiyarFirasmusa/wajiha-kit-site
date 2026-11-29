@@ -1,8 +1,8 @@
-import { mockWords as m } from '../content/home9/mock.ts'
-import type { Locale } from '../content/types.ts'
-import { cx, v } from './util.ts'
+import { mockWords as m } from '../content/home9/mock.ts';
+import type { Locale } from '../content/types.ts';
+import { cx, v } from './util.ts';
 
-const chart = [42, 58, 50, 74, 66, 88, 96]
+const chart = [42, 58, 50, 74, 66, 88, 96];
 
 /** A detailed drawing of each kind of project: a real-looking shop, its dashboard, and the dashboard changing the shop. */
 export function Showpiece({ locale, kind }: { locale: Locale; kind: string }) {
@@ -43,7 +43,11 @@ export function Showpiece({ locale, kind }: { locale: Locale; kind: string }) {
           </div>
           <div className="sp-products">
             {m.products.map((name, i) => (
-              <span key={i} className={cx('sp-product', kind === 'fullstack' && i === 0 && 'is-edited')} style={v({ '--i': i })}>
+              <span
+                key={i}
+                className={cx('sp-product', kind === 'fullstack' && i === 0 && 'is-edited')}
+                style={v({ '--i': i })}
+              >
                 <i className="sp-photo" />
                 <b>
                   {kind === 'fullstack' && i === 0 ? (
@@ -73,7 +77,13 @@ export function Showpiece({ locale, kind }: { locale: Locale; kind: string }) {
               <i />
             </span>
             {m.side.map((item, i) => (
-              <span key={i} className={cx('sp-side-item', (kind === 'dashboard' ? i === 0 : i === 3) && 'is-on')}>
+              <span
+                key={i}
+                className={cx(
+                  'sp-side-item',
+                  (kind === 'dashboard' ? i === 0 : i === 3) && 'is-on',
+                )}
+              >
                 {item[locale]}
                 {i === 1 && <b dir="ltr">14</b>}
               </span>
@@ -161,5 +171,5 @@ export function Showpiece({ locale, kind }: { locale: Locale; kind: string }) {
       )}
       {kind === 'fullstack' && <span className="sp-sync">⟷ {m.live[locale]}</span>}
     </div>
-  )
+  );
 }

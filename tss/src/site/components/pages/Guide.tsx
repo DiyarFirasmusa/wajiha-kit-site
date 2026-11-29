@@ -1,22 +1,28 @@
-import { basics } from '../../content/guide/basics.ts'
-import { t } from '../../content/guide/text.ts'
-import { ui } from '../../content/guide/ui.ts'
-import { content } from '../../content/index.ts'
-import type { Locale } from '../../content/types.ts'
-import { pageUrl } from '../../lib/links.ts'
-import { Block } from '../guide/blocks.tsx'
+import { basics } from '../../content/guide/basics.ts';
+import { t } from '../../content/guide/text.ts';
+import { ui } from '../../content/guide/ui.ts';
+import { content } from '../../content/index.ts';
+import type { Locale } from '../../content/types.ts';
+import { pageUrl } from '../../lib/links.ts';
+import { Block } from '../guide/blocks.tsx';
 
 const words = {
   ...basics,
   parts: t('Six words you will meet', 'ست كلمات ستقابلها'),
-  partsLead: t('Everything in the kit is one of these. Open any of them to read more.', 'كل ما في الإضافة هو واحدة من هذه الكلمات. افتح أي كلمة لتقرأ المزيد.'),
+  partsLead: t(
+    'Everything in the kit is one of these. Open any of them to read more.',
+    'كل ما في الإضافة هو واحدة من هذه الكلمات. افتح أي كلمة لتقرأ المزيد.',
+  ),
   journey: t('Later: one request, start to finish', 'لاحقا: طلب واحد من البداية إلى النهاية'),
-  journeyLead: t('Once your project exists, this is what happens when you type one sentence.', 'بعد أن يصبح مشروعك موجودا، هذا ما يحدث عندما تكتب جملة واحدة.'),
+  journeyLead: t(
+    'Once your project exists, this is what happens when you type one sentence.',
+    'بعد أن يصبح مشروعك موجودا، هذا ما يحدث عندما تكتب جملة واحدة.',
+  ),
   compare: t('With and without it', 'مع الإضافة وبدونها'),
-}
+};
 
 export function Guide({ locale }: { locale: Locale }) {
-  const { why } = content[locale]
+  const { why } = content[locale];
   return (
     <>
       <Block id="problem" title={words.problem[locale]}>
@@ -55,5 +61,5 @@ export function Guide({ locale }: { locale: Locale }) {
         </ul>
       </Block>
     </>
-  )
+  );
 }

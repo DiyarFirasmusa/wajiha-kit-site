@@ -23,7 +23,7 @@ import {
 import { unwrapAbout } from './guide-data/checks';
 import { describe as describePage } from './guide-data/frame';
 import { pathKinds } from './guide-data/rules';
-import { SLUGS } from './guide-slugs';
+import { RULE_SEGMENTS, SLUGS } from './guide-slugs';
 import { facts } from './kit/plugin';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,15 +36,29 @@ describe('the guide slugs', () => {
     expect(count('agents')).toBe(facts.agents);
     expect(count('rules')).toBe(facts.rules);
     expect(count('checks')).toBe(facts.events);
-    for (const { slug } of entries) {
-      expect(slug).toMatch(SLUG);
+    for (const { kind, slug } of entries) {
+      // A rule's slug is its path (the live address): one or two group segments, then its name.
+      const segments = kind === 'rules' ? slug.split('/') : [slug];
+      expect(kind === 'rules' ? RULE_SEGMENTS : [1], slug).toContain(segments.length);
+      for (const segment of segments) {
+        expect(segment).toMatch(SLUG);
+      }
     }
+    expect(SLUGS.rules).toEqual(
+      expect.arrayContaining([
+        'shared/accessibility',
+        'website/performance',
+        'dashboard/next/routing',
+      ]),
+    );
     expect(new Set(entries.map(({ kind, slug }) => `${kind}/${slug}`)).size).toBe(entries.length);
   });
 
   it('resolves another case to the stored spelling, and nothing for an unknown slug', async () => {
     expect(await resolveSkillSlug('REVIEW')).toBe('review');
-    expect(await resolveRuleSlug('Website-Performance')).toBe('website-performance');
+    expect(await resolveRuleSlug('Website/Performance')).toBe('website/performance');
+    expect(await resolveRuleSlug('DASHBOARD/Next/Routing')).toBe('dashboard/next/routing');
+    expect(await resolveRuleSlug('website-performance')).toBeUndefined();
     expect(await resolveSkillSlug('no-such-skill')).toBeUndefined();
   });
 });
@@ -73,7 +87,7 @@ describe('getGuideFrame', () => {
   });
 
   it('names a rule file with its group, which tells two files of the same name apart', async () => {
-    const frame = await getGuideFrame({ kind: 'rules', slug: 'website-performance' }, 'en');
+    const frame = await getGuideFrame({ kind: 'rules', slug: 'website/performance' }, 'en');
     expect(frame.meta.title).toBe('performance.md: Rules (Website)');
     expect(frame.meta.description).toBe(
       'The speed budget for real phones: the first byte from the server, images, fonts and JavaScript.',

@@ -69,7 +69,6 @@ export function BuildPanel({ kind, hidden, alive }: BuildPanelProps) {
       id={`kind-${kind}`}
       role="tabpanel"
       aria-labelledby={`tab-${kind}`}
-      tabIndex={0}
       hidden={hidden}
       className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2"
     >

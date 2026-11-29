@@ -34,11 +34,11 @@ describe('NotFound', () => {
     for (const locale of LOCALES) {
       const { unmount, container } = await renderNotFound(locale);
       expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
-        getFixedT(locale)('error.notFoundTitle'),
+        getFixedT(locale)('error.notFoundHeading'),
       );
       for (const other of otherLocales(locale)) {
         const line = container.querySelector(`p[lang="${other}"]`);
-        expect(line).toHaveTextContent(getFixedT(other)('error.notFoundTitle'));
+        expect(line).toHaveTextContent(getFixedT(other)('error.notFoundHeading'));
         expect(line).toHaveAttribute('dir', LANGUAGES[other].dir);
       }
       unmount();

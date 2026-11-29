@@ -30,7 +30,7 @@ import type {
 } from './guide-types';
 
 export type { GuideKind } from './guide-types';
-export { checkSlug, eventOfCheck, RULES, ruleOf, ruleSlug } from './guide-slugs';
+export { checkSlug, eventOfCheck, RULE_SEGMENTS, RULES, ruleOf, ruleSlug } from './guide-slugs';
 
 function resolver(kind: GuideKind) {
   return async (slug: string): Promise<string | undefined> => {

@@ -53,12 +53,12 @@ export function NotFound() {
         </>
       }
     >
-      <h1 className="text-text text-4xl font-semibold">{t('error.notFoundTitle')}</h1>
+      <h1 className="text-text text-4xl font-semibold">{t('error.notFoundHeading')}</h1>
       <p className="text-muted mt-2">{t('error.notFoundText')}</p>
       <div className="mt-auto pt-6">
         {otherLocales(locale).map((other) => (
           <p key={other} lang={other} dir={directionOf(other)} className="text-muted text-sm">
-            {t('error.notFoundTitle', { lng: other })}
+            {t('error.notFoundHeading', { lng: other })}
           </p>
         ))}
       </div>

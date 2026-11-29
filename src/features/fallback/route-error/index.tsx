@@ -28,7 +28,7 @@ export function DefaultCatchBoundary({ reset }: ErrorComponentProps) {
         </>
       }
     >
-      <h1 className="text-text text-4xl font-semibold">{t('error.errorTitle')}</h1>
+      <h1 className="text-text text-4xl font-semibold">{t('error.errorHeading')}</h1>
     </FallbackBoard>
   );
 }

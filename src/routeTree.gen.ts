@@ -36,9 +36,10 @@ import { Route as LocaleAgentsAgentRouteImport } from './routes/$locale/agents/$
 import { Route as LocaleChecksIndexRouteImport } from './routes/$locale/checks/index'
 import { Route as LocaleChecksCheckRouteImport } from './routes/$locale/checks/$check'
 import { Route as LocaleRulesIndexRouteImport } from './routes/$locale/rules/index'
-import { Route as LocaleRulesRuleRouteImport } from './routes/$locale/rules/$rule'
 import { Route as LocaleSkillsIndexRouteImport } from './routes/$locale/skills/index'
 import { Route as LocaleSkillsSkillRouteImport } from './routes/$locale/skills/$skill'
+import { Route as LocaleRulesGroupNameRouteImport } from './routes/$locale/rules/$group/$name'
+import { Route as LocaleRulesGroupVariantNameRouteImport } from './routes/$locale/rules/$group/$variant/$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -175,11 +176,6 @@ const LocaleRulesIndexRoute = LocaleRulesIndexRouteImport.update({
   path: '/rules/',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleRulesRuleRoute = LocaleRulesRuleRouteImport.update({
-  id: '/rules/$rule',
-  path: '/rules/$rule',
-  getParentRoute: () => LocaleRoute,
-} as any)
 const LocaleSkillsIndexRoute = LocaleSkillsIndexRouteImport.update({
   id: '/skills/',
   path: '/skills/',
@@ -190,6 +186,17 @@ const LocaleSkillsSkillRoute = LocaleSkillsSkillRouteImport.update({
   path: '/skills/$skill',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleRulesGroupNameRoute = LocaleRulesGroupNameRouteImport.update({
+  id: '/rules/$group/$name',
+  path: '/rules/$group/$name',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRulesGroupVariantNameRoute =
+  LocaleRulesGroupVariantNameRouteImport.update({
+    id: '/rules/$group/$variant/$name',
+    path: '/rules/$group/$variant/$name',
+    getParentRoute: () => LocaleRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -216,12 +223,13 @@ export interface FileRoutesByFullPath {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
   '/$locale/checks/$check': typeof LocaleChecksCheckRoute
-  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
   '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
   '/$locale/agents/': typeof LocaleAgentsIndexRoute
   '/$locale/checks/': typeof LocaleChecksIndexRoute
   '/$locale/rules/': typeof LocaleRulesIndexRoute
   '/$locale/skills/': typeof LocaleSkillsIndexRoute
+  '/$locale/rules/$group/$name': typeof LocaleRulesGroupNameRoute
+  '/$locale/rules/$group/$variant/$name': typeof LocaleRulesGroupVariantNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -247,12 +255,13 @@ export interface FileRoutesByTo {
   '/$locale': typeof LocaleIndexRoute
   '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
   '/$locale/checks/$check': typeof LocaleChecksCheckRoute
-  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
   '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
   '/$locale/agents': typeof LocaleAgentsIndexRoute
   '/$locale/checks': typeof LocaleChecksIndexRoute
   '/$locale/rules': typeof LocaleRulesIndexRoute
   '/$locale/skills': typeof LocaleSkillsIndexRoute
+  '/$locale/rules/$group/$name': typeof LocaleRulesGroupNameRoute
+  '/$locale/rules/$group/$variant/$name': typeof LocaleRulesGroupVariantNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -280,12 +289,13 @@ export interface FileRoutesById {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/agents/$agent': typeof LocaleAgentsAgentRoute
   '/$locale/checks/$check': typeof LocaleChecksCheckRoute
-  '/$locale/rules/$rule': typeof LocaleRulesRuleRoute
   '/$locale/skills/$skill': typeof LocaleSkillsSkillRoute
   '/$locale/agents/': typeof LocaleAgentsIndexRoute
   '/$locale/checks/': typeof LocaleChecksIndexRoute
   '/$locale/rules/': typeof LocaleRulesIndexRoute
   '/$locale/skills/': typeof LocaleSkillsIndexRoute
+  '/$locale/rules/$group/$name': typeof LocaleRulesGroupNameRoute
+  '/$locale/rules/$group/$variant/$name': typeof LocaleRulesGroupVariantNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -314,12 +324,13 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/agents/$agent'
     | '/$locale/checks/$check'
-    | '/$locale/rules/$rule'
     | '/$locale/skills/$skill'
     | '/$locale/agents/'
     | '/$locale/checks/'
     | '/$locale/rules/'
     | '/$locale/skills/'
+    | '/$locale/rules/$group/$name'
+    | '/$locale/rules/$group/$variant/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -345,12 +356,13 @@ export interface FileRouteTypes {
     | '/$locale'
     | '/$locale/agents/$agent'
     | '/$locale/checks/$check'
-    | '/$locale/rules/$rule'
     | '/$locale/skills/$skill'
     | '/$locale/agents'
     | '/$locale/checks'
     | '/$locale/rules'
     | '/$locale/skills'
+    | '/$locale/rules/$group/$name'
+    | '/$locale/rules/$group/$variant/$name'
   id:
     | '__root__'
     | '/'
@@ -377,12 +389,13 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/agents/$agent'
     | '/$locale/checks/$check'
-    | '/$locale/rules/$rule'
     | '/$locale/skills/$skill'
     | '/$locale/agents/'
     | '/$locale/checks/'
     | '/$locale/rules/'
     | '/$locale/skills/'
+    | '/$locale/rules/$group/$name'
+    | '/$locale/rules/$group/$variant/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -584,13 +597,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleRulesIndexRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/rules/$rule': {
-      id: '/$locale/rules/$rule'
-      path: '/rules/$rule'
-      fullPath: '/$locale/rules/$rule'
-      preLoaderRoute: typeof LocaleRulesRuleRouteImport
-      parentRoute: typeof LocaleRoute
-    }
     '/$locale/skills/': {
       id: '/$locale/skills/'
       path: '/skills'
@@ -603,6 +609,20 @@ declare module '@tanstack/react-router' {
       path: '/skills/$skill'
       fullPath: '/$locale/skills/$skill'
       preLoaderRoute: typeof LocaleSkillsSkillRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/rules/$group/$name': {
+      id: '/$locale/rules/$group/$name'
+      path: '/rules/$group/$name'
+      fullPath: '/$locale/rules/$group/$name'
+      preLoaderRoute: typeof LocaleRulesGroupNameRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/rules/$group/$variant/$name': {
+      id: '/$locale/rules/$group/$variant/$name'
+      path: '/rules/$group/$variant/$name'
+      fullPath: '/$locale/rules/$group/$variant/$name'
+      preLoaderRoute: typeof LocaleRulesGroupVariantNameRouteImport
       parentRoute: typeof LocaleRoute
     }
   }
@@ -628,12 +648,13 @@ interface LocaleRouteChildren {
   LocaleIndexRoute: typeof LocaleIndexRoute
   LocaleAgentsAgentRoute: typeof LocaleAgentsAgentRoute
   LocaleChecksCheckRoute: typeof LocaleChecksCheckRoute
-  LocaleRulesRuleRoute: typeof LocaleRulesRuleRoute
   LocaleSkillsSkillRoute: typeof LocaleSkillsSkillRoute
   LocaleAgentsIndexRoute: typeof LocaleAgentsIndexRoute
   LocaleChecksIndexRoute: typeof LocaleChecksIndexRoute
   LocaleRulesIndexRoute: typeof LocaleRulesIndexRoute
   LocaleSkillsIndexRoute: typeof LocaleSkillsIndexRoute
+  LocaleRulesGroupNameRoute: typeof LocaleRulesGroupNameRoute
+  LocaleRulesGroupVariantNameRoute: typeof LocaleRulesGroupVariantNameRoute
 }
 
 const LocaleRouteChildren: LocaleRouteChildren = {
@@ -656,12 +677,13 @@ const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleIndexRoute: LocaleIndexRoute,
   LocaleAgentsAgentRoute: LocaleAgentsAgentRoute,
   LocaleChecksCheckRoute: LocaleChecksCheckRoute,
-  LocaleRulesRuleRoute: LocaleRulesRuleRoute,
   LocaleSkillsSkillRoute: LocaleSkillsSkillRoute,
   LocaleAgentsIndexRoute: LocaleAgentsIndexRoute,
   LocaleChecksIndexRoute: LocaleChecksIndexRoute,
   LocaleRulesIndexRoute: LocaleRulesIndexRoute,
   LocaleSkillsIndexRoute: LocaleSkillsIndexRoute,
+  LocaleRulesGroupNameRoute: LocaleRulesGroupNameRoute,
+  LocaleRulesGroupVariantNameRoute: LocaleRulesGroupVariantNameRoute,
 }
 
 const LocaleRouteWithChildren =

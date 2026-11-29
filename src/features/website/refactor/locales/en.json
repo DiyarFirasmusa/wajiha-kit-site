@@ -1,6 +1,13 @@
 {
   "refactor": {
     "metaTitle": "Fix an old project",
-    "metaDescription": "Refactor mode measures the mess, plans seven phases and runs one at a time, without changing what the app does."
+    "metaDescription": "Refactor mode measures the mess, plans seven phases and runs one at a time, without changing what the app does.",
+    "intro": "You do not need this to start",
+    "introText": "This is for a project that already exists and has become messy or fragile, for example an old project that someone else built. If you are building a new project, you can skip it. “Fix an old project” first looks at the project and writes a plan. Then it cleans up one step at a time, and you approve each step before it starts.",
+    "how": "The commands",
+    "measured": "What the first look checks",
+    "phases": "The phases",
+    "example": "See a real example",
+    "skill": "The skill behind it"
   }
 }

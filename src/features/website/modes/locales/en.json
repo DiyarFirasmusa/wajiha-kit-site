@@ -1,6 +1,19 @@
 {
   "modes": {
     "metaTitle": "Ways of working",
-    "metaDescription": "Nine modes, from building something new to freezing a release. You switch with one command, and you can skip this page at the start."
+    "metaDescription": "Nine modes, from building something new to freezing a release. You switch with one command, and you can skip this page at the start.",
+    "intro": "You do not need this to start",
+    "introText": "Modes are an advanced feature. They tell the assistant how careful and how fast to work. If you are building a new project, leave them alone: the kit picks the right one for you. Come back here later if you want to be extra careful, for example before a release or while fixing a live site.",
+    "switching": "One switch",
+    "switchingLead": "Only you switch modes. A mode adds limits. The one exception is read-only mode, which skips the final check because it runs no project code.",
+    "is": "What it is",
+    "why": "Why",
+    "held": "What the safety checks hold",
+    "honest": "What is enforced, honestly",
+    "honestText": "When the assistant edits a file, the safety checks see the file and the text, so those limits really hold. In the command window they catch only the common forms. Everything else is an instruction the assistant follows. It is a guard rail, not a locked room (a sandbox).",
+    "skill": "The mode skill",
+    "config": "Every key of the settings",
+    "report": "The two report styles",
+    "reportLead": "A separate switch. These change how the assistant writes its report, not how it works. Their text, in English:"
   }
 }

@@ -12,6 +12,7 @@ import { ThemeColorMeta } from '@/shared/components/theme-color-meta';
 import { getFixedT } from '@/shared/lib/i18n/create-i18n';
 import { DEFAULT_LOCALE, directionOf, localeFromPath, toLocale } from '@/shared/lib/i18n/languages';
 import { failedMeta, failureOf } from '@/shared/lib/seo/failed-page';
+import { PRELOAD_FONTS } from '@/shared/style/fonts';
 import siteCss from '@/site/styles/entry-site.css?url';
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -30,7 +31,14 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       links: [
         { rel: 'stylesheet', href: siteCss },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-        { rel: 'manifest', href: '/site.webmanifest' },
+        // The language's own font files, fetched early so the text does not shift when they arrive.
+        ...PRELOAD_FONTS[locale].map((href) => ({
+          rel: 'preload',
+          as: 'font',
+          type: 'font/woff2',
+          href,
+          crossOrigin: 'anonymous' as const,
+        })),
       ],
       // .js turns on what needs scripts (the tabs hide their other panels), before the first paint.
       scripts: [{ children: "document.documentElement.classList.add('js')" }],

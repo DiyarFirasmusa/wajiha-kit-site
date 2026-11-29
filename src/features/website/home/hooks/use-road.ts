@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { roadPath, roadProgress, type Box, type Point, type Road } from './road-path';
 import { prefersLessMotion } from './use-alive';
 
-/** The road is drawn only where the steps stand in two rows of three (Tailwind's lg). */
-const WIDE = '(min-width: 64rem)';
+/** The road is drawn only where the steps stand in two rows of three (the live site's 961px). */
+const WIDE = '(min-width: 60.0625rem)';
 const SAMPLES = 240;
 
 function centre(element: Element, origin: DOMRect): Point {
@@ -26,8 +26,9 @@ function box(element: Element, origin: DOMRect): Box {
  * each number and arrowhead lights (`data-reached`) when the line reaches it, and the part gets `data-drawn` once
  * the line is whole. Measured again on resize and once the fonts have settled. On narrow screens there is no road.
  */
-export function useRoad() {
-  const holder = useRef<HTMLOListElement>(null);
+export function useRoad(from?: RefObject<HTMLOListElement | null>) {
+  const own = useRef<HTMLOListElement>(null);
+  const holder = from ?? own;
   const ink = useRef<SVGPathElement>(null);
   const dots = useRef<(HTMLElement | null)[]>([]);
   const words = useRef<HTMLDivElement>(null);
@@ -80,7 +81,7 @@ export function useRoad() {
       window.removeEventListener('resize', soon);
       watcher?.disconnect();
     };
-  }, []);
+  }, [holder]);
 
   // Draw with the scroll.
   useEffect(() => {
@@ -141,7 +142,7 @@ export function useRoad() {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', soon);
     };
-  }, [road]);
+  }, [road, holder]);
 
   const dotRef =
     (index: number) =>

@@ -2,140 +2,144 @@ import { useTranslation } from 'react-i18next';
 import { BrowserFrame } from '@/shared/components/console/browser-frame';
 import { ConsoleWindow } from '@/shared/components/console/console-window';
 import { KitMark } from '@/shared/components/console/kit-mark';
-import { Container } from '@/shared/components/container';
 import { BRANCH, COMPARE_CHANGES, PROJECT } from '../home-data';
 import { useAlive } from '../hooks/use-alive';
 import { useConsoleLabels } from '../hooks/use-console-labels';
 import { useCycle } from '../hooks/use-cycle';
-import { CheckRows } from './check-rows';
-import { CompareDash } from './compare-dash';
-import { FloatCard } from './float-card';
+import { BrokenDash, GoodDash } from './compare-dash';
+import { useCheckRows } from './hero-proof';
 import { PartHead } from './part-head';
 
 const ORDERS_URL = 'localhost:3000/orders';
 
-/** "Why not just ask an AI?": the same request twice, Claude alone and with the kit, marked from a lane between them. */
+/**
+ * "Why not just ask an AI?" (the live site's Compare): the same request twice, Claude alone and with the kit. One
+ * of three numbered places is marked on both pages at a time (data-on, as the live vs.ts did): it walks while the
+ * part is alive, and pointing at a place holds it.
+ */
 export function Compare() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const labels = useConsoleLabels();
-  const { ref, alive } = useAlive<HTMLElement>({ threshold: 0.2 });
+  const { ref, alive } = useAlive<HTMLDivElement>({ threshold: 0.2 });
   const marks = useCycle(3, alive, 2200);
-  const none = t('home.aloneNone');
+  const checks = useCheckRows();
+  const on = alive || marks.holding ? String(marks.on) : undefined;
+  // The arrows point at each side on screen, so they swap in right-to-left.
+  const [toBad, toGood] = i18n.dir() === 'rtl' ? ['→', '←'] : ['←', '→'];
+  const pick = (event: { target: EventTarget }): void => {
+    const place = event.target instanceof Element ? event.target.closest('[data-n]') : null;
+    const n = Number(place?.getAttribute('data-n'));
+    if (n > 0) {
+      marks.hold(n);
+    }
+  };
 
   return (
-    <section
-      ref={ref}
-      id="why"
-      className="home-part py-section"
-      data-alive={alive ? '' : undefined}
-    >
-      <Container>
-        <PartHead
-          mark={t('home.compareMark')}
-          part={1}
-          n={2}
-          title={t('home.compareTitle')}
-          lead={t('home.compareLead')}
-        />
-        <div
-          className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-6"
+    <section id="why" className="compare-section">
+      <PartHead
+        mark={t('home.compareMark')}
+        part={1}
+        n={2}
+        title={t('home.compareTitle')}
+        lead={t('home.compareLead')}
+      />
+      <div ref={ref} className="column vs" data-alive={alive ? '' : undefined}>
+        <div className="vs-mid" aria-hidden="true">
+          <b className="is-bad">
+            <i>{toBad}</i>
+            {t('home.compareMidBad')}
+          </b>
+          <span>{t('home.compareMidOr')}</span>
+          <b className="is-good">
+            {t('home.compareMidGood')}
+            <i>{toGood}</i>
+          </b>
+        </div>
+        <figure
+          className="vs-side is-bad"
+          data-on={on}
+          onPointerOver={pick}
           onPointerLeave={marks.release}
         >
-          <figure className="home-flip relative flex flex-1 flex-col gap-3">
-            <figcaption className="flex items-center gap-3">
-              <span
-                className="border-border text-amber grid size-8 place-items-center rounded-sm border"
-                aria-hidden="true"
-              >
-                ✻
-              </span>
-              <span className="flex flex-col">
-                <b className="text-text">{t('home.compareWithout')}</b>
-                <small className="rounded-pill border-danger/60 text-danger w-fit border px-2 text-xs">
-                  {t('home.compareAloneSub')}
-                </small>
-              </span>
-              <em
-                className="rounded-pill border-danger text-danger ms-auto grid size-7 place-items-center border text-sm not-italic"
-                aria-hidden="true"
-              >
-                ✕
-              </em>
-            </figcaption>
-            <FloatCard
-              className="-inset-s-16 top-40"
-              icon="✕"
-              title={t('home.aloneHead')}
-              tone="broken"
-            >
-              <CheckRows values={[none, none, none]} broken />
-            </FloatCard>
-            <ConsoleWindow
-              className="flex-1"
-              labels={labels}
-              project={PROJECT}
-              branch={BRANCH}
-              ask={t('home.compareAsk')}
-              changes={COMPARE_CHANGES.bad}
-              failed
-            >
-              <BrowserFrame url={ORDERS_URL}>
-                <CompareDash broken on={marks.on} onPick={marks.hold} />
-              </BrowserFrame>
-            </ConsoleWindow>
-          </figure>
-
-          <div className="flex items-center justify-center gap-3 lg:flex-col" aria-hidden="true">
-            <b className="rounded-pill border-danger/60 text-danger inline-flex items-center gap-1.5 border px-3 py-1 text-xs">
-              <span className="icon-directional">←</span>
-              {t('home.compareMidBad')}
-            </b>
-            <span className="text-faint text-xs">{t('home.compareMidOr')}</span>
-            <b className="rounded-pill border-accent text-accent inline-flex items-center gap-1.5 border px-3 py-1 text-xs">
-              {t('home.compareMidGood')}
-              <span className="icon-directional">→</span>
-            </b>
+          <div className="float-card is-alone" aria-hidden="true">
+            <p className="fc-head">
+              <i>✕</i>
+              {t('home.aloneHead')}
+            </p>
+            <ul>
+              {checks.map(({ name }) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <b className="is-none">{t('home.aloneNone')}</b>
+                </li>
+              ))}
+            </ul>
           </div>
+          <figcaption className="vs-label">
+            <i className="ba-spark" aria-hidden="true">
+              ✻
+            </i>
+            <span>
+              <b>{t('home.compareWithout')}</b>
+              <small>{t('home.compareAloneSub')}</small>
+            </span>
+            <em className="vs-verdict">✕</em>
+          </figcaption>
+          <ConsoleWindow
+            labels={labels}
+            project={PROJECT}
+            branch={BRANCH}
+            ask={t('home.compareAsk')}
+            changes={COMPARE_CHANGES.bad}
+            failed
+          >
+            <BrowserFrame url={ORDERS_URL} className="vs-window">
+              <BrokenDash />
+            </BrowserFrame>
+          </ConsoleWindow>
+        </figure>
 
-          <figure className="home-turn relative flex flex-1 flex-col gap-3">
-            <figcaption className="flex items-center gap-3">
-              <span
-                className="border-border grid size-8 place-items-center rounded-sm border"
-                aria-hidden="true"
-              >
-                <KitMark className="size-5" />
-              </span>
-              <span className="flex flex-col">
-                <b className="text-text">{t('home.compareWith')}</b>
-                <small className="rounded-pill border-accent text-accent w-fit border px-2 text-xs">
-                  {t('home.compareWithSub')}
-                </small>
-              </span>
-              <em
-                className="rounded-pill border-accent text-accent ms-auto grid size-7 place-items-center border text-sm not-italic"
-                aria-hidden="true"
-              >
-                ✓
-              </em>
-            </figcaption>
-            <FloatCard className="-inset-e-16 top-52" icon="✓" title={t('home.kitHead')}>
-              <CheckRows values={[t('home.noErrors'), '38/38', '✓']} />
-            </FloatCard>
-            <ConsoleWindow
-              className="flex-1"
-              labels={labels}
-              project={PROJECT}
-              branch={BRANCH}
-              ask={t('home.compareAsk')}
-              changes={COMPARE_CHANGES.good}
-            >
-              <BrowserFrame url={ORDERS_URL}>
-                <CompareDash broken={false} on={marks.on} onPick={marks.hold} />
-              </BrowserFrame>
-            </ConsoleWindow>
-          </figure>
-        </div>
-      </Container>
+        <figure
+          className="vs-side is-good"
+          data-on={on}
+          onPointerOver={pick}
+          onPointerLeave={marks.release}
+        >
+          <div className="float-card is-kit" aria-hidden="true">
+            <p className="fc-head">
+              <i>✓</i>
+              {t('home.kitHead')}
+            </p>
+            <ul>
+              {checks.map(({ name, value }) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <b dir="ltr">{value}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figcaption className="vs-label">
+            <KitMark className="ba-mark" />
+            <span>
+              <b>{t('home.compareWith')}</b>
+              <small>{t('home.compareWithSub')}</small>
+            </span>
+            <em className="vs-verdict">✓</em>
+          </figcaption>
+          <ConsoleWindow
+            labels={labels}
+            project={PROJECT}
+            branch={BRANCH}
+            ask={t('home.compareAsk')}
+            changes={COMPARE_CHANGES.good}
+          >
+            <BrowserFrame url={ORDERS_URL} className="vs-window">
+              <GoodDash />
+            </BrowserFrame>
+          </ConsoleWindow>
+        </figure>
+      </div>
     </section>
   );
 }

@@ -1,114 +1,119 @@
 import { useTranslation } from 'react-i18next';
-import { Container } from '@/shared/components/container';
-import { cx } from '@/shared/utils/cx';
+import { KIT_BLOCKS } from '@/shared/components/console/kit-mark';
 import { useAlive } from '../hooks/use-alive';
 import { useCycle } from '../hooks/use-cycle';
 import { FoundationPane } from './foundation-panes';
 import { PartHead } from './part-head';
 
-const CARDS = [
-  { n: 1, name: 'home.pane1Name', text: 'home.pane1Text', place: 'lg:row-span-2' },
-  { n: 2, name: 'home.pane2Name', text: 'home.pane2Text', place: '' },
-  { n: 3, name: 'home.pane3Name', text: 'home.pane3Text', place: '' },
-  { n: 4, name: 'home.pane4Name', text: 'home.pane4Text', place: 'lg:col-span-2' },
+const PANES = [
+  { name: 'home.pane1Name', text: 'home.pane1Text' },
+  { name: 'home.pane2Name', text: 'home.pane2Text' },
+  { name: 'home.pane3Name', text: 'home.pane3Text' },
+  { name: 'home.pane4Name', text: 'home.pane4Text' },
 ] as const;
 
-/** "A foundation you can keep building on": four developer panes that keep working while on screen. */
+/**
+ * "A foundation you can keep building on" (the live site's Foundation): four developer panes around the kit's mark.
+ * One card is lit at a time with its line and its block of the mark (data-on on the hub, as the live hub.ts did):
+ * it walks while the part is alive, and pointing at or focusing a card holds it.
+ */
 export function Foundation() {
   const { t } = useTranslation();
-  const { ref, alive } = useAlive<HTMLElement>();
-  const cards = useCycle(CARDS.length, alive, 2600);
+  const { ref, alive } = useAlive<HTMLDivElement>();
+  const cards = useCycle(PANES.length, alive, 2600);
 
   return (
-    <section
-      ref={ref}
-      id="foundation"
-      className="home-part py-section"
-      data-alive={alive ? '' : undefined}
-    >
-      <Container>
-        <PartHead
-          mark={t('home.foundationMark')}
-          part={2}
-          n={3}
-          title={t('home.foundationTitle')}
-          lead={t('home.foundationLead')}
-        />
+    <section id="foundation" className="foundation">
+      <PartHead
+        className="fd-head"
+        mark={t('home.foundationMark')}
+        part={2}
+        n={3}
+        title={t('home.foundationTitle')}
+        lead={t('home.foundationLead')}
+      />
+      <div className="column fd-console">
         <div
-          className="home-rise grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          ref={ref}
+          className="column fd-hub"
+          data-alive={alive ? '' : undefined}
+          data-on={alive || cards.holding ? String(cards.on) : undefined}
           onPointerLeave={cards.release}
         >
-          {CARDS.map(({ n, name, text, place }) => {
-            const lit = cards.on === n;
-            return (
-              <article
-                key={n}
-                className={cx(
-                  'flex min-w-0 flex-col rounded-lg border bg-surface p-5 transition-colors duration-300',
-                  lit ? 'border-accent' : 'border-border',
-                  place,
-                )}
-                onPointerEnter={() => cards.hold(n)}
-              >
-                <p className="flex items-center gap-3">
-                  <b
-                    className={cx(
-                      'grid size-7 place-items-center rounded-sm font-mono text-sm transition-colors',
-                      lit ? 'bg-accent text-bg' : 'bg-surface-sunken text-muted',
-                    )}
-                    dir="ltr"
-                  >
-                    {n}
-                  </b>
-                  <strong className="text-text font-semibold">{t(name)}</strong>
-                  <span
-                    className="rounded-pill border-border text-faint ms-auto inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs"
-                    aria-hidden="true"
-                  >
-                    <i
-                      className={cx(
-                        'size-1.5 rounded-pill',
-                        lit ? 'console-beat bg-accent' : 'bg-faint',
-                      )}
-                    />
-                    {lit ? t('home.paneRunning') : t('home.paneReady')}
-                  </span>
-                </p>
-                <p className="text-muted mt-3 text-sm">{t(text)}</p>
-                {n === 4 ? (
-                  <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
-                    <ul className="mt-4 flex flex-col gap-2 text-sm">
-                      <li className="border-border flex flex-col rounded-sm border p-3">
-                        <span className="text-text flex items-center gap-2">
-                          <i className="text-amber text-xs not-italic" aria-hidden="true">
-                            ◆
-                          </i>
-                          <code className="font-mono" dir="ltr">
-                            npm audit
-                          </code>
-                        </span>
-                        <small className="text-faint">{t('home.paneAudit')}</small>
-                      </li>
-                      <li className="border-border flex flex-col rounded-sm border p-3">
-                        <span className="text-text flex items-center gap-2">
-                          <i className="text-amber text-xs not-italic" aria-hidden="true">
-                            ◆
-                          </i>
-                          {t('home.paneWho')}
-                        </span>
-                        <small className="text-faint">{t('home.paneWhoText')}</small>
-                      </li>
-                    </ul>
-                    <FoundationPane n={4} />
-                  </div>
-                ) : (
-                  <FoundationPane n={n} />
-                )}
-              </article>
-            );
-          })}
+          {PANES.map(({ name, text }, index) => (
+            <article
+              key={name}
+              className={`fd-card is-${String(index + 1)}`}
+              data-n={index + 1}
+              data-tilt=""
+              onPointerEnter={() => cards.hold(index + 1)}
+            >
+              <span className="fd-line" aria-hidden="true" />
+              <p className="fd-card-head">
+                <b dir="ltr">{index + 1}</b>
+                <strong>{t(name)}</strong>
+                <span className="fd-live" aria-hidden="true">
+                  <i />
+                  <span className="is-run">{t('home.paneRunning')}</span>
+                  <span className="is-done">{t('home.paneReady')}</span>
+                </span>
+              </p>
+              <p className="fd-card-text">{t(text)}</p>
+              <FoundationPane index={index} />
+              {index === 3 && (
+                <ul className="fd-mini">
+                  <li>
+                    <i aria-hidden="true">◆</i>
+                    <code dir="ltr">npm audit</code>
+                    <small>{t('home.paneAudit')}</small>
+                  </li>
+                  <li>
+                    <i aria-hidden="true">◆</i>
+                    <span>{t('home.paneWho')}</span>
+                    <small>{t('home.paneWhoText')}</small>
+                  </li>
+                </ul>
+              )}
+            </article>
+          ))}
+
+          <div className="fd-core" aria-hidden="true">
+            <div className="float-card is-next">
+              <p className="fc-head">
+                <i>+</i>
+                {t('home.nextHead')}
+              </p>
+              <code dir="ltr">features/returns/</code>
+              <ul>
+                <li>
+                  <span>{t('home.nextSame')}</span>
+                  <b>✓</b>
+                </li>
+                <li>
+                  <span>{t('home.nextChecks')}</span>
+                  <b>✓</b>
+                </li>
+              </ul>
+            </div>
+            <svg className="fd-mark" viewBox="0 0 64 64">
+              {KIT_BLOCKS.map((block, index) => (
+                <rect
+                  key={`${String(block.x)}-${String(block.y)}`}
+                  className={`b${String(index + 1)}`}
+                  x={block.x}
+                  y={block.y}
+                  width={block.w}
+                  height={block.h}
+                  rx="4"
+                />
+              ))}
+            </svg>
+            <p dir="ltr">
+              npm run check <span>✓</span>
+            </p>
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

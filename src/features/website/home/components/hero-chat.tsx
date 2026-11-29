@@ -13,17 +13,25 @@ interface HeroChatProps {
   events: readonly RunEvent[];
   frame: RunFrame;
   playing: boolean;
+  /** The visitor asked for less motion: the run never plays and there is nothing to pause. */
+  still: boolean;
   seconds: number;
   restarted: boolean;
   paused: boolean;
   onPause: () => void;
 }
 
-/** The opening console: it plays the first run by itself (useRun), with a button to pause it. */
+/**
+ * The opening console (the live site's ChatWindow, played by its life.ts): it plays the first run by itself
+ * (useRun), with a button to pause it. While it plays it carries the live site's classes: is-playing, is-working
+ * until the project is ready, is-in on each shown step, is-picked on an answered question, and --wj-p, the line
+ * under the header.
+ */
 export function HeroChat({
   events,
   frame,
   playing,
+  still,
   seconds,
   restarted,
   paused,
@@ -32,9 +40,15 @@ export function HeroChat({
   const { t } = useTranslation();
   const labels = useConsoleLabels();
   const hydrated = useHydrated();
+  const chat = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const ready = events.findIndex((event) => event.kind === 'ready');
   const working = playing && frame.shown <= ready;
+
+  // A run-time value for CSS goes through CSSOM: the CSP refuses style attributes.
+  useEffect(() => {
+    chat.current?.style.setProperty('--wj-p', String(playing ? frame.shown / events.length : 1));
+  }, [playing, frame.shown, events.length]);
 
   // Keep the newest message in view, as a chat does; a new pass starts from the top. It runs after every still of
   // the run (no dependency list): scrolling to where the body already is costs nothing.
@@ -43,65 +57,62 @@ export function HeroChat({
     if (!element || !playing) {
       return;
     }
-    if (restarted) {
-      element.scrollTop = 0;
-      return;
-    }
-    element.scrollTop = element.scrollHeight;
+    element.scrollTop = restarted ? 0 : element.scrollHeight;
   });
 
   return (
     <figure
-      className="border-border bg-surface shadow-card relative z-10 flex flex-col overflow-hidden rounded-lg border text-start"
+      ref={chat}
+      className={cx(
+        'chat live',
+        playing && 'is-playing',
+        working && 'is-working',
+        paused && 'is-paused',
+      )}
       aria-label={t('home.exampleTitle')}
+      data-live=""
+      data-tilt=""
     >
       <ConsoleHead
         labels={labels}
         project={PROJECT}
         branch={BRANCH}
-        state={working ? 'working' : 'ready'}
-        step={playing ? `${frame.shown}/${events.length}` : undefined}
+        step={playing ? `${String(frame.shown)}/${String(events.length)}` : undefined}
         clock={playing ? formatClock(seconds) : undefined}
-        progress={playing ? frame.shown / events.length : 1}
-        endGap
       />
       <p className="sr-only">{t('home.chatSummary')}</p>
       <button
         type="button"
-        className="text-muted hover:text-text absolute end-1 top-0.5 grid size-11 place-items-center rounded-sm"
+        className="chat-pause"
         aria-pressed={paused}
         aria-label={paused ? t('home.chatPlay') : t('home.chatPause')}
         onClick={onPause}
-        hidden={!hydrated}
+        hidden={!hydrated || still}
       >
-        {paused ? (
-          <svg className="icon-directional size-3.5" viewBox="0 0 12 12" aria-hidden="true">
-            <path className="fill-current" d="M2 1 L11 6 L2 11 Z" />
-          </svg>
-        ) : (
-          <svg className="size-3.5" viewBox="0 0 12 12" aria-hidden="true">
-            <path className="fill-current" d="M2 1 H5 V11 H2 Z M7 1 H10 V11 H7 Z" />
-          </svg>
-        )}
+        <i aria-hidden="true" />
       </button>
-      <div
-        ref={body}
-        className="flex h-112 flex-col gap-3 overflow-hidden scroll-smooth px-5 pt-5 pb-3"
-        aria-hidden="true"
-      >
+      <div ref={body} className="chat-body" aria-hidden="true">
         {events.map((event, index) => (
-          <div key={eventKey(event)} className={cx(index < frame.shown ? 'home-in' : 'hidden')}>
-            <ChatEvent event={event} picked={isPicked(frame, index)} />
-          </div>
+          <ChatEvent
+            key={eventKey(event)}
+            event={event}
+            state={cx(
+              playing && index < frame.shown && 'is-in',
+              playing && event.kind === 'ask' && isPicked(frame, index) && 'is-picked',
+            )}
+          />
         ))}
-        {frame.thinking && (
-          <p className="text-faint flex items-center gap-2 text-sm">
-            <span className="console-beat text-amber">✻</span>
-            {labels.working}
-          </p>
-        )}
+        <p className="chat-status" hidden={!frame.thinking} aria-hidden="true">
+          <i className="ce-spark is-busy">✻</i>
+          <span className="cs-think">{labels.working}</span>
+          <b className="cs-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </b>
+        </p>
       </div>
-      <ConsoleBox labels={labels} typed={frame.typed} />
+      <ConsoleBox labels={labels} live typed={frame.typed} typing={frame.typed !== ''} />
     </figure>
   );
 }

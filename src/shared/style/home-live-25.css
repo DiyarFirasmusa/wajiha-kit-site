@@ -1,0 +1,334 @@
+/* The live home page's rules, part 25 of 27: see home.css. */
+@layer components {
+  :where(.home) .fd-pane {
+    text-align: start;
+    background: var(--board-main);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.65rem;
+    overflow: hidden;
+  }
+
+  :where(.home) .fd-pane ul,
+  :where(.home) .fd-pane ol {
+    margin: 0;
+    list-style: none;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .home.home .fd-pane ul,
+  .home.home .fd-pane ol {
+    padding: 0.55rem 0.7rem;
+  }
+
+  :where(.home) .fd-tab {
+    color: var(--dark-faint);
+    font: 0.68rem var(--code);
+    background: color-mix(in srgb, var(--dark-amber) 1%, var(--board-ink));
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.1%, transparent);
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    display: flex;
+  }
+
+  :where(.home) .fd-tab i {
+    border-radius: 0.15rem;
+    block-size: 0.55rem;
+    inline-size: 0.55rem;
+  }
+
+  :where(.home) .fd-tab .is-json {
+    background: var(--dark-amber);
+  }
+
+  :where(.home) .fd-tab .is-dir {
+    background: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-amber) 89%, var(--dark-turq)) 88%,
+      var(--block-accent)
+    );
+  }
+
+  :where(.home) .fd-tab .is-term {
+    background: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .fd-tab .is-lock {
+    background: var(--dark-ivory);
+  }
+
+  :where(.home) .fd-json li {
+    font: 0.72rem / 1.75 var(--code);
+    border-radius: 0.3rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.12rem 0.25rem;
+    display: grid;
+  }
+
+  :where(.home) .fd-json li:first-child,
+  :where(.home) .fd-json li:last-child {
+    display: block;
+  }
+
+  :where(.home) .fd-json .in {
+    margin-inline-start: 0.9rem;
+  }
+
+  :where(.home) .fd-json .p {
+    color: var(--dark-faint);
+  }
+
+  :where(.home) .fd-json .k {
+    color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-ivory) 29%, var(--dark-amber)) 51%,
+      var(--k-agent)
+    );
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  :where(.home) .fd-json i {
+    border-radius: 50%;
+    block-size: 0.4rem;
+    inline-size: 0.4rem;
+  }
+
+  :where(.home) .fd-json .is-a {
+    background: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .fd-json .is-b {
+    background: var(--dark-amber);
+  }
+
+  :where(.home) .fd-json .is-c {
+    background: var(--dark-ivory);
+  }
+
+  :where(.home) .fd-json small,
+  :where(.home) .fd-files small,
+  :where(.home) .fd-foot small {
+    color: var(--dark-faint);
+    font: 0.68rem var(--type);
+  }
+
+  :where(.home) .fd-files li {
+    gap: 0.4rem;
+  }
+
+  :where(.home) .fd-files .d1 {
+    border-inline-start: 1px solid color-mix(in srgb, var(--dark-ivory) 12.2%, transparent);
+    margin-inline-start: 0.35rem;
+    padding-inline-start: 0.9rem;
+  }
+
+  :where(.home) .fd-files i.dir {
+    background: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-amber) 89%, var(--dark-turq)) 88%,
+      var(--block-accent)
+    );
+    border-radius: 0.12rem 0.12rem 0.15rem 0.15rem;
+    flex: none;
+    block-size: 0.55rem;
+    inline-size: 0.7rem;
+  }
+
+  :where(.home) .fd-cmdline {
+    color: var(--dark-ivory);
+    font: 0.72rem var(--code);
+    margin: 0;
+    padding: 0.5rem 0.7rem 0;
+  }
+
+  :where(.home) .fd-cmdline span {
+    color: var(--dark-accent);
+  }
+
+  :where(.home) .fd-foot {
+    color: var(--dark-muted);
+    font: 0.7rem var(--code);
+    border-block-start: 1px solid color-mix(in srgb, var(--dark-ivory) 7.1%, transparent);
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    display: flex;
+  }
+
+  :where(.home) .fd-foot b {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .fd-foot.is-env b {
+    color: var(--dark-amber);
+  }
+
+  :where(.home) .fd-guard li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.1rem;
+  }
+
+  :where(.home) .fd-guard code {
+    color: var(--dark-muted);
+  }
+
+  :where(.home) .fd-guard .h {
+    color: var(--dark-ivory);
+  }
+
+  :where(.home) .fd-guard .is-status code {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .fd-tab,
+  :where(.home) .fd-foot,
+  :where(.home) .fd-cmdline {
+    font-family:
+      IBM Plex Mono,
+      IBM Plex Sans Arabic,
+      monospace;
+  }
+
+  :where(.home) .fd-files i.dir {
+    flex: 0 0 0.7rem;
+    display: block;
+  }
+
+  @media (min-width: 1100px) {
+    :where(.home) .foundation .fd-card.is-4 {
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+
+    :where(.home) .foundation .fd-card.is-4 > .fd-card-text {
+      align-self: start;
+      margin-block-start: 0.5rem;
+    }
+
+    :where(.home) .foundation .fd-card:not(.is-4) > .fd-card-text {
+      display: none;
+    }
+  }
+
+  :where(.home) .fd-json li,
+  :where(.home) .fd-files li,
+  :where(.home) .fd-run li,
+  :where(.home) .fd-guard li {
+    transition:
+      background-color 0.2s,
+      translate 0.25s;
+  }
+
+  :where(.home) .fd-json .in:hover,
+  :where(.home) .fd-files li:hover,
+  :where(.home) .fd-run li:hover,
+  :where(.home) .fd-guard li:not(.is-status):hover {
+    background: color-mix(in srgb, var(--dark-ivory) 7.1%, transparent);
+    translate: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .fd-card[data-tilt] {
+      transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition:
+        transform 0.5s var(--glide, ease),
+        border-color 0.35s,
+        background-color 0.35s,
+        opacity 0.35s;
+    }
+
+    :where(.home) .fd-hub[data-on='1'] .is-1 .fd-json .in {
+      animation: 0.5s both home-fd-line-in;
+      animation-delay: calc(var(--k, 0) * 80ms);
+    }
+
+    :where(.home) .fd-hub[data-on='4'] .is-4 .fd-guard li {
+      animation: 0.5s both home-fd-line-in;
+      animation-delay: calc(var(--k, 0) * 0.15s);
+    }
+  }
+
+  :where(.home) .foundation .fd-console .fd-hub {
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  :where(.home) .fd-files .file-ico {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  @media (min-width: 1100px) {
+    :where(.home) .foundation .fd-card:not(.is-4) {
+      flex-direction: column;
+      display: flex;
+    }
+
+    :where(.home) .foundation .fd-card:not(.is-4) > .fd-pane {
+      flex-direction: column;
+      flex: 1;
+      display: flex;
+    }
+
+    :where(.home) .foundation .fd-card:not(.is-4) > .fd-pane > :is(ol, ul) {
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-evenly;
+      display: flex;
+    }
+
+    :where(.home) .foundation .fd-card.is-1 .fd-json li {
+      font-size: 0.8rem;
+    }
+
+    :where(.home) .foundation .fd-card.is-1 .fd-json small {
+      font-size: 0.75rem;
+    }
+  }
+
+  :where(.home) .fd-mini {
+    gap: 0.45rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  :where(.home) .fd-mini li {
+    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.55rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.55rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.875rem;
+    display: grid;
+  }
+
+  :where(.home) .fd-mini i {
+    color: var(--accent);
+    grid-row: 1/3;
+    font-size: 0.6rem;
+    font-style: normal;
+    line-height: 1.9;
+  }
+
+  :where(.home) .fd-mini code {
+    color: var(--dark-ivory);
+    font: 0.8rem var(--code);
+  }
+
+  :where(.home) .fd-mini small {
+    color: var(--faint);
+    font-size: 0.75rem;
+  }
+}

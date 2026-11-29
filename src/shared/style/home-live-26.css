@@ -1,0 +1,326 @@
+/* The live home page's rules, part 26 of 27: see home.css. */
+@layer components {
+  @media (min-width: 1100px) {
+    :where(.home) .foundation .fd-card.is-4 > .fd-mini {
+      grid-column: 1;
+    }
+
+    :where(.home) .foundation .fd-card.is-4 {
+      grid-template-rows: auto auto 1fr;
+    }
+
+    :where(.home) .foundation .fd-card.is-4 > .fd-pane {
+      grid-row: 1/4;
+    }
+  }
+
+  :where(.home) .fd-files .d2 {
+    color: var(--dark-faint);
+    padding-inline-start: 2.1rem;
+  }
+
+  :where(.home) .fd-caret {
+    vertical-align: -0.15em;
+    background: var(--dark-ivory);
+    block-size: 1em;
+    inline-size: 0.45em;
+    margin-inline-start: 0.3em;
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .fd-hub[data-alive] .fd-json .in {
+      animation: 8s linear infinite home-fd-scan;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 1s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-json .in small {
+      animation: 8s linear infinite home-fd-scan-tag;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 1s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-files .is-grow {
+      animation: 6s infinite home-fd-grow;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 0.5s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-caret {
+      animation: 1s step-end infinite home-fd-blink;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-run-bar i {
+      animation: 6s infinite home-fd-run-loop;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 0.45s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-run b {
+      animation: 6s infinite home-fd-run-tick;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 0.45s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-guard li:not(.is-status) {
+      animation: 6s linear infinite home-fd-scan;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 1.1s + 0.5s);
+    }
+
+    :where(.home) .fd-hub[data-alive] .fd-guard li:not(.is-status) b {
+      animation: 6s infinite home-fd-run-tick;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--k, 0) * 1.1s + 0.5s);
+    }
+  }
+
+  :where(.home) .fd-card-head {
+    position: relative;
+  }
+
+  :where(.home) .fd-live {
+    color: var(--faint, var(--dark-faint));
+    font: 600 0.7rem / 1.4 var(--type, system-ui);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 10.2%, transparent);
+    border-radius: 999px;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline-start: auto;
+    padding: 0.15rem 0.55rem;
+    transition:
+      color 0.35s,
+      border-color 0.35s,
+      background-color 0.35s;
+    display: inline-flex;
+  }
+
+  :where(.home) .fd-live i {
+    background: currentColor;
+    border-radius: 50%;
+    block-size: 0.4rem;
+    inline-size: 0.4rem;
+  }
+
+  :where(.home) .fd-live .is-run {
+    display: none;
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-live,
+  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-live {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    background: color-mix(in srgb, var(--dark-turq) 10.2%, transparent);
+    border-color: color-mix(in srgb, var(--dark-turq) 45.1%, transparent);
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-live .is-run,
+  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-live .is-run {
+    display: inline;
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-live .is-done,
+  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-live .is-done {
+    display: none;
+  }
+
+  :where(.home) .fd-card:after {
+    content: '';
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--dark-ivory) 5.9%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+    position: absolute;
+    inset: 0;
+  }
+
+  :where(.home) .fd-card:hover:after {
+    opacity: 1;
+  }
+
+  :where(.home) .fd-card > :not(.fd-line) {
+    z-index: 1;
+    position: relative;
+  }
+
+  :where(.home) .fd-json .in,
+  :where(.home) .fd-files li,
+  :where(.home) .fd-run li,
+  :where(.home) .fd-guard li {
+    transition:
+      background-color 0.2s,
+      translate 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+      color 0.2s;
+  }
+
+  :where(.home) .fd-json .in:hover,
+  :where(.home) .fd-files li:hover,
+  :where(.home) .fd-run li:hover,
+  :where(.home) .fd-guard li:hover {
+    background: color-mix(in srgb, var(--dark-ivory) 7.1%, transparent);
+    translate: 3px;
+  }
+
+  :where(.home) .fd-json .in:hover small,
+  :where(.home) .fd-files li:hover small {
+    color: var(--dark-ivory);
+  }
+
+  :where(.home) .fd-json .in:hover .k {
+    color: color-mix(in srgb, var(--dark-turq) 20%, var(--paper-bar));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .fd-hub[data-on='1'] .fd-card.is-1:before,
+    :where(.home) .fd-hub[data-on='2'] .fd-card.is-2:before {
+      content: '';
+      z-index: 2;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--fd-turn),
+        transparent 0 62%,
+        var(--dark-accent) 74%,
+        var(--dark-ivory) 82%,
+        var(--dark-turq) 90%,
+        transparent 100%
+      );
+      -webkit-mask-composite: xor;
+      pointer-events: none;
+      padding: 1px;
+      animation: 2.6s linear infinite home-fd-edge;
+      animation-play-state: var(--play, running);
+      position: absolute;
+      inset: -1px;
+      -webkit-mask-image:
+        linear-gradient(var(--board-main) 0 0), linear-gradient(var(--board-main) 0 0);
+      -webkit-mask-position:
+        0 0,
+        0 0;
+      -webkit-mask-size: auto, auto;
+      -webkit-mask-repeat: repeat, repeat;
+      -webkit-mask-clip: content-box, border-box;
+      -webkit-mask-origin: content-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      -webkit-mask-source-type: auto, auto;
+      mask-mode: match-source, match-source;
+    }
+
+    :where(.home) .fd-hub[data-on] .fd-live i {
+      animation: 1.2s ease-in-out infinite home-fd-dot;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  :where(.home) .cs-dots {
+    align-items: flex-end;
+    gap: 0.1875rem;
+    block-size: 0.875rem;
+    display: none;
+  }
+
+  :where(.home) .cs-dots i {
+    background: currentColor;
+    border-radius: 50%;
+    block-size: 0.25rem;
+    inline-size: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .chat.is-playing .cs-dots {
+      display: inline-flex;
+    }
+
+    :where(.home) .chat.is-playing .cs-dots i {
+      animation: 1s ease-in-out infinite home-hl-dot;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .chat.is-playing .cs-dots i:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    :where(.home) .chat.is-playing .cs-dots i:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    :where(.home) .chat.is-playing .cs-think {
+      /* prettier-ignore */
+      background: linear-gradient(90deg, var(--faint,color-mix(in srgb, var(--paper-ink) 54%, var(--paper-sunk))) 30%, var(--ivory,var(--dark-ivory)) 50%, var(--faint,color-mix(in srgb, var(--paper-ink) 54%, var(--paper-sunk))) 70%) 0 0 / 300% 100%; /* physical-css-ok: as the live site drew it */
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: 1.6s linear infinite home-hl-shimmer;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .chat.is-playing .ce-claude.is-in .ce-w {
+      animation: 0.35s ease-out both home-hl-word;
+      animation-delay: calc(var(--w) * 45ms);
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in {
+      position: relative;
+      overflow: hidden;
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in:after {
+      content: '';
+      pointer-events: none;
+      /* prettier-ignore */
+      background: linear-gradient(90deg,transparent,color-mix(in srgb, var(--dark-turq) 18%, transparent),transparent); /* physical-css-ok: as the live site drew it */
+      animation: 0.9s ease-out 50ms both home-hl-sweep;
+      position: absolute;
+      inset: 0;
+      translate: -100%;
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in .ce-tool-icon {
+      animation: 0.7s step-end both home-hl-done;
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in .ce-tool-icon:before {
+      content: '';
+      border: 2px solid var(--dark-turq);
+      border-block-start-color: transparent;
+      border-radius: 50%;
+      animation:
+        0.6s linear home-chat-spin,
+        0.7s step-end both home-hl-ring;
+      position: absolute;
+      inset: -2px;
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in .ce-tool-icon {
+      position: relative;
+    }
+
+    :where(.home) .chat.is-playing .ce-tool.is-in p small {
+      animation: 0.4s ease-out 0.6s both home-hl-open;
+    }
+
+    :where(.home) .chat.is-playing .ce-ask.is-in li {
+      animation: 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.1) both home-hl-word;
+      animation-delay: calc(0.25s + var(--o, 0) * 0.12s);
+    }
+
+    :where(.home) .chat.is-playing .ce-user.is-in {
+      animation: 0.5s cubic-bezier(0.16, 1, 0.3, 1) both home-hl-rise;
+    }
+
+    :where(.home) .chat .wj-box {
+      transition: border-color 0.3s;
+    }
+
+    :where(.home) .chat .wj-box.is-typing {
+      border-color: color-mix(in srgb, var(--dark-ivory) 32.2%, transparent);
+    }
+  }
+}

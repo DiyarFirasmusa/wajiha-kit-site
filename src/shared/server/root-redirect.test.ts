@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_LOCALE, LANGUAGES, LOCALES, type AddressStyle } from '@/shared/lib/i18n/languages';
+import { chooseLocale, redirectToLocale } from './root-redirect';
+
+// Not a real language code: it stays unsupported when a real language is added to LOCALES.
+const UNSUPPORTED = 'zz';
+
+const request = (headers: Record<string, string> = {}, path = '/') =>
+  new Request(`https://example.test${path}`, { headers });
+
+describe('chooseLocale', () => {
+  it('prefers the saved cookie over the browser language', () => {
+    expect(chooseLocale(request({ cookie: 'a=b; lang=en', 'accept-language': 'ar' }))).toBe('en');
+  });
+
+  it('falls back to Accept-Language, then to the default language', () => {
+    for (const locale of LOCALES) {
+      expect(chooseLocale(request({ 'accept-language': LANGUAGES[locale].hreflang }))).toBe(locale);
+    }
+    expect(chooseLocale(request({ 'accept-language': UNSUPPORTED }))).toBe(DEFAULT_LOCALE);
+    expect(chooseLocale(request())).toBe(DEFAULT_LOCALE);
+  });
+
+  it('ignores a cookie with an unsupported value', () => {
+    expect(chooseLocale(request({ cookie: `lang=${UNSUPPORTED}`, 'accept-language': 'en' }))).toBe(
+      'en',
+    );
+  });
+});
+
+// "/" redirects only when every language has a prefix; these tests pass that style, whatever this site sets.
+const PREFIXED: AddressStyle = { prefixDefault: true, trailingSlash: false };
+const SLASH: AddressStyle = { prefixDefault: true, trailingSlash: true };
+
+describe('redirectToLocale', () => {
+  it('is a temporary redirect to the language home and tells caches it varies', () => {
+    const response = redirectToLocale(request({ 'accept-language': 'en' }), PREFIXED);
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe('/en');
+    expect(response.headers.get('vary')).toContain('Accept-Language');
+    expect(response.headers.get('cache-control')).toContain('no-store');
+  });
+
+  it('keeps the query string (campaign tags)', () => {
+    expect(redirectToLocale(request({}, '/?utm_source=x'), PREFIXED).headers.get('location')).toBe(
+      `/${DEFAULT_LOCALE}?utm_source=x`,
+    );
+  });
+
+  it('writes the target in the public form: with trailing slashes it lands in one hop', () => {
+    for (const locale of LOCALES) {
+      const asked = request({ cookie: `lang=${locale}` }, '/?x=1');
+      expect(redirectToLocale(asked, SLASH).headers.get('location')).toBe(`/${locale}/?x=1`);
+    }
+  });
+});

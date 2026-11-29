@@ -1,0 +1,297 @@
+/* chrome: the parts every page shares, where utilities alone cannot express the rule (pseudo-elements, masks,
+   gradients, keyframes, state read from a data attribute). Colours and sizes come from tokens.css variables only.
+   Everything that moves animates transform or opacity, and the global reduced-motion rule in styles.css stills it. */
+
+/* ---------- The ground: the plain grid of lines under every page ----------
+   Fixed behind the content. Around a mouse pointer the same grid lights in orange: usePointerGlow sets --px and
+   --py on the element and data-lit while the pointer is on the page (never on a touch screen). */
+.chrome-ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 4rem 4rem; /* physical-css-ok: the grid lines are the same in both directions */
+}
+
+.chrome-ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background:
+    linear-gradient(var(--glow) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, var(--glow) 1px, transparent 1px) 0 0 / 4rem 4rem; /* physical-css-ok: the grid lines are the same in both directions */
+  /* A mask only reads alpha: any opaque token works as the lit centre. */
+  mask-image: radial-gradient(
+    13rem circle at var(--px, -50%) var(--py, -50%),
+    var(--bg),
+    transparent 72%
+  );
+}
+
+.chrome-ground[data-lit]::after {
+  opacity: 1;
+}
+
+/* ---------- Header ----------
+   At rest the bar is a veil over the grid. Once the page moves (data-scrolled, from useHeaderScroll) it lifts into
+   a floating console bar on wide screens: the veil fades out, the floating bar fades and settles in. */
+.chrome-rest {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  transition: opacity 0.45s;
+}
+
+.chrome-float {
+  display: none;
+}
+
+/* The reading line: how far down the page is read (--progress, 0 to 1, set from a ref), orange to turquoise. */
+.chrome-progress {
+  position: absolute;
+  inset-inline: var(--spacing-gutter);
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right in oklab,
+    var(--primary),
+    var(--text) 50%,
+    var(--accent)
+  );
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}
+
+[dir='rtl'] .chrome-progress {
+  background-image: linear-gradient(
+    to left in oklab,
+    var(--primary),
+    var(--text) 50%,
+    var(--accent)
+  );
+  transform-origin: 100% 50%;
+}
+
+@media (width >= 80rem) {
+  .chrome-float {
+    display: block;
+    position: absolute;
+    inset-block: 0.6rem;
+    inset-inline: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--console) 90%, transparent);
+    box-shadow: var(--float-shadow);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity 0.45s,
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .chrome-header[data-scrolled] .chrome-rest {
+    opacity: 0;
+  }
+
+  .chrome-header[data-scrolled] .chrome-float {
+    opacity: 1;
+    transform: none;
+  }
+
+  .chrome-header[data-scrolled] .chrome-progress {
+    inset-inline: 2rem;
+    transform: translateY(-0.6rem) scaleX(var(--progress, 0));
+  }
+}
+
+/* The number before each part of the home page lights turquoise where you point and where you are. */
+.chrome-number {
+  color: var(--text-faint);
+  transition: color 0.3s;
+}
+
+.chrome-link:is(:hover, [aria-current]) .chrome-number {
+  color: var(--turquoise-soft);
+}
+
+/* On the desktop row a line grows from the start of a link you point at, orange to turquoise. */
+@media (width >= 80rem) {
+  .chrome-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.45rem;
+    block-size: 2px;
+    background-image: linear-gradient(
+      to right,
+      var(--primary),
+      var(--accent)
+    ); /* physical-css-ok: mirrored by the [dir=rtl] rule below */
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  [dir='rtl'] .chrome-link::after {
+    background-image: linear-gradient(
+      to left,
+      var(--primary),
+      var(--accent)
+    ); /* physical-css-ok: the RTL mirror of the rule above */
+    transform-origin: 100% 50%;
+  }
+
+  .chrome-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* The mark rearranges its blocks a little when you point at the brand. */
+.chrome-mark rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+    scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.chrome-brand:hover .chrome-mark rect:nth-of-type(1) {
+  translate: 0 -2px;
+}
+
+.chrome-brand:hover .chrome-mark rect:nth-of-type(2) {
+  translate: 2px 0;
+  scale: 1 1.08;
+}
+
+.chrome-brand:hover .chrome-mark rect:nth-of-type(3) {
+  scale: 1.08 1;
+}
+
+/* The empty board's mark: every block faded to the same ink. */
+.chrome-mark-empty,
+.chrome-mark-empty rect {
+  fill: currentColor;
+}
+
+.chrome-mark-empty {
+  color: var(--text);
+  opacity: 0.3;
+}
+
+/* The theme button: its icon turns a little when pointed at and pressed. */
+.chrome-theme svg {
+  transition: rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.chrome-theme:hover svg {
+  rotate: 24deg;
+}
+
+.chrome-theme:active svg {
+  rotate: 90deg;
+}
+
+/* ---------- Footer ---------- */
+/* Each column title carries a short orange-to-turquoise line under it. */
+.chrome-foot-title {
+  background-image: linear-gradient(
+    to right,
+    var(--primary),
+    var(--accent)
+  ); /* physical-css-ok: RTL below */
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 1.75rem 2px;
+}
+
+[dir='rtl'] .chrome-foot-title {
+  background-image: linear-gradient(
+    to left,
+    var(--primary),
+    var(--accent)
+  ); /* physical-css-ok: the RTL mirror of the rule above */
+  background-position: 100% 100%;
+}
+
+/* A link slides a little toward where it leads. */
+.chrome-foot-link {
+  transition:
+    color 0.25s,
+    translate 0.25s;
+}
+
+.chrome-foot-link:hover {
+  translate: 3px 0;
+}
+
+[dir='rtl'] .chrome-foot-link:hover {
+  translate: -3px 0;
+}
+
+/* The state light in the footer's strip breathes a few times, then rests (nothing loops on an idle page). */
+.chrome-state {
+  animation: chrome-breathe 2.4s ease-in-out 3;
+}
+
+@keyframes chrome-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Selected words: the "Copy" pill (SelectionCopy) ----------
+   It sits above the middle of the selection: --sel-x and --sel-y are viewport coordinates set from a ref. */
+.select-pill {
+  position: fixed;
+  inset-block-start: 0;
+  left: 0; /* physical-css-ok: --sel-x is a viewport x measured from the left edge in both directions */
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
+  background: var(--console);
+  box-shadow: var(--float-shadow);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  translate: calc(var(--sel-x, 0px) - 50%) calc(var(--sel-y, 0px) - 100% - 0.6rem);
+  transition:
+    opacity 0.2s,
+    scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    border-color 0.2s;
+}
+
+.select-pill::before {
+  content: '✻';
+  color: var(--primary);
+}
+
+.select-pill:hover {
+  border-color: var(--primary);
+}
+
+.select-pill[data-copied] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@starting-style {
+  .select-pill {
+    opacity: 0;
+    scale: 0.9;
+  }
+}

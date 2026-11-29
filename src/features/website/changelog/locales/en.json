@@ -1,0 +1,10 @@
+{
+  "changelog": {
+    "metaTitle": "Changelog",
+    "metaDescription": "The plugin’s own changelog, in full.",
+    "read": "How to read it",
+    "latest": "The latest version",
+    "earlier": "Earlier versions",
+    "note": "This list is written for developers, in English. What matters to you: after an update, run setup again to get the new rules, because the rules already copied into your project do not change by themselves. Every entry here, up to the current version, still calls the kit frontend-kit and uses the old command and file names. Read that as Wajiha Kit: the commands today use wajiha-kit."
+  }
+}

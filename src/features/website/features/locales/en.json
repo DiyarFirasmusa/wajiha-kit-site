@@ -1,0 +1,12 @@
+{
+  "features": {
+    "metaTitle": "Everything it does",
+    "metaDescription": "A plain list of what the current version gives you, with a link to the part that explains each.",
+    "readMore": "Read more",
+    "tools": "Extra tools",
+    "toolsLead": "Small connections that give the assistant abilities it lacks. Their technical name is MCP servers.",
+    "chromeDevTools": "Opens your page in a browser, shows its errors, takes screenshots and measures how fast it loads. Optional: setup asks once, and the default is no.",
+    "playwright": "Clicks through your pages like a visitor, to check that they work. Optional: setup asks once, and the default is no.",
+    "context7": "Looks up the current instructions of the libraries your project uses. Optional: setup asks once, and the default is no. A key from their website is optional."
+  }
+}

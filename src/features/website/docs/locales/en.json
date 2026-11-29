@@ -1,0 +1,29 @@
+{
+  "docs": {
+    "metaTitle": "Guide",
+    "metaDescription": "Start with the first pages. The rest explains what works for you behind the scenes, and you can skip it.",
+    "start": "Start here",
+    "behind": "Behind the scenes",
+    "behindLead": "You do not need these to start. They show what works for you.",
+    "more": "More pages",
+    "glossaryTitle": "Words used in this guide",
+    "termKit": "Kit",
+    "termKitText": "Wajiha Kit itself: what you install.",
+    "termClaude": "Claude",
+    "termClaudeText": "The AI assistant you talk to, made by Anthropic.",
+    "termSpecialist": "Specialist",
+    "termSpecialistText": "A helper with one job, like a reviewer or a tester. Claude Code calls it an agent.",
+    "termSkill": "Skill",
+    "termSkillText": "Ready instructions for one job, like building a table.",
+    "termRule": "Rule",
+    "termRuleText": "A written standard the assistant follows while it works.",
+    "termMode": "Mode",
+    "termModeText": "How careful the assistant is: building new, fixing fast, or only reading.",
+    "termBackend": "Backend",
+    "termBackendText": "The service that stores your data and does the work behind your pages.",
+    "termCommandWindow": "Command window",
+    "termCommandWindowText": "The text window where you type commands: Terminal on a Mac, PowerShell on Windows.",
+    "termSafetyCheck": "Safety check",
+    "termSafetyCheckText": "A small script that runs by itself and can stop a risky command. Claude Code calls it a hook."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "developers": {
+    "metaTitle": "For developers",
+    "metaDescription": "Install from a terminal, what setup writes into your project, what the checks do and do not do.",
+    "readme": "The kit’s README on GitHub",
+    "modes": "Working modes",
+    "settings": "The settings file",
+    "changelog": "The changelog",
+    "checks": "Every safety check",
+    "examples": "Example projects it built",
+    "jump": "All the install steps"
+  }
+}

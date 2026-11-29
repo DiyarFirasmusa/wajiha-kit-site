@@ -9,8 +9,18 @@
     "faint": "#96938d"
   },
   "pair": {
-    "orange": { "value": "#d97757", "deep": "#b85f3f", "soft": "#f2a183", "job": "the request and the action" },
-    "turquoise": { "value": "#19abab", "deep": "#006c6d", "soft": "#57cdcd", "job": "the way around and the result" }
+    "orange": {
+      "value": "#d97757",
+      "deep": "#b85f3f",
+      "soft": "#f2a183",
+      "job": "the request and the action"
+    },
+    "turquoise": {
+      "value": "#19abab",
+      "deep": "#006c6d",
+      "soft": "#57cdcd",
+      "job": "the way around and the result"
+    }
   },
   "kinds": {
     "skills": "#d97757",

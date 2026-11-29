@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "metaTitle": "Skills",
+    "metaDescription": "A skill is a ready set of instructions for one job, such as building a table. When your request matches, the assistant follows those instructions.",
+    "count_zero": "{{count}} skills",
+    "count_one": "{{count}} skill",
+    "count_two": "{{count}} skills",
+    "count_few": "{{count}} skills",
+    "count_many": "{{count}} skills",
+    "count_other": "{{count}} skills",
+    "howTitle": "Three ways a skill starts",
+    "way1Name": "Just ask",
+    "way1Text": "Describe the job. The assistant picks the matching skill.",
+    "way1Example": "create a customers table",
+    "way2Name": "Get a hint",
+    "way2Text": "Before the assistant starts, a safety check looks for key words in your sentence and points to up to three skills. It understands English and Arabic, including Iraqi speech. It matches words, so it can miss an unusual phrasing.",
+    "way2Example": "make the page faster",
+    "way3Name": "Call it",
+    "way3Text": "Type the skill’s name yourself.",
+    "way3Example": "/wajiha-kit:verify",
+    "anatomyTitle": "A skill, up close",
+    "anatomy": "Here is create-form. Every skill has a page like this one.",
+    "search": "Search skills: table, form, speed…",
+    "noMatch": "No skill matches. Try another word."
+  }
+}

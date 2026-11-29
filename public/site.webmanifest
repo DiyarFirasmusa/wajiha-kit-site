@@ -1,0 +1,11 @@
+{
+  "name": "Wajiha Kit",
+  "short_name": "Wajiha",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#f4f0ea",
+  "theme_color": "#9a4424",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,14 @@
+{
+  "agents": {
+    "metaTitle": "Specialists",
+    "metaDescription": "A specialist is a separate helper with one job, like a reviewer or a tester. The main assistant gives it a task and gets a report back.",
+    "team": "The specialists",
+    "difference": "How is a specialist different from a skill?",
+    "skillIs": "A skill is knowledge. The same assistant reads the steps and does the job itself.",
+    "agentIs": "A specialist is a worker (Claude Code calls it an agent). A separate assistant does the job without seeing the conversation, which is why its review is honest.",
+    "startTitle": "How a specialist starts",
+    "way1": "By itself: frontend-reviewer is asked to start after the final check passes.",
+    "way2": "Through a skill: review starts a reviewer for you.",
+    "way3": "By asking: name the specialist in your sentence."
+  }
+}

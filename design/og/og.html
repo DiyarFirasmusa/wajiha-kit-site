@@ -10,22 +10,26 @@
     <style>
       @font-face {
         font-family: 'Grotesk';
-        src: url('../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2');
+        src: url('../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')
+          format('woff2');
         font-weight: 400 700;
       }
       @font-face {
         font-family: 'Mono';
-        src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+        src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
+          format('woff2');
         font-weight: 500;
       }
       @font-face {
         font-family: 'Arabic';
-        src: url('../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');
+        src: url('../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2')
+          format('woff2');
         font-weight: 500;
       }
       @font-face {
         font-family: 'Arabic';
-        src: url('../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');
+        src: url('../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2')
+          format('woff2');
         font-weight: 400;
       }
 
@@ -159,10 +163,15 @@
         border: 1px solid rgb(217 119 87 / 0.45);
         border-radius: 16px;
         background: rgb(10 11 12 / 0.92);
-        box-shadow: 0 0 80px rgb(217 119 87 / 0.25), 0 30px 60px rgb(0 0 0 / 0.55);
+        box-shadow:
+          0 0 80px rgb(217 119 87 / 0.25),
+          0 30px 60px rgb(0 0 0 / 0.55);
         direction: ltr;
         text-align: left;
-        font: 500 15px/1.7 'Mono', 'Arabic', monospace;
+        font:
+          500 15px/1.7 'Mono',
+          'Arabic',
+          monospace;
       }
 
       .welcome {
@@ -252,7 +261,10 @@
 
       /* Arabic: the words sit on the right, the console on the left. */
       [dir='rtl'] h1 {
-        font: 500 62px/1.32 'Arabic', 'Grotesk', sans-serif;
+        font:
+          500 62px/1.32 'Arabic',
+          'Grotesk',
+          sans-serif;
         letter-spacing: 0;
         width: 700px;
       }
@@ -413,14 +425,19 @@
       }
 
       [dir='rtl'] .lockup h1 {
-        font: 500 52px/1.35 'Arabic', 'Grotesk', sans-serif;
+        font:
+          500 52px/1.35 'Arabic',
+          'Grotesk',
+          sans-serif;
         letter-spacing: 0;
       }
 
       .lockup-sub {
         margin: 6px 0 0;
         color: var(--muted);
-        font: 400 24px/1.3 'Grotesk', 'Arabic';
+        font:
+          400 24px/1.3 'Grotesk',
+          'Arabic';
       }
 
       [dir='rtl'] .lockup-sub {
@@ -453,7 +470,11 @@
         width: 760px;
         height: 620px;
         border-radius: 50%;
-        background: radial-gradient(closest-side, color-mix(in srgb, var(--kc) 34%, transparent), transparent);
+        background: radial-gradient(
+          closest-side,
+          color-mix(in srgb, var(--kc) 34%, transparent),
+          transparent
+        );
         pointer-events: none;
       }
 
@@ -465,7 +486,9 @@
         align-items: center;
         gap: 12px;
         color: var(--kc);
-        font: 600 26px/1 'Grotesk', 'Arabic';
+        font:
+          600 26px/1 'Grotesk',
+          'Arabic';
       }
 
       [dir='rtl'] .eyebrow {
@@ -540,7 +563,9 @@
         <div class="lockup-words">
           <p class="lockup-name">Wajiha Kit</p>
           <h1 id="title"><span></span><span class="hot"></span></h1>
-          <p class="lockup-sub"><span id="sub"></span> · <b><bdi>wajihakit.com</bdi></b></p>
+          <p class="lockup-sub">
+            <span id="sub"></span> · <b><bdi>wajihakit.com</bdi></b>
+          </p>
         </div>
       </div>
 
@@ -575,31 +600,38 @@
           lead: 'من فكرتك الأولى إلى مشروع يعمل، بكلمات بسيطة.',
           kinds: ['المهارات', 'المختصون', 'القواعد', 'فحوص الأمان'],
         },
-      }
-      const key = location.hash.slice(1) || 'en'
-      const look = key.startsWith('page=') ? JSON.parse(decodeURIComponent(key.slice(5))) : looks[key]
-      document.documentElement.dir = look.dir
-      document.documentElement.lang = look.dir === 'rtl' ? 'ar' : 'en'
+      };
+      const key = location.hash.slice(1) || 'en';
+      const look = key.startsWith('page=')
+        ? JSON.parse(decodeURIComponent(key.slice(5)))
+        : looks[key];
+      document.documentElement.dir = look.dir;
+      document.documentElement.lang = look.dir === 'rtl' ? 'ar' : 'en';
       // In Arabic the name is «واجهة», as the identity guide says.
-      if (look.dir === 'rtl') document.querySelectorAll('.lockup-name, .brand span:not(.pill)').forEach((el) => { if (el.textContent.trim() === 'Wajiha Kit') el.textContent = 'واجهة' })
-      document.body.classList.add(key.startsWith('docs') || key.startsWith('page=') ? 'docs' : 'home')
+      if (look.dir === 'rtl')
+        document.querySelectorAll('.lockup-name, .brand span:not(.pill)').forEach((el) => {
+          if (el.textContent.trim() === 'Wajiha Kit') el.textContent = 'واجهة';
+        });
+      document.body.classList.add(
+        key.startsWith('docs') || key.startsWith('page=') ? 'docs' : 'home',
+      );
       if (key.startsWith('page=')) {
-        document.body.classList.add('page')
-        document.documentElement.style.setProperty('--kc', look.colour)
+        document.body.classList.add('page');
+        document.documentElement.style.setProperty('--kc', look.colour);
       }
       if (key.startsWith('page=')) {
-        document.querySelector('#docs-title span').textContent = look.title
-        document.querySelector('#docs-lead').textContent = look.lead
-        document.querySelector('#eyebrow span').textContent = look.eyebrow
+        document.querySelector('#docs-title span').textContent = look.title;
+        document.querySelector('#docs-lead').textContent = look.lead;
+        document.querySelector('#eyebrow span').textContent = look.eyebrow;
       } else if (look.title) {
-        const [one, two] = document.querySelectorAll('#title span')
-        one.textContent = look.title[0]
-        two.textContent = look.title[1]
-        document.querySelector('#sub').textContent = look.sub
+        const [one, two] = document.querySelectorAll('#title span');
+        one.textContent = look.title[0];
+        two.textContent = look.title[1];
+        document.querySelector('#sub').textContent = look.sub;
       } else {
-        document.querySelector('#docs-title span').textContent = look.docs[0]
-        document.querySelector('#docs-lead').textContent = look.lead
-        document.querySelectorAll('#kinds b').forEach((b, i) => (b.textContent = look.kinds[i]))
+        document.querySelector('#docs-title span').textContent = look.docs[0];
+        document.querySelector('#docs-lead').textContent = look.lead;
+        document.querySelectorAll('#kinds b').forEach((b, i) => (b.textContent = look.kinds[i]));
       }
     </script>
   </body>

@@ -8,7 +8,7 @@
 # bad value stops it with one clear line. With VITE_ALLOW_INDEXING=true (the real site) the container
 # refuses to start without CONTACT_WEBHOOK_URL, so contact messages are never silently dropped.
 
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 # --ignore-scripts: no git hooks in an image (the "prepare" script is for developers).
@@ -23,7 +23,7 @@ ENV VITE_SITE_URL=$VITE_SITE_URL \
 COPY . .
 RUN npm run build
 
-FROM node:24-alpine AS runtime
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000

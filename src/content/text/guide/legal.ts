@@ -99,7 +99,7 @@ export const legal: Record<LegalId, LegalSection[]> = {
         'Familjen Grotesk © 2021 The Familjen Grotesk Project Authors, SIL Open Font License 1.1',
         'IBM Plex Sans Arabic © IBM Corp., SIL Open Font License 1.1',
         'IBM Plex Mono © IBM Corp., SIL Open Font License 1.1',
-        'Astro, MIT licence',
+        'TanStack Start and TanStack Router, MIT licence',
       ],
       links: [
         {

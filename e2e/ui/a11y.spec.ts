@@ -43,14 +43,18 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     ).toEqual([]);
   });
 
-  test('the contact form is accessible with its error messages showing', async ({
+  test('the guide search is accessible with its results showing', async ({
     page,
     open,
     t,
+    isMobile,
   }) => {
-    await open('/contact');
-    await page.getByRole('button', { name: t('contact.submit') }).click();
-    await expect(page.getByRole('alert').filter({ hasText: /\S/ }).first()).toBeVisible();
+    test.skip(isMobile, 'the search shows on wide screens');
+    await open('/docs');
+    await page.getByRole('searchbox', { name: t('nav.searchLabel') }).fill('review');
+    await expect(
+      page.getByRole('banner').locator(`a[href$="/skills/review"]`).first(),
+    ).toBeVisible();
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();

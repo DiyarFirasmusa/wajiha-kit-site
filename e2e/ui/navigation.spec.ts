@@ -8,7 +8,7 @@ test.describe('navigation', () => {
     t,
     isMobile,
   }) => {
-    await open('');
+    await open('/questions');
     await page.evaluate(() => {
       (window as unknown as { __marker: string }).__marker = 'same-document';
     });
@@ -17,9 +17,9 @@ test.describe('navigation', () => {
       await page.getByRole('button', { name: t('nav.openMenu') }).click();
     }
     const nav = page.getByRole('navigation', { name: t('nav.main') });
-    await nav.getByRole('link', { name: t('nav.services') }).click();
+    await nav.getByRole('link', { name: t('nav.getStarted') }).click();
 
-    await expect(page).toHaveURL(/\/services$/);
+    await expect(page).toHaveURL(/\/get-started$/);
     const heading = page.getByRole('heading', { level: 1 });
     await expect(heading).toBeVisible();
     // Client-side navigation: the document (and our marker) survived.
@@ -35,7 +35,7 @@ test.describe('navigation', () => {
     if (isMobile) {
       await page.getByRole('button', { name: t('nav.openMenu') }).click();
     }
-    await expect(nav.getByRole('link', { name: t('nav.services') })).toHaveAttribute(
+    await expect(nav.getByRole('link', { name: t('nav.getStarted') })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -64,14 +64,16 @@ test.describe('navigation', () => {
     await expect(toggle).toBeFocused();
   });
 
-  test('home page links reach the article and back', async ({ page, open, t }) => {
-    await open('');
-    const firstTitle = page.getByRole('main').getByRole('heading', { level: 3 }).last();
-    await firstTitle.getByRole('link').click();
-    await expect(page).toHaveURL(/\/news\/[a-z0-9-]+$/);
+  test('the skills list reaches a skill and the browser comes back to the list', async ({
+    page,
+    open,
+  }) => {
+    await open('/skills');
+    await page.getByRole('main').locator(`a[href$="/skills/${ENTRY.slug}"]`).first().click();
+    await expect(page).toHaveURL(new RegExp(`/skills/${ENTRY.slug}$`));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await page.getByRole('link', { name: t('news.backToList') }).click();
-    await expect(page).toHaveURL(/\/news$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/skills$/);
   });
 
   test('skip link jumps to the main content with the keyboard', async ({
@@ -115,8 +117,8 @@ test.describe('focus ring', () => {
     test.skip(isMobile, 'keyboard only');
     await open('');
     const targets = [
-      page.getByRole('main').getByRole('link', { name: t('home.heroPrimary') }),
-      page.getByTestId('home-cta').getByRole('link'),
+      page.getByRole('main').getByRole('link', { name: t('home.heroStart') }),
+      page.getByRole('main').getByRole('button', { name: t('home.copyMessage') }),
     ];
     for (const target of targets) {
       // Arrive with the keyboard, so :focus-visible applies exactly as for a keyboard user.

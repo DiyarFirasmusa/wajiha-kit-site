@@ -16,10 +16,7 @@ export function LocaleLayout({ locale }: { locale: Locale }) {
   useIdlePrefetch(locale);
   return (
     <>
-      <a
-        href="#main"
-        className="bg-text text-bg absolute start-2 -top-16 z-50 rounded-md px-4 py-2 font-semibold focus:top-2"
-      >
+      <a href="#main" className="skip">
         {t('common.skipToContent')}
       </a>
       <PageGround />

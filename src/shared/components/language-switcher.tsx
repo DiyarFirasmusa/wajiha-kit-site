@@ -33,9 +33,9 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
           lang={target}
           title={LANGUAGES[target].label}
           onClick={() => rememberLanguage(target)}
-          className="border-line-strong text-text hover:border-accent hover:bg-accent/10 hover:text-accent inline-flex size-11 shrink-0 items-center justify-center rounded-md border transition-colors"
+          className="language"
         >
-          <GlobeIcon className="size-5" />
+          <GlobeIcon className="language-icon" />
           <span className="sr-only">{LANGUAGES[target].label}</span>
         </a>
       ))}

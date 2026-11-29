@@ -14,7 +14,6 @@ import {
   searchGuide,
   type SearchTarget,
 } from '@/shared/components/guide-search-index';
-import { SearchIcon } from '@/shared/components/icons';
 import type { Locale } from '@/shared/lib/i18n/languages';
 
 const resultClass =
@@ -160,7 +159,7 @@ export function GuideSearch({ locale }: { locale: Locale }) {
 
   return (
     <search
-      className="relative hidden w-full max-w-md lg:block"
+      className="top-search"
       onFocus={() => setIsOpen(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -170,7 +169,6 @@ export function GuideSearch({ locale }: { locale: Locale }) {
     >
       <label>
         <span className="sr-only">{t('nav.searchLabel')}</span>
-        <SearchIcon className="text-faint pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2" />
         <input
           ref={inputRef}
           type="search"
@@ -190,15 +188,9 @@ export function GuideSearch({ locale }: { locale: Locale }) {
             }
             handleKeyDown(event);
           }}
-          className="border-line bg-text/4 text-text placeholder:text-faint focus:border-accent min-h-11 w-full rounded-md border ps-10 pe-16 text-sm"
         />
       </label>
-      <kbd
-        aria-hidden="true"
-        className="border-line-strong text-faint pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded-sm border px-1.5 font-mono text-xs"
-      >
-        {isApple ? t('nav.searchKeysApple') : t('nav.searchKeys')}
-      </kbd>
+      <kbd aria-hidden="true">{isApple ? t('nav.searchKeysApple') : t('nav.searchKeys')}</kbd>
       <output className="sr-only">
         {hasQuery
           ? results.length > 0

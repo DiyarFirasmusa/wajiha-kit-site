@@ -1,0 +1,311 @@
+/* chrome-board: the 404 and error board (404.astro: docs-space.css, home-fit.css, skin/shared.css).
+   Copied from the live site with its class names and in its cascade order (see chrome.css for what changed
+   and why). Imported by styles.css after chrome.css. */
+
+@layer components {
+  /* ---------- The 404 and error board (404.astro: docs-space.css, home-fit.css, skin/shared.css) ----------
+     Scoped to .missing: the home page's own boards are the home stylesheet's. */
+  .missing {
+    min-height: 80svh;
+    padding: calc(var(--bar) + 3rem) var(--edge) 4rem;
+  }
+
+  .missing .board {
+    --side: var(--turq);
+    direction: ltr;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.3fr);
+    gap: 0.5rem;
+  }
+
+  .missing-board {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+
+  .missing .board > * {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .missing :is(.board-top, .board-note) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--dark-turq) 50%, transparent);
+    border-radius: 0.7rem;
+    background: var(--board-bar);
+    color: var(--ivory);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .missing .board-top {
+    grid-column: 1 / -1;
+    font-family: var(--code);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+  }
+
+  .missing :is(.board-top, .board-top span) {
+    text-transform: uppercase;
+  }
+
+  .missing .board-top svg {
+    flex: 0 0 auto;
+    fill: color-mix(in srgb, var(--ivory) 28%, transparent);
+  }
+
+  :root[data-theme='light'] .missing .board-top svg {
+    fill: color-mix(in srgb, var(--ivory) 22%, transparent);
+  }
+
+  .missing .board-count {
+    color: var(--board-count);
+    font-weight: 700;
+  }
+
+  .missing .board-note {
+    grid-area: 3 / 1;
+    justify-content: space-between;
+  }
+
+  .missing .board-note p {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .missing .board-main {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0.9rem;
+    border-radius: 0.9rem;
+    background: var(--board-main);
+    box-shadow: inset 0 0 0 1.5px var(--accent-bright);
+    color: var(--ivory);
+    color-scheme: dark;
+  }
+
+  .missing .board-main > * {
+    width: 100%;
+  }
+
+  .missing-board .board-main h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  }
+
+  .missing-board .board-main > p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .missing-other {
+    font-size: 0.875rem;
+    text-align: start;
+  }
+
+  .missing-board .board-main > .missing-other {
+    margin-block-start: auto;
+    padding-block-start: 1.5rem;
+  }
+
+  .missing .board-side {
+    grid-area: 2 / 2 / 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.9rem;
+    background: var(--board-side-ink);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--turq) 70%, transparent);
+    color: var(--ivory);
+  }
+
+  .missing .board-side p {
+    margin: 0;
+  }
+
+  .missing .board-side-title {
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--turq);
+    color: var(--ivory);
+    font: 600 0.75rem var(--code);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .missing .board-list {
+    display: grid;
+    flex: 0 0 auto;
+    grid-auto-rows: auto;
+    align-content: start;
+    gap: 0;
+  }
+
+  .missing .board-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    place-content: center;
+    justify-content: flex-start;
+    column-gap: 0.5rem;
+    padding-block: 1rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .missing .board-list li:first-child {
+    border-block-start: 0;
+  }
+
+  .missing .board-list li::before {
+    content: '→';
+    grid-area: 1 / 1;
+    color: var(--turq);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  [dir='rtl'] .missing .board-list li::before {
+    content: '←';
+  }
+
+  /* The light theme filled the arrow's box with turquoise (skin/shared.css); kept as it was. */
+  :root[data-theme='light'] .missing .board-list li::before {
+    background: var(--turq);
+  }
+
+  .missing-board .board-list a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .missing-board .board-list a:hover {
+    color: var(--turq);
+  }
+
+  [dir='rtl'] .missing :is(.board-top, .board-main, .board-side, .board-note) {
+    direction: rtl;
+  }
+
+  [dir='rtl'] .missing :is(.board-top, .board-top span, .board-side-title) {
+    font-family: var(--type);
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  :lang(ar) .missing .board-note p {
+    font-size: max(0.9375rem, 1em);
+    line-height: 1.7;
+  }
+
+  /* The way back: the main orange button (hero-start). */
+  .missing .hero-start {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-inline-start: auto;
+    padding: 0 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.15s,
+      background-color 0.2s;
+  }
+
+  .missing .hero-start:hover {
+    background: var(--amber);
+    transform: translateY(-1px);
+  }
+
+  .missing .hero-start:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .missing .board-list li {
+      transition: translate 0.2s;
+    }
+
+    .missing .board-list li:hover {
+      translate: 0.3rem;
+    }
+
+    [dir='rtl'] .missing .board-list li:hover {
+      translate: -0.3rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .missing .board {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .missing :is(.board-top, .board-main, .board-side, .board-note) {
+      grid-area: auto / 1;
+    }
+
+    .missing .board-note {
+      order: 4;
+    }
+
+    .missing .board-main {
+      padding: 0.6rem;
+    }
+
+    .missing .board-top {
+      flex-wrap: nowrap;
+      overflow: hidden;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .missing .board-top > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* The faded mark rearranges its blocks a little when pointed at (touch.css). */
+  @media (prefers-reduced-motion: no-preference) {
+    .missing .board-top svg rect {
+      transform-box: fill-box;
+      transform-origin: 50% center;
+      transition:
+        translate 0.45s var(--spring),
+        scale 0.45s var(--spring);
+    }
+
+    .missing .board-top:hover svg rect:first-of-type {
+      translate: 0 -2px;
+    }
+
+    .missing .board-top:hover svg rect:nth-of-type(3) {
+      translate: 2px;
+      scale: 1 1.08;
+    }
+
+    .missing .board-top:hover svg rect:nth-of-type(2) {
+      scale: 1.08 1;
+    }
+  }
+}
+
+/* Light theme: the side column's title rule is ink, as theme-light.css drew it. */
+@layer components {
+  :root[data-theme='light'] .missing .board-side-title {
+    border-block-end-color: color-mix(in srgb, var(--ivory) 40%, transparent);
+  }
+}

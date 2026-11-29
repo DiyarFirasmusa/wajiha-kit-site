@@ -9,7 +9,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={t('common.switchTheme')}
-      className="chrome-theme border-line-strong text-text hover:border-accent hover:text-accent inline-flex size-11 shrink-0 items-center justify-center rounded-md border transition-colors"
+      className="theme-toggle"
     >
       <SunIcon className="theme-icon-light" />
       <MoonIcon className="theme-icon-dark" />

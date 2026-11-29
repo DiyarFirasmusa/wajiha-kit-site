@@ -1,7 +1,8 @@
 /*
   Design tokens: the only place colours, radius, spacing, type scale and font stacks are decided.
   Components use the utilities these tokens produce (bg-surface, text-muted, rounded-lg, p-section, text-2xl ...)
-  and never write a colour, a font or a physical direction (left/right) themselves.
+  or, in an area stylesheet, the variables by name, and never write a colour, a font or a physical direction
+  (left/right) themselves.
 
   Light and dark follow the system unless the visitor chose a theme (data-theme on <html>).
   Contrast: every text/background pair below is 4.5:1 or better (the axe e2e checks it in both themes).
@@ -11,55 +12,151 @@
   One palette: every colour is light-dark(light value, dark value), so there is no second copy of the dark
   values. `color-scheme: light dark` follows the system; data-theme (set by the theme button, applied before
   first paint by the init script) forces one side. themeColor in site.config.ts must match --primary (light)
-  and --bg (dark) here: site.config.test.ts checks it. */
+  and --bg (dark) here: site.config.test.ts checks it.
+  A part that stays dark in the light theme (the footer window, the 404's main block) sets `color-scheme: dark`
+  on itself: every light-dark() token inside it then takes its dark side. */
 :root {
   color-scheme: light dark;
-  /* Wajiha Kit identity (brand/colours.json): void, ivory, and the pair orange + turquoise.
-     Orange is only for buttons (the request and the action); turquoise marks what is done or lit. */
+  /* Role tokens (the Tailwind utilities below read these). */
   --bg: light-dark(#f4f0ea, #050607);
   --surface: light-dark(#ebe6de, #0d0e10);
   --surface-sunken: light-dark(#e3ddd3, #08090a);
   --text: light-dark(#141413, #f1ede7);
   --text-muted: light-dark(#46433e, #bcb8b1);
-  --text-faint: light-dark(#5e5a54, #96938d);
+  --text-faint: var(--faint);
   --border: light-dark(#cfc9bf, #2b2a28);
   --input-border: light-dark(#69655e, #96938d);
   --primary: light-dark(#9a4424, #d97757);
   --primary-hover: light-dark(#7f381d, #f2a183);
   --on-primary: light-dark(#ffffff, #141413);
-  --accent: light-dark(#006c6d, #19abab);
-  --accent-soft: light-dark(#d3e6e2, #0b2a2a);
-  --amber: light-dark(#9a4424, #f2a183);
   --turquoise-soft: light-dark(#00686a, #57cdcd);
-  --focus: light-dark(#006c6d, #57cdcd);
+  --focus: var(--turq);
   --danger: light-dark(#a8402f, #e0776b);
   --success: light-dark(#006c6d, #19abab);
   --shadow:
     0 1px 2px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.5)),
     0 12px 32px light-dark(rgb(20 20 19 / 0.08), rgb(0 0 0 / 0.45));
 
-  /* The chrome (header, footer, 404 board): the console windows of the identity. In dark they are the live
-     site's console ink; in light they are paper with the same layering (window, darker strip, darker foot). */
+  /* ---- The live site's palette, under its own names (old src/site/styles/tokens.css + theme-light.css + the
+     light skin). Area stylesheets copied from the old site use these names as they were. ---- */
+  /* Constants: they never change with the theme (a dark drawing that stays dark in light mode, a paper window
+     that stays light). */
+  --dark-ivory: #f1ede7;
+  --dark-muted: #bcb8b1;
+  --dark-faint: #96938d;
+  --dark-accent: #d97757;
+  --dark-amber: #f2a183;
+  --dark-turq: #19abab;
+  --paper-ink: #141413;
+  --paper: #fffdf9;
+  --paper-bar: #f4efe6;
+  --paper-sunk: #e8e2d8;
+  --block-muted: #cfcac2;
+  --block-faint: #a8a49d;
+  --block-accent: #ea6a40;
+  /* The bright orange of the mark, and ink words on an orange or turquoise fill. */
+  --accent-bright: #e8643a;
+  --on-accent: #141413;
+  --k-skill: #d97757;
+  --k-rule: #f2a183;
+  --k-agent: #57cdcd;
+  --k-hook: #19abab;
+  --k-page: #19abab;
+  --sand: #b85f3f;
+  --turq-deep: #006c6d;
+  /* Old triplets for rgb(var(--x-rgb) / a). The two constants are plain; the themed two flip with data-theme
+     below. Prefer color-mix(in srgb, var(--ivory) 18%, transparent) for a new rule: it is the same colour and
+     follows the theme everywhere, also inside a `color-scheme: dark` part. */
+  --dark-ink-rgb: 241 237 231;
+  --paper-ink-rgb: 20 20 19;
+  --ink-rgb: 241 237 231;
+  --void-rgb: 5 6 7;
+
+  /* Themed: the page ground, its raised parts, the words. */
+  --void: var(--bg);
+  --raised: var(--surface);
+  --ivory: var(--text);
+  --muted: var(--text-muted);
+  /* The faint words; --text-faint is the same token. */
+  --faint: light-dark(#69655e, #96938d);
+  /* Old hard-coded #fff (titles, hovered links): ink in the light theme, as the old home page drew it. */
+  --white: light-dark(#141413, #ffffff);
+  --line: light-dark(rgb(20 20 19 / 0.2), rgb(241 237 231 / 0.18));
+  /* Claude's orange as words (AA on every surface). Light was #e8643a (2.9:1 on the ground): nudged to the
+     nearest AA value. An orange FILL under ink words keeps the bright value: --accent-fill. */
+  --accent: light-dark(#a24629, #d97757);
+  --accent-fill: light-dark(#e8643a, #d97757);
+  --accent-soft: light-dark(rgb(196 98 58 / 0.14), rgb(217 119 87 / 0.16));
+  /* Old light-only text orange (#b5461f, 4.4:1 on raised): nudged to AA. */
+  --accent-text: light-dark(#b1451e, #d97757);
+  /* Lighter orange (hover fill, the rule kind). Light #b5502b nudged to AA on ground and raised. */
+  --amber: light-dark(#aa4b28, #f2a183);
+  /* Wajiha's turquoise: the way around and the result (links, where you are, focus, checks).
+     Light was #0c8a8a (3.7:1 on the ground): nudged to the old --turq-deep, AA on every surface. */
+  --turq: light-dark(#006c6d, #19abab);
+  --turq-soft: light-dark(rgb(12 138 138 / 0.14), rgb(25 171 171 / 0.16));
+  /* The light turquoise of small lit words in the dark drawings (#5fd0d0): the footer state, a lit number. */
+  --turq-lit: light-dark(#005a5b, #5fd0d0);
+  --note-link: light-dark(#005a5b, #19abab);
+  --bad: light-dark(#a8402f, #e0776b);
+  --rose: var(--bad);
+  /* The old token named teal is the ink of the page. */
+  --teal: var(--ivory);
+  /* The orange-to-turquoise line (the reading line, under titles). */
+  --thread: linear-gradient(
+    in oklab 90deg,
+    var(--accent),
+    var(--ivory) 50%,
+    var(--turq)
+  ); /* physical-css-ok: mirrored for RTL below */
+
+  /* The console windows of the identity (header float, footer, the board bars). */
   --console: light-dark(#fbf8f3, #141413);
   --console-bar: light-dark(#ebe6de, #171716);
   --console-foot: light-dark(#e3ddd3, #101010);
+  --console-glass: rgb(20 20 19 / 0.9);
+  --console-window: rgb(20 20 19 / 0.92);
+  --console-strip: #171716;
+  --console-base: #101010;
+  --console-edge: rgb(241 237 231 / 0.1);
+  --console-rule: rgb(241 237 231 / 0.08);
+  /* The board (404 and the parts of the home page): its bars, main block and ink side column. */
+  --board-bar: light-dark(#e8e2d8, #171715);
+  --board-main: #0c0c0c;
+  --board-side-ink: light-dark(#e6e0d4, #131312);
+  --board-ink: #101010;
+  --board-count: light-dark(#004f50, #19abab);
   /* Hairlines between parts, a stronger one for edges you press, and the grid under every page. */
-  --line: light-dark(rgb(20 20 19 / 0.14), rgb(241 237 231 / 0.1));
   --line-strong: light-dark(rgb(20 20 19 / 0.24), rgb(241 237 231 / 0.18));
   --grid: light-dark(rgb(20 20 19 / 0.07), rgb(241 237 231 / 0.07));
-  /* The grid lit in orange around a mouse pointer, and selected words. */
-  --glow: light-dark(rgb(196 98 58 / 0.3), rgb(232 100 58 / 0.34));
-  --selection: light-dark(rgb(217 119 87 / 0.32), rgb(217 119 87 / 0.38));
+  /* The grid lit in orange around a mouse pointer (the same in both themes, as it was). */
+  --glow: rgb(232 100 58 / 0.34);
+  /* Selected words: orange, with white words (ink in the light theme so they stay readable). */
+  --selection: rgb(217 119 87 / 0.38);
+  --selection-text: light-dark(#141413, #ffffff);
+  --selection-code: rgb(25 171 171 / 0.4);
   --float-shadow: 0 18px 40px -24px light-dark(rgb(20 20 19 / 0.35), rgb(0 0 0 / 0.95));
   --console-shadow: 0 30px 70px -40px light-dark(rgb(20 20 19 / 0.4), rgb(0 0 0 / 0.9));
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
+  --ink-rgb: 20 20 19;
+  --void-rgb: 244 240 234;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+[dir='rtl'] {
+  --thread: linear-gradient(
+    in oklab 270deg,
+    var(--accent),
+    var(--ivory) 50%,
+    var(--turq)
+  ); /* physical-css-ok: the RTL mirror of --thread */
+  --column-side: to left; /* physical-css-ok: the old RTL column side, read by copied rules */
 }
 
 /* ---------- Fonts ----------
@@ -73,10 +170,59 @@
     'Familjen Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-stack-code: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --font-body: var(--font-stack-latin);
+  /* The old names: --type is the page's face, --latin the brand's, --code the mono one. */
+  --type: var(--font-body);
+  --latin: var(--font-stack-latin);
+  --code: var(--font-stack-code);
 }
 
 :root:lang(ar) {
   --font-body: var(--font-stack-arabic);
+}
+
+/* ---------- The live site's sizes, under their own names ---------- */
+:root {
+  --leading: 1.55;
+  --small: 0.9375rem;
+  --body: 1.0625rem;
+  --lead: clamp(1.0625rem, 0.9rem + 0.45vw, 1.375rem);
+  --sub: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  --title: clamp(2.125rem, 0.5rem + min(3.9vw, 6.4vh), 4.75rem);
+  /* The page's side margin; the header, the footer and every part line up on it. */
+  --edge: clamp(1.25rem, 4.2vw, 4.75rem);
+  /* The header's height. The header is fixed, as it was: a page's top padding adds it. */
+  --bar: 76px;
+  --guide: 52px;
+  --check: polygon(0 52%, 13% 38%, 36% 64%, 87% 8%, 100% 21%, 37% 93%);
+  --radius: 0.875rem;
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A small push toward where a link leads (mirrored in RTL). */
+  --push: 6px;
+}
+
+[dir='rtl'] {
+  --leading: 1.8;
+  --title: clamp(1.875rem, 0.5rem + min(3.4vw, 5.6vh), 4.125rem);
+  --push: -6px;
+}
+
+@media (width < 51.25rem) {
+  :root {
+    --bar: 64px;
+  }
+
+  :root,
+  [dir='rtl'] {
+    --title: clamp(1.5rem, 1rem + min(3.4vw, 2.2vh), 2.375rem);
+  }
+}
+
+/* Past 1920px the page keeps a 110rem column in the middle instead of stretching to the edges. */
+@media (width >= 120rem) {
+  :root {
+    --edge: calc((100vw - 110rem) / 2);
+  }
 }
 
 /* ---------- Tailwind theme: names the utilities use ---------- */
@@ -87,7 +233,9 @@
   --color-text: var(--text);
   --color-muted: var(--text-muted);
   --color-faint: var(--text-faint);
-  --color-accent-soft: var(--accent-soft);
+  /* text-accent / bg-accent are the turquoise (the role); var(--accent) is the old orange (text-orange). */
+  --color-accent: var(--turq);
+  --color-accent-soft: var(--turq-soft);
   --color-amber: var(--amber);
   --color-turquoise-soft: var(--turquoise-soft);
   --color-border: var(--border);
@@ -95,7 +243,6 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-on-primary: var(--on-primary);
-  --color-accent: var(--accent);
   --color-focus: var(--focus);
   --color-danger: var(--danger);
   --color-success: var(--success);
@@ -104,6 +251,14 @@
   --color-console-foot: var(--console-foot);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  /* The live site's names. */
+  --color-void: var(--void);
+  --color-raised: var(--raised);
+  --color-ivory: var(--ivory);
+  --color-turq: var(--turq);
+  --color-orange: var(--accent);
+  --color-orange-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
   --shadow-card: var(--shadow);
   --shadow-float: var(--float-shadow);
   --shadow-console: var(--console-shadow);
@@ -112,15 +267,16 @@
 }
 
 @theme {
-  /* Radius scale */
-  --radius-sm: 0.375rem;
+  /* Radius scale (--radius-sm and --radius-pill are also the live site's names) */
+  --radius-sm: 0.5rem;
   --radius-md: 0.625rem;
   --radius-lg: 1rem;
   --radius-pill: 999px;
 
-  /* Spacing: Tailwind's 0.25rem step (p-1 ... p-16) plus two named layout values */
+  /* Spacing: Tailwind's 0.25rem step (p-1 ... p-16) plus three named layout values */
   --spacing-gutter: clamp(1rem, 4vw, 2rem);
   --spacing-section: clamp(3rem, 7vw, 5.5rem);
+  --spacing-edge: var(--edge);
 
   /* Page width */
   --container-page: 72rem;

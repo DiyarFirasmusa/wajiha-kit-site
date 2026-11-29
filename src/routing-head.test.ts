@@ -13,7 +13,10 @@ const FIX_HEAD =
 const SAMPLE_PARAMS: Readonly<Record<string, string>> = {
   skill: 'review',
   agent: 'frontend-reviewer',
-  rule: 'website-performance',
+  // A rule: /rules/dashboard/routing and /rules/dashboard/next/routing both exist.
+  group: 'dashboard',
+  variant: 'next',
+  name: 'routing',
   check: 'pre-tool-use',
 };
 
@@ -71,13 +74,26 @@ describe('every public route declares its head', () => {
     });
   }
 
+  const slugDepths = (parent: string): readonly number[] => {
+    const route = CANONICAL_SITE.slugRoutes[parent];
+    if (route === undefined) {
+      return [];
+    }
+    return typeof route === 'function'
+      ? [1]
+      : typeof route.segments === 'number'
+        ? [route.segments]
+        : route.segments;
+  };
+
   it('a route with a slug has a resolver in CANONICAL_SITE (src/config/canonical-site.ts)', () => {
     for (const template of templates) {
-      const match = /^\/\$locale\/([^/$]+)\/\$\w+$/.exec(template);
+      const match = /^\/\$locale\/([^/$]+)(?:\/\$\w+)+$/.exec(template);
       if (match !== null) {
         expect(
-          Object.hasOwn(CANONICAL_SITE.slugRoutes, match[1] ?? ''),
-          `${template}: add "${match[1]}" to slugRoutes in src/config/canonical-site.ts, or other-case variants of its URLs are not redirected`,
+          Object.hasOwn(CANONICAL_SITE.slugRoutes, match[1] ?? '') &&
+            slugDepths(match[1] ?? '').includes((template.match(/\/\$\w+/g) ?? []).length - 1),
+          `${template}: add "${match[1]}" to slugRoutes in src/config/canonical-site.ts (with segments: N for a deeper slug), or other-case variants of its URLs are not redirected`,
         ).toBe(true);
       }
     }

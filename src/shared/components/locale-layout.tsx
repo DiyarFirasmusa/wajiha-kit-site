@@ -6,12 +6,14 @@ import { RouteAnnouncer } from '@/shared/components/route-announcer';
 import { SelectionCopy } from '@/shared/components/selection-copy';
 import { SiteFooter } from '@/shared/components/site-footer';
 import { SiteHeader } from '@/shared/components/site-header';
+import { useIdlePrefetch } from '@/shared/hooks/use-idle-prefetch';
 import type { Locale } from '@/shared/lib/i18n/languages';
 
 /** The ground, header, main content and footer of every page under a language prefix. */
 export function LocaleLayout({ locale }: { locale: Locale }) {
   const { t } = useTranslation();
   const mainRef = useRef<HTMLElement>(null);
+  useIdlePrefetch(locale);
   return (
     <>
       <a

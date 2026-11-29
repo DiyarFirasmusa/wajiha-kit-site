@@ -10,6 +10,7 @@ import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { skillNames, version } from '@/content/kit/plugin';
+import { toPublicPath } from '@/shared/lib/i18n/address';
 import { createI18n } from '@/shared/lib/i18n/create-i18n';
 import { LANGUAGES, LOCALES, otherLocales, type Locale } from '@/shared/lib/i18n/languages';
 import { SiteHeader } from './site-header';
@@ -111,7 +112,7 @@ describe('SiteHeader', () => {
       const { unmount } = await renderHeader(locale);
       for (const other of otherLocales(locale)) {
         const link = await screen.findByRole('link', { name: LANGUAGES[other].label });
-        expect(link).toHaveAttribute('href', `/${other}/about`);
+        expect(link).toHaveAttribute('href', toPublicPath(`/${other}/about`));
         expect(link).toHaveAttribute('lang', other);
         expect(link).toHaveAttribute('hreflang', LANGUAGES[other].hreflang);
       }

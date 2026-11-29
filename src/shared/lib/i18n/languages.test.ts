@@ -18,10 +18,12 @@ import {
 const UNSUPPORTED = 'zz';
 
 describe('languages', () => {
-  it('the default language is one of LOCALES; Arabic is right-to-left, English left-to-right', () => {
+  // Reads the registry, so a site that puts English (or any language) first changes languages.ts only.
+  it('the default is a supported language and every language has its registry direction', () => {
     expect(LOCALES).toContain(DEFAULT_LOCALE);
-    expect(directionOf('ar')).toBe('rtl');
-    expect(directionOf('en')).toBe('ltr');
+    for (const locale of LOCALES) {
+      expect(directionOf(locale)).toBe(LANGUAGES[locale].dir);
+    }
   });
 
   it('isLocale and toLocale only accept supported languages', () => {

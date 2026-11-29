@@ -2,6 +2,9 @@
 // carry, and what the root head puts in the title and robots meta. This is what makes a 404 for an unmatched
 // URL keep its title and `noindex`, without reading any private router field (see failed-page.ts).
 import { describe, expect, it } from 'vitest';
+import { siteName } from '@/config/site.config';
+import { getFixedT } from '@/shared/lib/i18n/create-i18n';
+import { DEFAULT_LOCALE, localeFromPath } from '@/shared/lib/i18n/languages';
 import { loadRoute as load } from '@/test/load-route';
 
 describe('route tree', () => {
@@ -21,8 +24,9 @@ describe('route tree', () => {
       expect(result.matches.find((match) => match.status === 'notFound')?.routeId, path).toBe(
         '/$locale/$',
       );
+      const locale = localeFromPath(path) ?? DEFAULT_LOCALE;
       expect(result.title, path).toEqual({
-        title: path.startsWith('/ar') ? 'الصفحة غير موجودة' : 'Page not found',
+        title: `${getFixedT(locale)('error.notFoundTitle')} | ${siteName(locale)}`,
       });
       expect(result.robots, path).toEqual({ name: 'robots', content: 'noindex, nofollow' });
     }
@@ -45,5 +49,34 @@ describe('route tree', () => {
     const real = await load('/en/skills/review');
     expect(real.failure).toBeUndefined();
     expect(real.matches.at(-1)?.loaderData).toMatchObject({ slug: 'review' });
+  });
+
+  it('a rule file loads at its live address, with a group of one or two segments', async () => {
+    for (const [path, routeId, slug] of [
+      ['/en/rules/website/performance', '/$locale/rules/$group/$name', 'website/performance'],
+      ['/ar/rules/shared/accessibility', '/$locale/rules/$group/$name', 'shared/accessibility'],
+      [
+        '/en/rules/dashboard/next/routing',
+        '/$locale/rules/$group/$variant/$name',
+        'dashboard/next/routing',
+      ],
+    ] as const) {
+      const result = await load(path);
+      expect(result.failure, path).toBeUndefined();
+      expect(result.matches.at(-1)?.routeId, path).toBe(routeId);
+      expect(result.matches.at(-1)?.loaderData, path).toMatchObject({ slug });
+    }
+  });
+
+  it('a rule address that names no rule file is a notFound failure', async () => {
+    for (const path of [
+      '/en/rules/website-performance',
+      '/en/rules/website/nothing',
+      '/en/rules/nothing/next/routing',
+      '/en/rules/dashboard/next%2Frouting',
+      '/en/rules/dashboard/next/routing/extra',
+    ]) {
+      expect((await load(path)).failure, path).toBe('notFound');
+    }
   });
 });

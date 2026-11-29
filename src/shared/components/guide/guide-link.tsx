@@ -50,8 +50,23 @@ export function GuideLink({ locale, target, className, children }: GuideLinkProp
       return (
         <Link to="/$locale/agents/$agent" params={{ locale, agent: target.slug }} {...shared} />
       );
-    case 'rules':
-      return <Link to="/$locale/rules/$rule" params={{ locale, rule: target.slug }} {...shared} />;
+    case 'rules': {
+      // A rule's slug is its path: "website/performance" or "dashboard/next/routing".
+      const [group = '', second = '', third] = target.slug.split('/');
+      return third === undefined ? (
+        <Link
+          to="/$locale/rules/$group/$name"
+          params={{ locale, group, name: second }}
+          {...shared}
+        />
+      ) : (
+        <Link
+          to="/$locale/rules/$group/$variant/$name"
+          params={{ locale, group, variant: second, name: third }}
+          {...shared}
+        />
+      );
+    }
     case 'checks':
       return (
         <Link to="/$locale/checks/$check" params={{ locale, check: target.slug }} {...shared} />

@@ -6,8 +6,6 @@ import { MarkedList } from '@/shared/components/guide/marked-list';
 
 const route = getRouteApi('/$locale/guide');
 
-const big = 'text-text max-w-prose text-lg';
-
 /** /guide (What is it?): the problem, what the kit does about it, your five steps, what you get, and when it fits. */
 export function GuidePage() {
   const { t } = useTranslation();
@@ -24,24 +22,20 @@ export function GuidePage() {
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="problem" title={topic.problem.title}>
-        <p className={big}>{topic.problem.text}</p>
+        <p className="big">{topic.problem.text}</p>
       </Block>
       <Block id="answer" title={topic.answer.title}>
-        <p className={big}>{topic.answer.text}</p>
+        <p className="big">{topic.answer.text}</p>
       </Block>
       <Block id="do" tone="act" title={topic.youDo.title} lead={topic.youDo.lead}>
-        <ol data-tone="act" className="guide-numbered space-y-4">
+        <ol className="numbered">
           {topic.youDo.steps.map(({ title, text }) => (
-            <li key={title} className="max-w-prose">
-              <strong className="text-text">{title}</strong> <span>{text}</span>
+            <li key={title}>
+              <strong>{title}</strong> {text}
             </li>
           ))}
         </ol>
-        <Link
-          to="/$locale/get-started"
-          params={{ locale }}
-          className="text-text mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
-        >
+        <Link to="/$locale/get-started" params={{ locale }} className="source">
           {t('guide.readMore')}
         </Link>
       </Block>
@@ -49,7 +43,7 @@ export function GuidePage() {
         <MarkedList kind="ticks" items={topic.youGet.items} />
       </Block>
       <Block id="expect" title={topic.expect.title}>
-        <p className={big}>{topic.expect.text}</p>
+        <p className="big">{topic.expect.text}</p>
       </Block>
       <Block id="fit" title={topic.fit.title}>
         <MarkedList kind="dots" items={topic.fit.items} />

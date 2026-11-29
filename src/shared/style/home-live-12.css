@@ -1,0 +1,268 @@
+/* The live home page's rules, part 12 of 27: see home.css. */
+@layer components {
+  :where(.home) .sp-side .sp-brand {
+    margin-block-end: 0.8em;
+  }
+
+  :where(.home) .sp-side-item {
+    color: var(--dark-muted);
+    border-radius: 0.45em;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45em 0.6em;
+    display: flex;
+  }
+
+  :where(.home) .sp-side-item.is-on {
+    color: var(--dark-amber);
+    background: color-mix(in srgb, var(--dark-accent) 16.1%, transparent);
+  }
+
+  :where(.home) .sp-side-item b {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+    border-radius: 0.4em;
+    padding: 0 0.45em;
+    font-size: 0.75em;
+  }
+
+  :where(.home) .sp-main {
+    flex: 1;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.9em;
+    min-inline-size: 0;
+    padding: 1em 1.2em;
+    display: grid;
+  }
+
+  :where(.home) .sp-top {
+    align-items: center;
+    gap: 1em;
+    display: flex;
+  }
+
+  :where(.home) .sp-top > b {
+    font-size: 1.2em;
+  }
+
+  :where(.home) .sp-search {
+    color: var(--dark-faint);
+    background: color-mix(in srgb, var(--dark-ivory) 5.9%, transparent);
+    border-radius: 0.45em;
+    margin-inline-start: auto;
+    padding: 0.35em 0.8em;
+  }
+
+  :where(.home) .sp-avatar {
+    background: linear-gradient(
+      135deg,
+      var(--dark-turq),
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-ivory) 81%, var(--dark-accent)) 27%,
+        var(--k-agent)
+      )
+    );
+    border-radius: 50%;
+    block-size: 1.8em;
+    inline-size: 1.8em;
+  }
+
+  :where(.home) .sp-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6em;
+    display: grid;
+  }
+
+  :where(.home) .sp-kpis span {
+    background: color-mix(in srgb, var(--dark-ivory) 5.1%, transparent);
+    border-radius: 0.6em;
+    gap: 0.1em;
+    padding: 0.6em 0.75em;
+    display: grid;
+  }
+
+  :where(.home) .sp-kpis small {
+    color: var(--dark-faint);
+  }
+
+  :where(.home) .sp-kpis b {
+    font: 600 1.5em / 1.15 var(--latin);
+    justify-self: start;
+  }
+
+  :where(.home) .sp-kpis em {
+    color: var(--dark-turq);
+    font: normal 500 0.8em var(--code);
+    justify-self: start;
+  }
+
+  :where(.home) .sp-panels {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0.8em;
+    min-block-size: 0;
+    display: grid;
+  }
+
+  :where(.home) .sp-chart,
+  :where(.home) .sp-table {
+    background: color-mix(in srgb, var(--dark-ivory) 3.9%, transparent);
+    border-radius: 0.6em;
+    align-content: start;
+    gap: 0.6em;
+    padding: 0.7em 0.8em;
+    display: grid;
+  }
+
+  :where(.home) .sp-chart > small,
+  :where(.home) .sp-table > small {
+    color: var(--dark-muted);
+  }
+
+  :where(.home) .sp-bars {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.4em;
+    block-size: 7.5em;
+    display: grid;
+  }
+
+  :where(.home) .sp-bars span {
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 0.3em;
+    block-size: 100%;
+    display: grid;
+  }
+
+  :where(.home) .sp-bars i {
+    block-size: var(--h);
+    transform-origin: bottom;
+    background: linear-gradient(
+      var(--dark-turq),
+      color-mix(in srgb, var(--dark-turq) 30.2%, transparent)
+    );
+    border-radius: 0.25em 0.25em 0 0;
+    display: block;
+  }
+
+  :where(.home) .sp-bars span:last-child i {
+    background: linear-gradient(
+      var(--dark-accent),
+      color-mix(in srgb, var(--dark-accent) 34.9%, transparent)
+    );
+  }
+
+  :where(.home) .sp-bars small {
+    color: var(--dark-faint);
+    text-align: center;
+    white-space: nowrap;
+    font-size: 0.7em;
+    overflow: hidden;
+  }
+
+  :where(.home) .sp-row {
+    color: var(--dark-muted);
+    background: color-mix(in srgb, var(--dark-ivory) 3.9%, transparent);
+    border-radius: 0.4em;
+    grid-template-columns: auto 1fr 1fr auto;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.4em 0.5em;
+    display: grid;
+  }
+
+  :where(.home) .sp-row code {
+    color: var(--dark-faint);
+    font: 0.8em var(--code);
+  }
+
+  :where(.home) .sp-row b {
+    border-radius: 0.4em;
+    padding: 0.1em 0.55em;
+    font-size: 0.8em;
+    font-weight: 500;
+  }
+
+  :where(.home) .sp-row .is-ok {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    background: color-mix(in srgb, var(--dark-turq) 20%, transparent);
+  }
+
+  :where(.home) .sp-row .is-wait {
+    color: var(--dark-amber);
+    background: color-mix(in srgb, var(--dark-accent) 20%, transparent);
+  }
+
+  :where(.home) .sp.is-fullstack {
+    grid-template-columns: 1.1fr 1fr;
+    display: grid;
+  }
+
+  :where(.home) .sp.is-fullstack .sp-site {
+    border-inline-start: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    padding-block-end: 3.5em;
+  }
+
+  :where(.home) .sp.is-fullstack .sp-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+
+  :where(.home) .sp.is-fullstack .sp-product:nth-child(3),
+  :where(.home) .sp.is-fullstack .sp-links {
+    display: none;
+  }
+
+  :where(.home) .sp.is-fullstack .sp-side {
+    inline-size: 7.5em;
+  }
+
+  :where(.home) .sp-edit {
+    grid-template-rows: auto;
+    align-content: start;
+    gap: 1em;
+  }
+
+  :where(.home) .sp-edit-title {
+    font-size: 1.2em;
+  }
+
+  :where(.home) .sp-field {
+    gap: 0.35em;
+    display: grid;
+  }
+
+  :where(.home) .sp-field small {
+    color: var(--dark-faint);
+  }
+
+  :where(.home) .sp-input {
+    background: color-mix(in srgb, var(--dark-ivory) 3.9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dark-turq) 60%, transparent);
+    border-radius: 0.5em;
+    align-items: center;
+    padding: 0.55em 0.75em;
+    display: flex;
+    position: relative;
+  }
+
+  :where(.home) .sp-input,
+  :where(.home) .sp-product.is-edited b {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    display: grid;
+  }
+
+  :where(.home) .sp-old,
+  :where(.home) .sp-new {
+    white-space: nowrap;
+    grid-area: 1/1;
+  }
+
+  :where(.home) .sp-new {
+    visibility: hidden;
+  }
+}

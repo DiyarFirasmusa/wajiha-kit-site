@@ -46,52 +46,36 @@ export function CheckPage() {
         </Block>
       )}
       <Block id="source" title={t('checks.scriptByScript')} lead={t('checks.scriptByScriptLead')}>
-        <div className="space-y-10">
-          {check.runs.map(({ script, matcher, timeout, about, githubUrl }) => (
-            <div key={`${script} ${matcher ?? ''}`}>
-              <h3 className="text-text text-lg font-semibold">
-                <code dir="ltr" className="font-mono">
-                  {script}
-                </code>
-              </h3>
-              <Glance
-                items={[
-                  {
-                    label: t('checks.matcher'),
-                    value:
-                      matcher === undefined ? (
-                        t('checks.any')
-                      ) : (
-                        <code dir="ltr" className="font-mono break-all">
-                          {matcher}
-                        </code>
-                      ),
-                  },
-                  { label: t('checks.limit'), value: `${String(timeout)} ${t('checks.seconds')}` },
-                ]}
-              />
-              <pre
-                lang={KIT_LANGUAGE}
-                dir="ltr"
-                className="border-border bg-surface-sunken text-muted my-3 rounded-sm border p-4 font-mono text-xs break-words whitespace-pre-wrap"
-              >
-                {about}
-              </pre>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener"
-                className="text-text inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
-              >
-                {t('guideUi.onGitHub')}
-                <span className="sr-only">: {script}</span>
-                <span aria-hidden="true" className="text-accent">
-                  ↗
-                </span>
-              </a>
-            </div>
-          ))}
-        </div>
+        {check.runs.map(({ script, matcher, timeout, about, githubUrl }) => (
+          <div key={`${script} ${matcher ?? ''}`} className="script">
+            <h3>
+              <code dir="ltr">{script}</code>
+            </h3>
+            <Glance
+              items={[
+                {
+                  label: t('checks.matcher'),
+                  value:
+                    matcher === undefined ? (
+                      t('checks.any')
+                    ) : (
+                      <code className="breaks" dir="ltr">
+                        {matcher}
+                      </code>
+                    ),
+                },
+                { label: t('checks.limit'), value: `${String(timeout)} ${t('checks.seconds')}` },
+              ]}
+            />
+            <pre className="script-about" lang={KIT_LANGUAGE} dir="ltr">
+              {about}
+            </pre>
+            <a className="source-link" href={githubUrl} target="_blank" rel="noopener">
+              {t('guideUi.onGitHub')}
+              <span className="sr-only">: {script}</span>
+            </a>
+          </div>
+        ))}
       </Block>
     </GuideFrame>
   );

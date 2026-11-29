@@ -1,0 +1,326 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    .doc .column {
+      position: relative;
+    }
+
+    /* The tinted light of Arabic guide pages is gone like everywhere else. */
+
+    [dir='rtl'] .doc .column {
+      background: none;
+    }
+
+    /* The date at the top of a legal page. */
+
+    :where(.doc) .legal-date {
+      margin-block: 0 1.5rem;
+      color: var(--faint);
+      font-size: 0.875rem;
+    }
+
+    /* Fingers: the buttons people press are at least 44px tall, and the small "#" next to headings is only for a mouse. */
+
+    @media (hover: none) {
+      :where(.doc) .heading-link {
+        display: none;
+      }
+    }
+
+    /* The link that appears beside a heading is reachable by keyboard and visible when focused. */
+
+    :where(.doc) .heading-link:focus-visible {
+      opacity: 1;
+    }
+
+    :where(.doc) .tree-search input::placeholder,
+    :where(.doc) .finder input::placeholder {
+      color: var(--faint);
+      opacity: 1;
+    }
+
+    /* Phones and tablets: the page list, the footer links and the pause button are 44px to press. */
+
+    @media (width < 56.25rem) {
+      :where(.doc) .tree a {
+        min-height: 2.75rem;
+      }
+    }
+
+    /* One reading size for the words of every guide page, and room between a heading and the one under it. */
+
+    :where(.doc) .doc-article p {
+      font-weight: 400;
+    }
+
+    :where(.doc) .doc-article h2 + h3,
+    :where(.doc) .doc-article .block > h3:first-of-type {
+      margin-block-start: 0.75rem;
+    }
+
+    /* On a phone the page list sits above the words, so the words start close below it. */
+
+    @media (width < 56.25rem) {
+      :where(.doc) .doc-head {
+        padding-block-start: 1rem;
+      }
+    }
+
+    /* The credits on the rights page: one line each, left to right. */
+
+    :where(.doc) .credits {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0.5rem 0 1rem;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font: 400 0.875rem / 1.6 var(--code);
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+    }
+
+    /* One reading colour for the guide's words: strong words, links and code are the bright ones. */
+
+    .doc .doc-article :is(p, li) {
+      color: var(--muted);
+    }
+
+    .doc .doc-article :is(p, li) :is(strong, b, a, code) {
+      color: var(--ivory);
+    }
+
+    .doc .doc-article h3 {
+      line-height: 1.3;
+    }
+
+    /* No half-drawn outlines: rows are plain, and the small facts row has no frame. */
+
+    :where(.doc) .questions details,
+    :where(.doc) .questions summary,
+    :where(.doc) .card-say {
+      border-radius: 0;
+    }
+
+    /* Lists of rows: one hairline per row; the example you can say is a label on the row, not a row. */
+
+    .doc .card-say {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-block-start: 0.375rem;
+      border-block-start: 0;
+    }
+
+    /* One colour for the small headings inside lists too. */
+
+    .doc .doc-article :is(h3, h4) {
+      color: var(--ivory);
+    }
+
+    /* The page intro has no line under it. */
+
+    :where(.doc) .doc-head {
+      border-block-end: 0;
+    }
+
+    :where(.doc) .doc-head.board-head::before {
+      display: none;
+    }
+
+    /* Arabic reads a little larger, since its letters are smaller than Latin ones at the same size. */
+
+    :root[lang='ar'] :where(.doc) .doc-article p,
+    :root[lang='ar'] :where(.doc) .doc-article li {
+      font-size: 1.125rem;
+      line-height: 1.85;
+    }
+
+    :root[lang='ar'] :where(.doc) .legal-date {
+      font-size: 1rem;
+    }
+
+    :root[lang='ar'] :where(.doc) .credits {
+      font-size: 0.9375rem;
+    }
+
+    /* While you search, each hit shows one line of what the page is about. */
+
+    :where(.doc) .tree .leaf-about {
+      display: none;
+      margin-block: 0.125rem 0.5rem;
+      padding-inline: 0.75rem;
+      color: var(--faint);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    :where(.doc) .tree.is-filtering .leaf-about {
+      display: block;
+    }
+
+    /* Command boxes breathe, and what follows them is not glued to them. */
+
+    .doc .command {
+      margin-block: 0 0.75rem;
+    }
+
+    .doc .command + p,
+    .doc ol.explained + p {
+      margin-block-start: 1.25rem;
+    }
+
+    .doc .command code {
+      font-size: 0.875rem;
+    }
+
+    /* Rule lists: labels you can read, and names you can press. */
+
+    :where(.doc) .rows small {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    :where(.doc) .rows dt a {
+      display: inline-block;
+      color: var(--ivory);
+    }
+
+    :where(.doc) .numbered {
+      margin-block-start: 1rem;
+    }
+
+    /* Rhythm: every paragraph, list and box in a guide block has room above it, so nothing touches. */
+
+    :where(.doc)
+      .doc-article
+      .block
+      :is(p, ul, ol, dl, .questions)
+      + :is(p, ul, ol, dl, .questions) {
+      margin-block-start: 0.75rem;
+    }
+
+    :where(.doc) .doc-article .block :is(p, ul) + ol.explained,
+    :where(.doc) .doc-article .block ol.explained + :is(p, ul) {
+      margin-block-start: 1.25rem;
+    }
+
+    /* =====================================================================================================
+   The colour law in the words of a page: what you do has an orange edge, what you get has a turquoise one.
+   ===================================================================================================== */
+
+    :where(.doc) .doc-article ol.explained,
+    :where(.doc) .doc-article ol.numbered {
+      padding-inline-start: 1.25rem;
+      border-inline-start: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    /* The assistant's steps (what it then does) are turquoise: you get them. Only get-started lists steps you take. */
+
+    :where(.doc) .doc-article ol.numbered {
+      border-inline-start-color: color-mix(in srgb, var(--turq) 60%, transparent);
+    }
+
+    .doc[data-section='get-started'] .doc-article ol.numbered {
+      border-inline-start-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    :where(.doc) .doc-article p a {
+      padding-block: 0.4rem;
+    }
+
+    @media (width < 38.75rem) {
+      /* A row of links never leaves one stranded at the far end. */
+      .doc .links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+
+      :where(.doc) .questions summary {
+        min-height: 2.75rem;
+      }
+    }
+
+    :where(.doc) .doc-eyebrow svg {
+      flex: none;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    /* One small line above every title, on the home page and in the guide: the mark with the part's block lit, then its name. */
+
+    :lang(ar) :where(.doc) .doc-eyebrow {
+      font-family: var(--type);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Orange is for what you do. Where a card or a link only takes you somewhere, the hover is turquoise. */
+
+    :where(.doc) .card:hover,
+    :where(.doc) .pager a:hover {
+      border-color: color-mix(in srgb, var(--turq) 60%, transparent);
+    }
+
+    /* Names of files and rules are code, not actions: ivory, and turquoise when you go to them. */
+
+    :where(.doc) .rows dt a:hover {
+      color: var(--turq);
+    }
+
+    /* The last word of a guide title carries the thread. */
+
+    :where(.doc) .doc-head h1 em {
+      display: inline-block;
+      padding-block-end: 0.2em;
+      margin-block-end: -0.2em;
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-style: normal;
+      background: none;
+      color: var(--accent);
+      -webkit-text-fill-color: var(--accent);
+    }
+
+    /* The guide's related pages are rows, not boxes. */
+
+    .doc .card {
+      gap: 0.25rem;
+      padding: 0.9rem 0;
+      border: 0;
+      border-block-start: 1px solid var(--line);
+      border-radius: 0;
+      background: none;
+    }
+
+    .doc .card:hover {
+      border-color: var(--turq);
+      background: none;
+    }
+
+    /* The first command of the install is within reach at the top of the developers page. */
+
+    :where(.doc) .dev-quick {
+      display: grid;
+      gap: 0.25rem;
+      margin-block: 0 1.5rem;
+    }
+
+    :where(.doc) .dev-quick a {
+      padding-block: 0.6rem;
+      color: var(--ivory);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Reading width for guide paragraphs, and related pages in one column. */
+
+    .doc .block > p {
+      max-width: 68ch;
+    }
+
+    /* ---------- The head of a guide or legal page is a board too: one bar and one block, at a lower volume ---------- */
+  }
+}

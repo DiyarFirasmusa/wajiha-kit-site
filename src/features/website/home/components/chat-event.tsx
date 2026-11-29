@@ -1,74 +1,67 @@
-import { useTranslation } from 'react-i18next';
 import { cx } from '@/shared/utils/cx';
 import type { RunEvent } from '../hooks/run-frames';
-import { ChatVisual } from './chat-visual';
+import { ChatReady, ChatVisual } from './chat-visual';
 
 interface ChatEventProps {
   event: RunEvent;
-  /** A question's answer shows as picked. */
-  picked: boolean;
+  /** The run's classes for this step (the live site's life.ts): is-in once shown, is-picked once answered. */
+  state: string;
 }
 
-/** One step of the opening run: your message, Claude's line, a tool, a question, a card Claude draws. */
-export function ChatEvent({ event, picked }: ChatEventProps) {
-  const { t } = useTranslation();
+/** One step of the opening run (the live site's ChatEvent): your message, Claude's line, a tool, a question, a card. */
+export function ChatEvent({ event, state }: ChatEventProps) {
   switch (event.kind) {
     case 'user':
       return (
-        <p
-          className="bg-surface-sunken text-text ms-auto max-w-5/6 rounded-md px-3.5 py-2 text-sm"
-          dir="auto"
-        >
-          {event.text}
-        </p>
+        <div className={cx('ce ce-user', state)} data-ev="user">
+          <p className={cx(event.command && 'is-command')} dir={event.command ? 'ltr' : 'auto'}>
+            {event.text}
+          </p>
+        </div>
       );
     case 'claude':
       return (
-        <p className="text-text flex gap-2.5 text-sm">
-          <span className="text-amber" aria-hidden="true">
+        <div className={cx('ce ce-claude', state)} data-ev="claude">
+          <i className="ce-spark" aria-hidden="true">
             ✻
-          </span>
-          <span>{event.text}</span>
-        </p>
+          </i>
+          <p>
+            {event.text.split(' ').map((word, index) => (
+              <span key={`${String(index)}-${word}`} className="ce-w">
+                {`${word} `}
+              </span>
+            ))}
+          </p>
+        </div>
       );
     case 'tool':
       return (
-        <div className="border-border text-muted flex items-start gap-2.5 rounded-md border px-3 py-2 text-sm">
-          <span className="text-accent">✓</span>
-          <p className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className={cx('ce ce-tool is-ok', state)} data-ev="tool">
+          <i className="ce-tool-icon" aria-hidden="true">
+            ✓
+          </i>
+          <p>
             {event.text}
             {event.run !== undefined && (
-              <code
-                className="bg-surface-sunken text-faint flex flex-col overflow-hidden rounded-sm px-2.5 py-1.5 font-mono text-xs"
-                dir="ltr"
-              >
-                <span className="truncate">$ {event.run}</span>
-                {event.out !== undefined && <span className="text-accent">{event.out}</span>}
+              <code className="ce-run" dir="ltr">
+                <span>$ {event.run}</span>
+                {event.out !== undefined && <span className="ce-out">{event.out}</span>}
               </code>
             )}
           </p>
-          <span className="text-faint icon-directional">›</span>
+          <i className="ce-chevron" aria-hidden="true">
+            ›
+          </i>
         </div>
       );
     case 'ask':
       return (
-        <div className="border-border rounded-md border p-3">
-          <p className="text-text mb-2 text-sm font-semibold">{event.question}</p>
-          <ol className="flex flex-col gap-1.5">
+        <div className={cx('ce ce-ask', state)} data-ev="ask">
+          <p className="ce-question">{event.question}</p>
+          <ol>
             {event.options.map((option, index) => (
-              <li
-                key={option}
-                className={cx(
-                  'flex items-center gap-2.5 rounded-sm border px-2.5 py-1.5 text-sm transition-colors duration-300',
-                  picked && index === event.picked
-                    ? 'border-accent bg-accent-soft text-text'
-                    : 'border-transparent text-muted',
-                )}
-              >
-                <span
-                  className="border-border grid size-5 place-items-center rounded-xs border font-mono text-xs"
-                  dir="ltr"
-                >
+              <li key={option} className={cx(index === event.picked && 'is-pick')}>
+                <span className="ce-key" dir="ltr">
                   {index + 1}
                 </span>
                 <span>{option}</span>
@@ -78,16 +71,9 @@ export function ChatEvent({ event, picked }: ChatEventProps) {
         </div>
       );
     case 'visual':
-      return <ChatVisual show={event.show} />;
+      return <ChatVisual show={event.show} className={state} />;
     case 'ready':
-      return (
-        <ChatVisual
-          show="ready"
-          title={event.title}
-          text={event.text}
-          label={t('home.visualReport')}
-        />
-      );
+      return <ChatReady title={event.title} text={event.text} className={state} />;
     default:
       return null;
   }

@@ -1,0 +1,314 @@
+/* The live home page's rules, part 23 of 27: see home.css. */
+@layer components {
+  :where(.home) .vs-side.is-bad .vs-label small,
+  :where(.home) .vs-side.is-good .vs-label small {
+    border-radius: 999px;
+    justify-self: start;
+    margin-block-start: 0.2rem;
+    padding: 0.1rem 0.55rem;
+    font-weight: 600;
+  }
+
+  :where(.home) .vs-side.is-bad .vs-label small {
+    color: color-mix(in srgb, var(--paper) 33%, var(--accent-bright));
+    background: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-faint) 2%, var(--accent-bright)) 14.1%,
+      transparent
+    );
+  }
+
+  :where(.home) .vs-side.is-good .vs-label small {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    background: color-mix(in srgb, var(--dark-turq) 14.1%, transparent);
+  }
+
+  :where(.home) .wj-brand.is-alone .ba-spark {
+    color: var(--dark-accent);
+    font-style: normal;
+  }
+
+  :where(.home) .chat.chat,
+  :where(.home) .browser.browser,
+  :where(.home) .path-picture.path-picture {
+    background: var(--paper-ink);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+    border-radius: 1rem;
+    transition:
+      border-color 0.3s,
+      translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :where(.home) .chat-bar.chat-bar,
+  :where(.home) .browser-bar.browser-bar {
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    color: var(--faint);
+    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  :where(.home) .browser-url.browser-url {
+    font: 500 0.75rem / 1.6 var(--code);
+  }
+
+  :where(.home) .chat-lights.chat-lights i {
+    background: color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+  }
+
+  :where(.home) .chat-lights.chat-lights i:first-child {
+    background: var(--accent);
+  }
+
+  :where(.home) .path-picture.path-picture:before {
+    background-color: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    height: 1.75rem;
+  }
+
+  :where(.home) .path-picture.path-picture:after {
+    inset-block-start: 0.625rem;
+  }
+
+  :where(.home) .path-picture.pp > :first-child {
+    margin-block-start: 1.75rem;
+  }
+
+  @media (hover: hover) {
+    :where(.home) .chat.chat:hover,
+    :where(.home) .browser.browser:hover,
+    :where(.home) .path-stop:hover .path-picture.path-picture {
+      box-shadow: none;
+      border-color: color-mix(in srgb, var(--dark-ivory) 30.2%, transparent);
+    }
+  }
+
+  .home .chat.live .chat-body {
+    -webkit-mask-image: linear-gradient(transparent, var(--board-main) 2.5rem);
+    mask-image: linear-gradient(transparent, var(--board-main) 2.5rem);
+  }
+
+  .home > section.foundation {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  :where(.home) .fd-hub {
+    --gap: clamp(2.5rem, 5vw, 4.5rem);
+    column-gap: var(--gap);
+    grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr);
+    align-items: stretch;
+    row-gap: 1.25rem;
+    display: grid;
+  }
+
+  :where(.home) .fd-card.is-1 {
+    grid-area: 1/1;
+  }
+
+  :where(.home) .fd-card.is-2 {
+    grid-area: 1/3;
+  }
+
+  :where(.home) .fd-card.is-3 {
+    grid-area: 2/1;
+  }
+
+  :where(.home) .fd-card.is-4 {
+    grid-area: 2/3;
+  }
+
+  :where(.home) .fd-core {
+    grid-area: 1/2/3/3;
+    align-self: center;
+    justify-items: center;
+    gap: 1rem;
+    display: grid;
+  }
+
+  :where(.home) .fd-mark {
+    background: var(--paper-ink);
+    border: 1px solid color-mix(in srgb, var(--dark-accent) 40%, transparent);
+    border-radius: 2.25rem;
+    block-size: 13rem;
+    inline-size: 13rem;
+    padding: 2.5rem;
+    box-shadow: 0 0 0 1rem color-mix(in srgb, var(--dark-accent) 5.1%, transparent);
+  }
+
+  :where(.home) .fd-mark rect {
+    transition:
+      opacity 0.4s,
+      filter 0.4s;
+  }
+
+  :where(.home) .fd-mark .b1,
+  :where(.home) .fd-mark .b4 {
+    fill: var(--dark-ivory);
+  }
+
+  :where(.home) .fd-mark .b2 {
+    fill: var(--dark-accent);
+  }
+
+  :where(.home) .fd-mark .b3 {
+    fill: var(--dark-turq);
+  }
+
+  :where(.home) .fd-core p {
+    color: var(--faint);
+    font: 0.8125rem var(--code);
+    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
+    border-radius: 0.5rem;
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+  }
+
+  :where(.home) .fd-core p span {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .fd-card {
+    --tone: var(--dark-ivory);
+    --tone-soft: color-mix(in srgb, var(--dark-ivory) 5.9%, transparent);
+    transition:
+      border-color 0.35s,
+      background-color 0.35s,
+      opacity 0.35s,
+      translate 0.45s var(--spring, ease);
+    background: var(--paper-ink);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+    border-radius: 1rem;
+    outline: none;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: grid;
+    position: relative;
+  }
+
+  :where(.home) .fd-card.is-2 {
+    --tone: var(--dark-accent);
+    --tone-soft: color-mix(in srgb, var(--dark-accent) 10.2%, transparent);
+  }
+
+  :where(.home) .fd-card.is-3 {
+    --tone: var(--dark-turq);
+    --tone-soft: color-mix(in srgb, var(--dark-turq) 10.2%, transparent);
+  }
+
+  :where(.home) .fd-card p {
+    margin: 0;
+  }
+
+  :where(.home) .fd-card-head {
+    align-items: center;
+    gap: 0.6rem;
+    display: flex;
+  }
+
+  :where(.home) .fd-card-head b {
+    block-size: 1.6rem;
+    inline-size: 1.6rem;
+    font: 600 0.8125rem / 1 var(--latin);
+    background: color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.45rem;
+    place-items: center;
+    transition:
+      background-color 0.35s,
+      color 0.35s;
+    display: grid;
+  }
+
+  :where(.home) .fd-card-head strong {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  :where(.home) .fd-card-text {
+    color: var(--faint);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  :where(.home) .fd-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.home) .fd-line {
+    inline-size: var(--gap);
+    border-block-start: 1px dashed color-mix(in srgb, var(--dark-ivory) 22%, transparent);
+    transition: border-color 0.35s;
+    position: absolute;
+    inset-block-start: 50%;
+  }
+
+  :where(.home) .fd-card.is-1 .fd-line,
+  :where(.home) .fd-card.is-3 .fd-line {
+    inset-inline-end: calc(var(--gap) * -1 - 1px);
+  }
+
+  :where(.home) .fd-card.is-2 .fd-line,
+  :where(.home) .fd-card.is-4 .fd-line {
+    inset-inline-start: calc(var(--gap) * -1 - 1px);
+  }
+
+  :where(.home) .fd-hub:is([data-on='1'], [data-on='2'], [data-on='3'], [data-on='4']) .fd-card {
+    opacity: 0.7;
+  }
+
+  :where(.home)
+    .fd-hub:is([data-on='1'], [data-on='2'], [data-on='3'], [data-on='4'])
+    .fd-mark
+    rect {
+    opacity: 0.22;
+  }
+
+  :where(.home) .fd-hub[data-on='1'] :is(.fd-card.is-1, .fd-mark .b1),
+  :where(.home) .fd-hub[data-on='2'] :is(.fd-card.is-2, .fd-mark .b2) {
+    opacity: 1;
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .fd-card.is-1,
+  :where(.home) .fd-hub[data-on='2'] .fd-card.is-2 {
+    border-color: var(--tone);
+    background: linear-gradient(160deg, var(--tone-soft), var(--paper-ink) 70%);
+    translate: 0 -3px;
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-line,
+  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-line {
+    border-block-start-style: solid;
+    border-block-start-color: var(--tone);
+  }
+
+  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-card-head b,
+  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-card-head b {
+    background: var(--tone);
+    color: var(--paper-ink);
+  }
+
+  :where(.home) .fd-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .fd-hub[data-on] .fd-mark rect {
+      transform-box: fill-box;
+      transform-origin: 50%;
+    }
+
+    :where(.home) .fd-hub[data-on='1'] .fd-mark .b1,
+    :where(.home) .fd-hub[data-on='2'] .fd-mark .b2 {
+      animation: 2.6s ease-in-out infinite home-fd-breathe;
+      animation-play-state: var(--play, running);
+    }
+  }
+}

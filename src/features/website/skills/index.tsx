@@ -39,34 +39,34 @@ export function SkillsPage() {
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="how" tone="act" title={t('skills.howTitle')}>
-        <ol className="grid gap-8 md:grid-cols-3">
+        <ol className="ways">
           {WAYS.map(([name, text, example]) => (
             <li key={name}>
-              <h3 className="text-text text-lg font-semibold">{t(name)}</h3>
-              <p className="text-muted my-2 text-sm">{t(text)}</p>
+              <h3>{t(name)}</h3>
+              <p>{t(text)}</p>
               <Prompt text={t(example)} />
             </li>
           ))}
         </ol>
       </Block>
       <Block id="example" title={t('skills.anatomyTitle')} lead={t('skills.anatomy')}>
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="anatomy">
           <div>
-            <h3 className="text-text mb-2 text-lg font-semibold">{t('guideUi.youType')}</h3>
+            <h3>{t('guideUi.youType')}</h3>
             <Prompt text={listing.sample.ask} />
           </div>
           <div>
-            <h3 className="text-text mb-3 text-lg font-semibold">{t('guideUi.whatHappens')}</h3>
+            <h3>{t('guideUi.whatHappens')}</h3>
             <MarkedList kind="numbered" items={listing.sample.steps} />
           </div>
           <div>
-            <h3 className="text-text mb-2 text-lg font-semibold">{t('guideUi.youGet')}</h3>
+            <h3>{t('guideUi.youGet')}</h3>
             <MarkedList kind="ticks" items={listing.sample.result} />
           </div>
         </div>
       </Block>
-      <div className="bg-bg sticky top-16 z-10 py-4">
-        <label className="block">
+      <div className="finder" id="all">
+        <label>
           <span className="sr-only">{t('skills.search')}</span>
           <input
             type="search"
@@ -74,10 +74,9 @@ export function SkillsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('skills.search')}
             autoComplete="off"
-            className="border-input-border bg-surface text-text placeholder:text-faint min-h-14 w-full rounded-md border px-4"
           />
         </label>
-        <output className={found === 0 ? 'text-muted block pt-4' : 'sr-only'}>
+        <output className={found === 0 ? 'muted' : 'sr-only'}>
           {words.length === 0
             ? ''
             : found === 0
@@ -87,9 +86,10 @@ export function SkillsPage() {
       </div>
       {listing.groups.map(({ id, title, skills }) =>
         skills.every(({ name }) => hidden.has(name)) ? null : (
-          <Block key={id} id={`group-${id}`} title={title}>
+          <section key={id} id={`group-${id}`} className="block">
+            <h2>{title}</h2>
             <EntryCards locale={locale} items={skills} hidden={hidden} />
-          </Block>
+          </section>
         ),
       )}
     </GuideFrame>

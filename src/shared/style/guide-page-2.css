@@ -1,0 +1,320 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    :where(.doc) .journey li::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0.45em;
+      inset-inline-start: 0;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--ivory);
+    }
+
+    :where(.doc) .journey li::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(0.45em + 19px) 0;
+      inset-inline-start: 6px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    :where(.doc) .journey li:first-child::before,
+    :where(.doc) .journey li:last-child::before {
+      background: var(--ivory);
+    }
+
+    :where(.doc) .journey li:last-child::after {
+      display: none;
+    }
+
+    :where(.doc) .journey strong {
+      font-size: 1.1875rem;
+      font-weight: 560;
+    }
+
+    :where(.doc) .journey p {
+      max-width: 40rem;
+      color: var(--muted);
+    }
+
+    :where(.doc) .prompt {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 42rem;
+      margin-block: 0.625rem;
+      padding: 0.875rem 1.125rem;
+      color: var(--ivory);
+      text-align: start;
+    }
+
+    :where(.doc) .prompt bdi {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---- old docs/doc.css ---- */
+
+    :where(.doc) .crumbs {
+      display: flex;
+      gap: 1.25rem;
+      margin-block-end: 1rem;
+      color: var(--muted);
+      font-size: var(--small);
+    }
+
+    :where(.doc) .crumbs > * {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    :where(.doc) .doc-article {
+      min-width: 0;
+      max-width: 64rem;
+      padding-block: 1rem 2rem;
+    }
+
+    :where(.doc) .block {
+      padding-block: 2.5rem;
+      scroll-margin-top: var(--bar);
+    }
+
+    :where(.doc) .block + .block,
+    :where(.doc) .finder + .block {
+      border-block-start: 1px solid var(--line);
+    }
+
+    :where(.doc) .block > h2 {
+      margin-block-end: 1.25rem;
+      font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.375rem);
+    }
+
+    :where(.doc) .block h3 {
+      margin-block: 1.5rem 0.625rem;
+      font-size: 1.1875rem;
+    }
+
+    :where(.doc) .question h3,
+    :where(.doc) .anatomy h3,
+    :where(.doc) .ways h3,
+    :where(.doc) .recipes h3 {
+      margin-block-start: 0;
+    }
+
+    :where(.doc) .block-lead,
+    :where(.doc) .muted,
+    :where(.doc) .by-name {
+      color: var(--muted);
+    }
+
+    :where(.doc) .block-lead {
+      max-width: 42rem;
+      margin-block: -0.5rem 1.5rem;
+    }
+
+    :where(.doc) .big {
+      max-width: 42rem;
+      font-size: var(--lead);
+    }
+
+    :where(.doc) .by-name {
+      margin-block: 1.5rem 0.5rem;
+    }
+
+    :where(.doc) .numbered {
+      counter-reset: step;
+    }
+
+    :where(.doc) .numbered > li {
+      position: relative;
+      max-width: 44rem;
+      min-height: 2.25rem;
+      margin-block-end: 1rem;
+      padding-block-start: 0.2rem;
+      padding-inline-start: 3.25rem;
+      counter-increment: step;
+    }
+
+    :where(.doc) .numbered > li::before {
+      content: counter(step);
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      display: grid;
+      place-items: center;
+      width: 2.125rem;
+      height: 2.125rem;
+      border: 1px solid color-mix(in srgb, var(--ivory) 50%, transparent);
+      font-family: var(--latin);
+    }
+
+    :where(.doc) .ticks li,
+    :where(.doc) .crosses li,
+    .doc .plain li {
+      position: relative;
+      max-width: 44rem;
+      padding-block: 0.4rem;
+      padding-inline-start: 2rem;
+    }
+
+    :where(.doc) .ticks li::before,
+    :where(.doc) .crosses li::before,
+    .doc .plain li::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      background: currentColor;
+    }
+
+    :where(.doc) .ticks li::before {
+      inset-block-start: calc(0.4rem + 0.8em - 6px);
+      width: 16px;
+      height: 12px;
+      clip-path: var(--check);
+      color: var(--turq);
+    }
+
+    :where(.doc) .crosses li::before {
+      inset-block-start: calc(0.4rem + 0.8em);
+      width: 14px;
+      height: 2px;
+      background: var(--bad);
+    }
+
+    .doc .plain li::before {
+      inset-block-start: calc(0.4rem + 0.8em - 2px);
+      width: 5px;
+      height: 5px;
+    }
+
+    :where(.doc) .question + .question {
+      margin-block-start: 2rem;
+    }
+
+    :where(.doc) .explained p {
+      margin-block-start: 0.75rem;
+    }
+
+    :where(.doc) .explained p {
+      color: var(--muted);
+    }
+
+    :where(.doc) .explained li + li {
+      margin-block-start: 1.75rem;
+    }
+
+    :where(.doc) .explained h3 {
+      margin-block-start: 0;
+    }
+
+    :where(.doc) .rows > div {
+      display: grid;
+      gap: 0.25rem 2rem;
+      padding-block: 1rem;
+      border-block-start: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    :where(.doc) .rows dt {
+      font-weight: 560;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .rows dd {
+      color: var(--muted);
+    }
+
+    :where(.doc) .rows small,
+    :where(.doc) .timeline small {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+      margin-block-start: 0.5rem;
+      color: var(--faint);
+      font-size: 0.8125rem;
+    }
+
+    :where(.doc) .timeline small code {
+      max-width: 100%;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    .doc .tags {
+      margin: 0;
+    }
+
+    .doc .tags a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--ivory);
+    }
+
+    :where(.doc) .pair,
+    :where(.doc) .ways,
+    :where(.doc) .recipes,
+    :where(.doc) .anatomy {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 2rem;
+    }
+
+    :where(.doc) .pair p {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      font-size: var(--lead);
+    }
+
+    :where(.doc) .ways p:not(.prompt),
+    :where(.doc) .recipes p:not(.prompt) {
+      color: var(--muted);
+      font-size: var(--small);
+    }
+
+    :where(.doc) .recipes {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    }
+
+    :where(.doc) .recipes p:not(.prompt) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 0.75rem;
+    }
+
+    :where(.doc) .recipes a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ivory);
+      text-underline-offset: 4px;
+    }
+
+    :where(.doc) .timeline li {
+      padding-block: 1.25rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    :where(.doc) .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    :where(.doc) .timeline-head h3 {
+      margin: 0;
+    }
+
+    :where(.doc) .timeline-head span {
+      color: var(--ivory);
+      font-size: var(--small);
+    }
+  }
+}

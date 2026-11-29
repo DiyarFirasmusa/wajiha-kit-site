@@ -12,26 +12,17 @@ interface BlockProps {
   children?: ReactNode;
 }
 
-/** A section of a guide page: its title (with a link to itself), a lead, and what it holds. */
+/** A section of a guide page (.block, as on the live site): its title with a link to itself, a lead, and what it holds. */
 export function Block({ id, title, lead, tone, children }: BlockProps) {
   return (
-    <section
-      id={id}
-      data-tone={tone}
-      className="group/block border-border scroll-mt-24 py-10 [section+&]:border-t"
-    >
-      <h2 className="guide-h2 text-text mb-5 w-fit text-2xl">
+    <section id={id} className="block" data-tone={tone}>
+      <h2>
         {title}
-        <a
-          href={`#${id}`}
-          aria-hidden="true"
-          tabIndex={-1}
-          className="text-faint text-base no-underline opacity-0 transition-opacity group-hover/block:opacity-100"
-        >
+        <a className="heading-link" href={`#${id}`} aria-hidden="true" tabIndex={-1}>
           #
         </a>
       </h2>
-      {lead === undefined ? null : <p className="text-muted -mt-2 mb-6 max-w-prose">{lead}</p>}
+      {lead === undefined ? null : <p className="block-lead">{lead}</p>}
       {children}
     </section>
   );

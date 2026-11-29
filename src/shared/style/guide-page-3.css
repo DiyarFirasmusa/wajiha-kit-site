@@ -1,0 +1,316 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    :where(.doc) .timeline p {
+      max-width: 44rem;
+      color: var(--muted);
+    }
+
+    :where(.doc) .block pre {
+      max-width: 100%;
+      margin: 0;
+      padding: 1.25rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      line-height: 1.6;
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+    }
+
+    :where(.doc) .finder {
+      display: none;
+      padding-block: 1.5rem 0;
+    }
+
+    :where(.doc) .finder {
+      display: block;
+      position: sticky;
+      top: var(--bar);
+      z-index: 2;
+      background: var(--void);
+    }
+
+    :where(.doc) .finder input {
+      width: 100%;
+      min-height: 56px;
+      padding-inline: 1.125rem;
+      border: 1px solid color-mix(in srgb, var(--ivory) 40%, transparent);
+      border-radius: 0;
+      background: var(--raised);
+      color: var(--ivory);
+      font: inherit;
+    }
+
+    :where(.doc) .finder input::placeholder {
+      color: var(--faint);
+      opacity: 1;
+    }
+
+    :where(.doc) .finder p {
+      padding-block: 1rem;
+    }
+
+    :where(.doc) .source {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block-start: 1rem;
+      text-underline-offset: 6px;
+    }
+
+    :where(.doc) .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 2rem;
+    }
+
+    :where(.doc) .pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 2rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    :where(.doc) .pager a {
+      display: flex;
+      flex-direction: column;
+      min-height: 44px;
+      text-decoration: none;
+    }
+
+    :where(.doc) .pager span {
+      color: var(--faint);
+      font-size: 0.8125rem;
+    }
+
+    :where(.doc) .pager-next {
+      margin-inline-start: auto;
+      align-items: flex-end;
+    }
+
+    @media (width < 38.75rem) {
+      :where(.doc) .rows > div {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* The documentation. */
+
+    :where(.doc) .index li {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: 0 1.5rem;
+      align-items: baseline;
+      padding-block: 0.625rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    :where(.doc) .index li[hidden] {
+      display: none;
+    }
+
+    :where(.doc) .index a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ivory);
+      font-weight: 560;
+      text-underline-offset: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .index a.is-name {
+      font-family: var(--latin);
+    }
+
+    :where(.doc) .index p {
+      color: var(--muted);
+      font-size: var(--small);
+    }
+
+    :where(.doc) .quoted {
+      max-width: 46rem;
+      color: var(--muted);
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .breaks {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .script-about {
+      margin-block: 0.75rem;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-indent: 0;
+    }
+
+    :where(.doc) .source-doc {
+      min-width: 0;
+      color: var(--muted);
+      font-family: var(--latin);
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .source-doc :is(h3, h4, h5) {
+      margin-block: 1.75rem 0.625rem;
+      color: var(--ivory);
+      font-weight: 560;
+      line-height: 1.3;
+    }
+
+    :where(.doc) .source-doc h3 {
+      font-size: 1.375rem;
+    }
+
+    :where(.doc) .source-doc :is(p, ul, ol, blockquote) {
+      max-width: 50rem;
+      margin-block: 0.75rem;
+    }
+
+    :where(.doc) .source-doc :is(ul, ol) {
+      padding-inline-start: 1.375rem;
+    }
+
+    :where(.doc) .source-doc ul {
+      list-style: disc;
+    }
+
+    :where(.doc) .source-doc ol {
+      list-style: decimal;
+    }
+
+    :where(.doc) .source-doc li {
+      padding-block: 0.15rem;
+    }
+
+    :where(.doc) .source-doc :not(pre) > code {
+      color: var(--ivory);
+      font-size: 0.8125em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .source-doc strong {
+      color: var(--ivory);
+      font-weight: 560;
+    }
+
+    :where(.doc) .source-doc pre,
+    :where(.doc) .fold pre {
+      max-width: 100%;
+      margin-block: 1rem;
+      padding: 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      white-space: pre;
+    }
+
+    :where(.doc) .source-doc .wide {
+      max-width: 100%;
+      margin-block: 1rem;
+      overflow-x: auto;
+    }
+
+    :where(.doc) .source-doc table {
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    :where(.doc) .source-doc :is(th, td) {
+      min-width: 8rem;
+      padding: 0.5rem 0.75rem;
+      border-block-end: 1px solid var(--line);
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      vertical-align: top;
+    }
+
+    :where(.doc) .source-doc th {
+      font-weight: 560;
+      background: color-mix(in srgb, var(--kc) 12%, transparent);
+      color: var(--ivory);
+    }
+
+    @media (width < 37.5rem) {
+      :where(.doc) .index li {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* A path can be longer than a phone is wide. */
+
+    .doc .tags li {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .doc .tags code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* The documentation stands beside the object it is about. */
+
+    .doc {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      align-items: start;
+      --kc: var(--k-page);
+      isolation: isolate;
+      --k-rule: var(--ivory);
+      --k-skill: var(--accent);
+      --k-agent: var(--turq);
+      --k-hook: var(--ivory);
+      --k-page: var(--turq);
+      --accent-text: var(--accent);
+      --turq-text: var(--turq);
+      --measure: 68ch;
+      --row-name: 13rem;
+      --code-ground: color-mix(in srgb, var(--paper-ink) 50%, var(--board-ink));
+      --code-ink: color-mix(in srgb, var(--dark-ivory) 75%, var(--dark-muted));
+    }
+
+    .doc .column {
+      padding-block-start: calc(var(--bar) + 1.5rem);
+      min-width: 0;
+      padding-inline: clamp(1.25rem, 4vw, 4rem);
+    }
+
+    :where(.doc) .doc-head h1.is-name {
+      font-family: var(--latin);
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .doc-head .crumbs {
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+      display: none;
+    }
+
+    :where(.doc) .doc-summary {
+      max-width: 36rem;
+      margin-block: 1rem;
+      font-size: var(--lead);
+    }
+
+    /* The documentation: the tree, the words, and the thing itself. */
+
+    .doc .big {
+      font-size: 1.0625rem;
+    }
+  }
+}

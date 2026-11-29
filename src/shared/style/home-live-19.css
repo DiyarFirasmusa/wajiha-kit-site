@@ -1,0 +1,264 @@
+/* The live home page's rules, part 19 of 27: see home.css. */
+@layer components {
+  :where(.home) .wj-state.is-failed {
+    color: color-mix(in srgb, var(--dark-accent) 82%, var(--paper));
+  }
+
+  :where(.home) .wj-state.is-failed i {
+    background: color-mix(in srgb, var(--dark-faint) 5%, var(--dark-accent));
+    animation: none;
+  }
+
+  :where(.home) .chat:has(.wj-state.is-failed) .wj-line {
+    background: color-mix(in srgb, var(--dark-faint) 5%, var(--dark-accent));
+  }
+
+  :where(.home) .wj-changes em {
+    font-size: 0.6875rem;
+    font-style: normal;
+  }
+
+  :where(.home) .wj-add {
+    color: var(--dark-turq);
+  }
+
+  :where(.home) .wj-del {
+    color: color-mix(in srgb, var(--dark-accent) 82%, var(--paper));
+  }
+
+  :where(.home) .wj-clock {
+    color: var(--faint, color-mix(in srgb, var(--paper-ink) 54%, var(--paper-sunk)));
+    font: 500 0.75rem / 1 var(--code, monospace);
+    gap: 0.5rem;
+    margin-inline-start: auto;
+    display: none;
+  }
+
+  :where(.home) .wj-clock b {
+    color: var(--ivory, var(--dark-ivory));
+    font-weight: 600;
+  }
+
+  :where(.home) .wj-clock i {
+    font-style: normal;
+  }
+
+  :where(.home) .chat.is-working .wj-clock {
+    display: inline-flex;
+  }
+
+  :where(.home) .chat.is-working .wj-clock + .wj-state {
+    margin-inline-start: 0;
+  }
+
+  :where(.home) .wj-changes {
+    z-index: 6;
+    position: relative;
+  }
+
+  :where(.home) .wj-changes .has-peek {
+    cursor: default;
+    position: relative;
+  }
+
+  :where(.home) .wj-peek {
+    z-index: 5;
+    min-inline-size: 22rem;
+    color: var(--faint, color-mix(in srgb, var(--paper-ink) 33%, var(--paper-sunk)));
+    font: 500 0.6875rem / 1.6 var(--code, monospace);
+    text-align: start;
+    white-space: pre;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--board-ink);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+    border-radius: 0.625rem;
+    gap: 0.125rem;
+    padding: 0.625rem 0.75rem;
+    transition:
+      opacity 0.2s,
+      translate 0.25s;
+    display: grid;
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-start: 0;
+    translate: 0 -0.25rem;
+    box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--board-main) 90.2%, transparent);
+  }
+
+  :where(.home) .wj-peek .is-add {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .wj-peek .is-del {
+    color: color-mix(in srgb, var(--dark-accent) 82%, var(--paper));
+  }
+
+  :where(.home) .wj-changes .has-peek:hover .wj-peek {
+    opacity: 1;
+    translate: 0;
+  }
+
+  :where(.home) .wj-changes .has-peek:hover {
+    border-color: color-mix(in srgb, var(--dark-ivory) 32.2%, transparent);
+  }
+
+  :where(.home) .show-words {
+    align-self: start;
+  }
+
+  :where(.home) .show-gets.is-rich li {
+    cursor: default;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  :where(.home) .show-gets.is-rich li > .gm {
+    grid-column: 1/-1;
+    margin-block-start: 0.65rem;
+  }
+
+  :where(.home) .show-gets.is-rich li:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :where(.home)
+    .show-gets.is-rich:is([data-on='1'], [data-on='2'], [data-on='3'], [data-on='4'])
+    li {
+    opacity: 0.6;
+    transition:
+      opacity 0.35s,
+      border-color 0.35s,
+      background-color 0.35s,
+      translate 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+  }
+
+  :where(.home) .show-gets.is-rich[data-on='1'] li[data-n='1'],
+  :where(.home) .show-gets.is-rich[data-on='2'] li[data-n='2'] {
+    opacity: 1;
+    background: color-mix(in srgb, var(--dark-ivory) 5.1%, transparent);
+    border-color: color-mix(in srgb, var(--dark-ivory) 32.2%, transparent);
+    translate: 0 -2px;
+  }
+
+  :where(.home) .gm {
+    min-block-size: 3.25rem;
+    color: var(--muted);
+    background: var(--board-main);
+    border-radius: 0.55rem;
+    align-items: center;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    display: flex;
+  }
+
+  :where(.home) .show-gets .gm span,
+  :where(.home) .show-gets .gm b,
+  :where(.home) .show-gets .gm small {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  :where(.home) .show-gets .gm i {
+    background: 0 0;
+    border-radius: 0;
+    grid-row: auto;
+    block-size: auto;
+    inline-size: auto;
+    font-style: normal;
+    display: block;
+  }
+
+  :where(.home) .gm-phone {
+    border: 2px solid color-mix(in srgb, var(--dark-ivory) 25.1%, transparent);
+    border-radius: 0.45rem;
+    gap: 0.2rem;
+    inline-size: 2.4rem;
+    padding: 0.3rem;
+    display: grid;
+    position: relative;
+  }
+
+  :where(.home) .show-gets .gm-phone i {
+    background: color-mix(in srgb, var(--dark-ivory) 20%, transparent);
+    border-radius: 0.1rem;
+    block-size: 0.18rem;
+  }
+
+  :where(.home) .show-gets .gm-phone .gm-hero {
+    background: color-mix(in srgb, var(--dark-accent) 54.9%, transparent);
+    block-size: 0.55rem;
+  }
+
+  :where(.home) .show-gets .gm-phone .s {
+    inline-size: 60%;
+  }
+
+  :where(.home) .gm-load {
+    background: color-mix(in srgb, var(--dark-ivory) 10.2%, transparent);
+    border-radius: 0.1rem;
+    block-size: 0.15rem;
+    position: absolute;
+    inset-block-end: -0.55rem;
+    inset-inline: 0.3rem;
+    overflow: hidden;
+  }
+
+  :where(.home) .show-gets .gm-load i {
+    transform-origin: 0;
+    background: var(--dark-turq);
+    block-size: 100%;
+  }
+
+  :where(.home) .gm-serp {
+    gap: 0.05rem;
+    display: grid;
+  }
+
+  :where(.home) .show-gets .gm-serp small {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    font-family: var(--code);
+    font-size: 0.65rem;
+  }
+
+  :where(.home) .show-gets .gm-serp b {
+    color: color-mix(in srgb, var(--paper) 27%, var(--k-agent));
+    font-size: 0.75rem;
+  }
+
+  :where(.home) .gm-link {
+    background: color-mix(in srgb, var(--dark-muted) 11%, var(--console-strip));
+    border-radius: 0.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem;
+    display: flex;
+  }
+
+  :where(.home) .show-gets .gm-img {
+    background: linear-gradient(135deg, var(--dark-accent), var(--dark-turq));
+    border-radius: 0.3rem;
+    block-size: 1.6rem;
+    inline-size: 2.2rem;
+  }
+
+  :where(.home) .gm-link > span {
+    display: grid;
+  }
+
+  :where(.home) .show-gets .gm-link b {
+    color: var(--dark-ivory);
+  }
+
+  :where(.home) .show-gets .gm-link small {
+    color: var(--faint);
+    font-family: var(--code);
+  }
+
+  :where(.home) .gm-lang {
+    align-items: center;
+    gap: 0.3rem;
+    display: flex;
+  }
+}

@@ -1,15 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { BUILD_FILES, LOCAL_URL, WEEK_BARS } from '../home-data';
-import { MiniDashboard } from './mini-dashboard';
-
-type ChatVisualProps =
-  | { show: 'plan' | 'todo' | 'build' }
-  | { show: 'ready'; title: string; text: string; label: string };
-
-const card = 'rounded-md border border-border bg-surface-sunken p-3.5 text-sm';
-const head = 'mb-3 flex items-center gap-2 font-semibold text-text';
-const node =
-  'home-pop rounded-sm border border-border bg-surface px-2.5 py-1 text-center text-xs text-text';
+import { BUILD_FILES, LOCAL_URL } from '../home-data';
 
 const PLAN_PAGES = ['home.visualOrders', 'home.visualCustomers', 'home.visualProducts'] as const;
 const PLAN_CHIPS = [
@@ -24,137 +14,156 @@ const TASKS = [
   'home.visualTask4',
 ] as const;
 const COUNTS = ['home.visualFiles', 'home.visualTests', 'home.visualErrors'] as const;
+const KPIS = [
+  { label: 'home.kpiOrdersToday', value: '128', trend: '+12%' },
+  { label: 'home.kpiPreparing', value: '14', trend: '−3' },
+  { label: 'home.kpiDelivered', value: '96%', trend: '+2%' },
+] as const;
+const WEEK = [
+  'home.daySat',
+  'home.daySun',
+  'home.dayMon',
+  'home.dayTue',
+  'home.dayWed',
+  'home.dayThu',
+  'home.dayFri',
+] as const;
+const ROWS = [
+  { who: 'home.personSara', what: 'home.items3', state: 'home.stateDelivered', tone: 'is-ok' },
+  { who: 'home.personAli', what: 'home.items1', state: 'home.statePreparing', tone: 'is-wait' },
+  { who: 'home.personNoor', what: 'home.items5', state: 'home.stateDelivered', tone: 'is-ok' },
+] as const;
 
-/** A card Claude draws inside the chat, like the visuals of the Claude app: the plan, the tasks, the build, the result. */
-export function ChatVisual(props: ChatVisualProps) {
+/** A card Claude draws inside the chat (the live site's ce-visual): the plan, the tasks, the build. */
+export function ChatVisual({
+  show,
+  className,
+}: {
+  show: 'plan' | 'todo' | 'build';
+  className: string;
+}) {
   const { t } = useTranslation();
-
-  if (props.show === 'plan') {
+  if (show === 'plan') {
     return (
-      <div className={card}>
-        <p className={head}>
-          <span className="text-amber" aria-hidden="true">
-            ✻
-          </span>
-          {t('home.visualPlan')}
-          <span className="rounded-pill border-border text-faint ms-auto border px-2 text-xs font-normal">
-            {t('home.visualDrawn')}
-          </span>
+      <div className={`ce ce-visual is-plan ${className}`} data-ev="visual">
+        <p className="cv-head">
+          <i aria-hidden="true">✻</i> {t('home.visualPlan')} <span>{t('home.visualDrawn')}</span>
         </p>
-        <div className="flex flex-col items-center">
-          <span className={`${node} border-accent`}>{t('home.visualSignIn')}</span>
-          <svg
-            className="h-6 w-full"
-            viewBox="0 0 300 40"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              className="stroke-border fill-none"
-              strokeWidth="2"
-              d="M150 0 V14 M150 14 H50 V40 M150 14 V40 M150 14 H250 V40"
-            />
+        <div className="cv-map" aria-hidden="true">
+          <span className="cv-node is-root">{t('home.visualSignIn')}</span>
+          <svg className="cv-links" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <path d="M150 0 V14 M150 14 H50 V40 M150 14 V40 M150 14 H250 V40" />
           </svg>
-          <span className="home-stagger grid w-full grid-cols-3 gap-2">
+          <span className="cv-row">
             {PLAN_PAGES.map((key) => (
-              <span key={key} className={node}>
+              <span key={key} className="cv-node">
                 {t(key)}
               </span>
             ))}
           </span>
         </div>
-        <p className="home-stagger mt-3 flex flex-wrap gap-1.5">
+        <p className="cv-chips">
           {PLAN_CHIPS.map((key) => (
-            <span
-              key={key}
-              className="home-pop rounded-pill bg-accent-soft text-text px-2.5 py-0.5 text-xs"
-            >
-              {t(key)}
-            </span>
+            <span key={key}>{t(key)}</span>
           ))}
         </p>
       </div>
     );
   }
-
-  if (props.show === 'todo') {
+  if (show === 'todo') {
     return (
-      <div className={card}>
-        <p className={head}>
-          <span className="text-amber" aria-hidden="true">
-            ✻
-          </span>
-          {t('home.visualTodo')}
+      <div className={`ce ce-visual is-todo ${className}`} data-ev="visual">
+        <p className="cv-head">
+          <i aria-hidden="true">✻</i> {t('home.visualTodo')} <b className="cv-count" dir="ltr" />
         </p>
-        <ul className="home-stagger flex flex-col gap-1.5">
+        <ul className="cv-tasks">
           {TASKS.map((key) => (
-            <li key={key} className="home-pop text-muted flex items-center gap-2">
-              <i className="border-accent size-3.5 rounded-xs border" aria-hidden="true" />
+            <li key={key}>
+              <i aria-hidden="true" />
               {t(key)}
             </li>
           ))}
         </ul>
       </div>
     );
-  }
-
-  if (props.show === 'build') {
-    return (
-      <div className={card}>
-        <p className={head}>
-          <span className="console-beat text-amber" aria-hidden="true">
-            ✻
-          </span>
-          {t('home.visualBuild')}
-        </p>
-        <span
-          className="rounded-pill bg-surface mb-3 block h-1.5 overflow-hidden"
-          aria-hidden="true"
-        >
-          <i className="home-fill bg-accent block h-full" />
-        </span>
-        <ul className="home-stagger text-muted flex flex-col gap-1 font-mono text-xs" dir="ltr">
-          {BUILD_FILES.map((file) => (
-            <li key={file} className="home-pop flex gap-2">
-              <span className="text-accent">✓</span>
-              {file}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 flex flex-wrap gap-1.5">
-          {COUNTS.map((key) => (
-            <span
-              key={key}
-              className="rounded-pill border-border text-text border px-2.5 py-0.5 text-xs"
-            >
-              {t(key)}
-            </span>
-          ))}
-        </p>
-      </div>
-    );
-  }
-
-  if (props.show !== 'ready') {
-    return null;
   }
   return (
-    <div className={card}>
-      <p className={head}>
-        <span className="text-amber" aria-hidden="true">
+    <div className={`ce ce-visual is-build ${className}`} data-ev="visual">
+      <p className="cv-head">
+        <i className="is-busy" aria-hidden="true">
           ✻
-        </span>
-        {props.title}
-        <span
-          className="bg-surface text-accent ms-auto rounded-sm px-2 font-mono text-xs font-normal"
-          dir="ltr"
-        >
+        </i>{' '}
+        {t('home.visualBuild')} <b className="cv-percent" dir="ltr" />
+      </p>
+      <span className="cv-bar" aria-hidden="true">
+        <i />
+      </span>
+      <ul className="cv-files" dir="ltr">
+        {BUILD_FILES.map((file) => (
+          <li key={file}>
+            <i aria-hidden="true">✓</i>
+            {file}
+          </li>
+        ))}
+      </ul>
+      <p className="cv-counts">
+        {COUNTS.map((key) => (
+          <span key={key}>{t(key)}</span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+/** The last card of the run: the finished dashboard and the check report (the live site's ce-ready). */
+export function ChatReady({
+  title,
+  text,
+  className,
+}: {
+  title: string;
+  text: string;
+  className: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className={`ce ce-ready is-rich ${className}`} data-ev="ready">
+      <p className="cv-head">
+        <i aria-hidden="true">✻</i> {title}{' '}
+        <span className="ce-open" dir="ltr">
           {LOCAL_URL}
         </span>
       </p>
-      <MiniDashboard bars={WEEK_BARS} />
-      <p className="text-muted mt-3 text-xs">
-        <span className="text-accent">✓</span> {props.label} · <small>{props.text}</small>
+      <div className="cv-dash" aria-hidden="true">
+        <div className="cv-kpis">
+          {KPIS.map(({ label, value, trend }) => (
+            <span key={label}>
+              <small>{t(label)}</small>
+              <b dir="ltr">{value}</b>
+              <em dir="ltr">{trend}</em>
+            </span>
+          ))}
+        </div>
+        <div className="cv-chart">
+          {WEEK.map((day) => (
+            <span key={day}>
+              <i />
+              <small>{t(day)}</small>
+            </span>
+          ))}
+        </div>
+        <ul className="cv-table">
+          {ROWS.map(({ who, what, state, tone }) => (
+            <li key={who}>
+              <span>{t(who)}</span>
+              <span>{t(what)}</span>
+              <b className={tone}>{t(state)}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="cv-report">
+        <i aria-hidden="true">✓</i> {t('home.visualReport')} · <small>{text}</small>
       </p>
     </div>
   );

@@ -1,0 +1,323 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    .doc .doc-article .card-say q::before {
+      content: '\203A\00a0';
+      color: var(--accent-text);
+    }
+
+    /* The skills page: the three ways and the close-up read top to bottom, not in narrow columns. */
+
+    .doc .doc-article :is(.ways, .anatomy) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-block-end: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .doc .doc-article :is(.ways, .anatomy) > :is(li, div) {
+      padding-block: 1.25rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    .doc .doc-article :is(.ways, .anatomy) h3 {
+      margin: 0 0 0.625rem;
+      font-size: 1.0625rem;
+    }
+
+    .doc .doc-article .ways p:not(.prompt) {
+      max-width: var(--measure);
+      margin: 0 0 0.75rem;
+      font-size: var(--small);
+    }
+
+    .doc .doc-article :is(.ways, .anatomy) .prompt {
+      margin: 0;
+    }
+
+    /* ---- The search over the skills ---- */
+
+    .doc .finder input {
+      min-height: 3rem;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: var(--void);
+      font-size: 1rem;
+    }
+
+    .doc .finder input:focus-visible {
+      border-color: var(--turq);
+      outline: 2px solid color-mix(in srgb, var(--turq) 40%, transparent);
+      outline-offset: 1px;
+    }
+
+    /* ---- The hub: where to start as a path of steps you take, and the four kinds laid out as the mark ---- */
+
+    .doc .hub-path {
+      counter-reset: path;
+    }
+
+    .doc .hub-path > li {
+      display: grid;
+      grid-template-columns: 1.875rem minmax(0, 11rem) minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      align-items: baseline;
+      padding-block: 0.875rem;
+      border-block-start: 1px solid var(--line);
+      counter-increment: path;
+    }
+
+    .doc .hub-path > li::before {
+      content: counter(path);
+      display: grid;
+      place-items: center;
+      align-self: start;
+      width: 1.875rem;
+      height: 1.875rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+      border-radius: 0.4rem;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent-text);
+      font: 600 0.875rem/1 var(--latin);
+    }
+
+    .doc .hub-path p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--small);
+      line-height: 1.65;
+    }
+
+    @media (width < 37.5rem) {
+      .doc .hub-path > li {
+        grid-template-columns: 1.875rem minmax(0, 1fr);
+      }
+
+      .doc .hub-path p {
+        grid-column: 2;
+      }
+    }
+
+    .doc .hub-kinds {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-areas:
+        'rule rule'
+        'skill agent'
+        'hook agent';
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      /* The board keeps the logo's left-to-right shape in both languages; the words inside follow the page. */
+      direction: ltr;
+    }
+
+    .doc .hub-kinds > li {
+      min-width: 0;
+    }
+
+    [dir='rtl'] .doc .hub-kinds > li {
+      direction: rtl;
+    }
+
+    .doc .hub-kinds [data-kind='rule'] {
+      grid-area: rule;
+      --kind: color-mix(in srgb, var(--ivory) 55%, transparent);
+    }
+
+    .doc .hub-kinds [data-kind='skill'] {
+      grid-area: skill;
+      --kind: var(--accent);
+    }
+
+    .doc .hub-kinds [data-kind='agent'] {
+      grid-area: agent;
+      --kind: var(--turq);
+    }
+
+    .doc .hub-kinds [data-kind='hook'] {
+      grid-area: hook;
+      --kind: color-mix(in srgb, var(--ivory) 55%, transparent);
+    }
+
+    .doc .hub-kinds a {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      height: 100%;
+      padding: 1rem 1.25rem 1.25rem;
+      border: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+      border-block-start: 2px solid var(--kind);
+      border-radius: 0.8rem;
+      background: color-mix(in srgb, var(--kind) 5%, var(--surface));
+      color: var(--muted);
+      text-decoration: none;
+      transition:
+        border-color 0.2s,
+        background-color 0.2s;
+    }
+
+    .doc .hub-kinds a:hover {
+      border-color: color-mix(in srgb, var(--turq) 60%, transparent);
+      border-block-start-color: var(--kind);
+    }
+
+    .doc .hub-kinds a:focus-visible {
+      outline: 2px solid var(--turq);
+      outline-offset: 2px;
+    }
+
+    .doc .hub-kind-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 0.35rem;
+    }
+
+    .doc .hub-kinds b {
+      color: var(--ivory);
+      font: 600 1.5rem/1 var(--latin);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc .hub-kinds strong {
+      color: var(--ivory);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: color 0.2s;
+    }
+
+    .doc .hub-kinds a:hover strong {
+      color: var(--turq-text);
+    }
+
+    .doc .hub-kind-about {
+      max-width: var(--measure);
+      font-size: var(--small);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    :root[data-theme='light'] .doc .hub-kinds a {
+      border-color: color-mix(in srgb, var(--paper-ink) 14%, transparent);
+      border-block-start-color: var(--kind);
+      background: color-mix(in srgb, var(--kind) 8%, var(--surface));
+    }
+
+    @media (width < 37.5rem) {
+      .doc .hub-kinds {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'rule' 'skill' 'agent' 'hook';
+      }
+    }
+
+    /* ---- The changelog: the latest version open, the earlier ones folded ---- */
+
+    .doc .version h3 {
+      margin: 0 0 0.5rem;
+    }
+
+    .doc :is(.version h3, .fold > summary) > code:only-child {
+      margin: 0;
+      color: var(--ivory);
+      font: 600 1rem/1.4 var(--code);
+    }
+
+    .doc .version .source-doc > :first-child {
+      margin-block-start: 0;
+    }
+
+    /* ---- A safety check page: each script is a small part of its own ---- */
+
+    .doc .script + .script {
+      margin-block-start: 2.5rem;
+    }
+
+    .doc .script h3 {
+      margin: 0;
+    }
+
+    .doc .script h3 code {
+      padding: 0;
+      background: none;
+      font: 600 1.0625rem/1.4 var(--code);
+    }
+
+    .doc .script .glance {
+      margin-block-start: 0.75rem;
+      padding-block-end: 0.75rem;
+    }
+
+    /* What each moment of a session can do is what you get: turquoise, deep enough to read. */
+
+    .doc .timeline-head span {
+      color: var(--turq-text);
+      font-size: 0.8125rem;
+    }
+
+    /* ---- The end of every page: the note bar; both links are at least 44px to press ---- */
+
+    .doc .pager a,
+    .doc .pager .pager-next {
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    /* ---- On this page, and the mini version under 1280px ---- */
+
+    .doc .toc a[aria-current] {
+      color: var(--ivory);
+    }
+
+    .doc .toc-mini {
+      border-block: 1px solid var(--line);
+    }
+
+    .doc .toc-mini > summary {
+      font-size: var(--small);
+    }
+
+    /* ---- Try the safety check yourself: commands you press, and the answer in one quiet window ---- */
+
+    .doc .gate-commands {
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc .gate-commands button {
+      min-height: 2.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: none;
+      color: var(--ivory);
+      font: 500 0.875rem/1.4 var(--code);
+      cursor: pointer;
+      transition:
+        border-color 0.2s,
+        background-color 0.2s;
+    }
+
+    .doc .gate-commands button:hover {
+      border-color: var(--accent);
+    }
+
+    .doc .gate-commands button[aria-pressed='true'] {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--ivory);
+    }
+
+    .doc .gate-commands button:focus-visible {
+      outline: 2px solid var(--turq);
+      outline-offset: 2px;
+    }
+  }
+}

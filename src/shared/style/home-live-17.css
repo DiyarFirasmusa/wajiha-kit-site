@@ -1,0 +1,330 @@
+/* The live home page's rules, part 17 of 27: see home.css. */
+@layer components {
+  @media (min-width: 1180px) {
+    :where(.home) .float-card {
+      z-index: 3;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      inline-size: 14rem;
+      color: var(--ivory);
+      text-align: start;
+      background: color-mix(in srgb, var(--paper-ink) 92.2%, transparent);
+      border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+      border-radius: 1rem;
+      gap: 0.55rem;
+      padding: 0.85rem 0.95rem;
+      display: grid;
+      position: absolute;
+      box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--board-main) 90.2%, transparent);
+    }
+
+    :where(.home) .float-card.is-a {
+      border-color: color-mix(in srgb, var(--dark-turq) 45.1%, transparent);
+      inset-block-start: 3rem;
+      inset-inline-start: -10.5rem;
+    }
+
+    :where(.home) .float-card.is-b {
+      border-color: color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
+      inset-block-end: 3rem;
+      inset-inline-end: -10.5rem;
+    }
+
+    :where(.home) .float-card p,
+    :where(.home) .float-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    :where(.home) .fc-head {
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+    }
+
+    :where(.home) .fc-head i {
+      color: var(--dark-turq);
+      block-size: 1.3rem;
+      inline-size: 1.3rem;
+      font: normal 600 0.75rem var(--latin);
+      background: color-mix(in srgb, var(--dark-turq) 20%, transparent);
+      border-radius: 0.4rem;
+      place-items: center;
+      display: grid;
+    }
+
+    :where(.home) .is-b .fc-head i {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--dark-accent) 20%, transparent);
+    }
+
+    :where(.home) .float-card li {
+      color: var(--muted);
+      background: color-mix(in srgb, var(--dark-turq) 7.1%, transparent);
+      border-radius: 0.45rem;
+      justify-content: space-between;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.8125rem;
+      display: flex;
+    }
+
+    :where(.home) .float-card li + li {
+      margin-block-start: 0.3rem;
+    }
+
+    :where(.home) .float-card li b {
+      color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    }
+
+    :where(.home) .float-card code {
+      color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+      font: 0.6875rem var(--code);
+      overflow-wrap: anywhere;
+      background: var(--board-main);
+      border-radius: 0.45rem;
+      padding: 0.4rem 0.5rem;
+    }
+
+    :where(.home) .fc-note {
+      color: var(--faint);
+      font-size: 0.75rem;
+    }
+  }
+
+  :where(.home) [data-aim] {
+    position: relative;
+  }
+
+  :where(.home) .aim {
+    z-index: 6;
+    inset-block-start: 0;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--board-main) 60%, transparent));
+    block-size: 2.1rem;
+    inline-size: 2.1rem;
+    transition:
+      transform 0.75s cubic-bezier(0.3, 0.8, 0.25, 1),
+      opacity 0.4s;
+    position: absolute;
+    inset-inline-start: 0;
+  }
+
+  :where(.home) .aim.is-on {
+    opacity: 1;
+  }
+
+  :where(.home) .aim svg {
+    transform-origin: 20% 15%;
+    block-size: 100%;
+    inline-size: 100%;
+    display: block;
+  }
+
+  :where(.home) .aim:after {
+    content: '';
+    inset-block-start: -0.35rem;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    border-radius: 50%;
+    block-size: 1.5rem;
+    inline-size: 1.5rem;
+    position: absolute;
+    inset-inline-start: -0.4rem;
+  }
+
+  :where(.home) .aim.is-press svg {
+    animation: 0.35s home-aim-dip;
+  }
+
+  :where(.home) .aim.is-press:after {
+    animation: 0.6s ease-out home-aim-ring;
+  }
+
+  @media (min-width: 1180px) {
+    :where(.home) .show-picture .float-card.is-a {
+      inset-block-start: 38%;
+      inset-inline-start: -5rem;
+    }
+
+    :where(.home) .show-picture .float-card.is-b {
+      inset-block: -2.25rem auto;
+      inset-inline-end: -1.5rem;
+    }
+
+    :where(.home) .start-stage .float-card.is-a {
+      inset-block: auto 5rem;
+      inset-inline-start: -6rem;
+    }
+
+    :where(.home) .start-stage .float-card.is-b {
+      inset-block: -2rem auto;
+      inset-inline: -3rem auto;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    @media (prefers-reduced-motion: no-preference) {
+      :where(.home) .show[data-alive] .show-picture .float-card {
+        animation:
+          home-fc-slide-a 0.9s var(--glide, ease) both,
+          home-fc-sway 7s ease-in-out 0.9s infinite;
+        animation-play-state: var(--play, running);
+      }
+
+      :where(.home) .show[data-alive] .show-picture .float-card.is-b {
+        animation-name: home-fc-slide-b, home-fc-sway;
+        animation-delay: 0.3s, 1.2s;
+      }
+
+      [dir='ltr'] :where(.home) .show[data-alive] .show-picture .float-card {
+        animation-name: home-fc-slide-b, home-fc-sway;
+      }
+
+      [dir='ltr'] :where(.home) .show[data-alive] .show-picture .float-card.is-b {
+        animation-name: home-fc-slide-a, home-fc-sway;
+      }
+
+      :where(.home) .start-split[data-alive] .float-card {
+        animation: 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both home-fc-pop;
+      }
+
+      :where(.home) .start-split[data-alive] .float-card.is-a {
+        animation-delay: 0.2s;
+        rotate: -3deg;
+      }
+
+      :where(.home) .start-split[data-alive] .float-card.is-b {
+        animation-delay: 0.5s;
+        rotate: 2.5deg;
+      }
+
+      :where(.home) .start-split[data-alive] .is-tools li b {
+        animation: 3.6s infinite home-fc-tick;
+        animation-play-state: var(--play, running);
+      }
+
+      :where(.home) .start-split[data-alive] .is-tools li:nth-child(2) b {
+        animation-delay: 0.6s;
+      }
+
+      :where(.home) .start-split[data-alive] .is-tools li:nth-child(3) b {
+        animation-delay: 1.2s;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) [data-scroll='zoom'] {
+      transform: perspective(1200px) translateY(calc((1 - var(--p, 1)) * 3rem))
+        scale(calc(0.86 + var(--p, 1) * 0.14));
+    }
+  }
+
+  :where(.home) .vs-side,
+  :where(.home) .fd-core {
+    position: relative;
+  }
+
+  @media (min-width: 1180px) {
+    :where(.home) .vs-side .float-card.is-alone {
+      border-color: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 50.2%,
+        transparent
+      );
+      inline-size: 12.5rem;
+      inset-block: 9.5rem auto;
+      inset-inline-start: -2rem;
+    }
+
+    :where(.home) .vs-side .float-card.is-kit {
+      border-color: color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
+      inline-size: 12.5rem;
+      inset-block: 13rem auto;
+      inset-inline-end: -2rem;
+    }
+
+    :where(.home) .float-card .is-none {
+      color: var(--bad);
+      font-weight: 500;
+    }
+
+    :where(.home) .is-alone .fc-head i {
+      color: var(--bad);
+      background: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 20%,
+        transparent
+      );
+    }
+
+    :where(.home) .fd-core .float-card.is-next {
+      border-color: color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
+      margin-inline-start: -7rem;
+      inset-block: calc(100% + 1.5rem) auto;
+      inset-inline-start: 50%;
+    }
+  }
+
+  @media (min-width: 1180px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.home) .float-card,
+    :where(.home) .hero-proof {
+      --depth: -0.018;
+      transform: translate(
+        calc((var(--px, 50vw) - 50vw) * var(--depth)),
+        calc((var(--py, 50vh) - 50vh) * var(--depth))
+      );
+      transition:
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s,
+        box-shadow 0.3s,
+        scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    :where(.home) .float-card.is-b,
+    :where(.home) .hero-proof.is-tree,
+    :where(.home) .float-card.is-kit {
+      --depth: 0.022;
+    }
+
+    :where(.home) .float-card:hover,
+    :where(.home) .hero-proof:hover {
+      border-color: var(--accent);
+      z-index: 8;
+      scale: 1.06;
+      box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
+    }
+
+    :where(.home) .float-card li,
+    :where(.home) .hero-proof li {
+      transition:
+        background-color 0.25s,
+        translate 0.3s;
+    }
+
+    :where(.home) :is(.float-card, .hero-proof):hover li:first-child {
+      transition-delay: 0s;
+    }
+
+    :where(.home) :is(.float-card, .hero-proof):hover li:nth-child(2) {
+      transition-delay: 80ms;
+    }
+
+    :where(.home) :is(.float-card, .hero-proof):hover li:nth-child(3) {
+      transition-delay: 0.16s;
+    }
+
+    :where(.home) :is(.float-card, .hero-proof):hover li {
+      background-color: color-mix(in srgb, var(--dark-turq) 16.1%, transparent);
+      translate: -3px;
+    }
+
+    [dir='ltr'] :where(.home) :is(.float-card, .hero-proof):hover li {
+      translate: 3px;
+    }
+  }
+}

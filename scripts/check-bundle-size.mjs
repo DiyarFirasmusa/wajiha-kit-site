@@ -21,15 +21,16 @@ import { HEADROOM, suggestBudget } from './budget.ts';
  */
 // The site's pages, in their public spelling (ADDRESS: Arabic under /ar/, a slash at the end): the home page,
 // the guide hub and one skill page. The site has no form, so every page is a no-form page.
-// Set from a measurement (2026-11-29, plugin 1.18.0, measured + 4%), as this file asks when a real feature
-// grows a page: the entry stays within the foundation's 98,000 B (96,052 B measured: shared text only). The
-// totals are over the foundation's 169,000 B because of the site's own content: the home page's consoles and
-// their words (two route chunks, about 29 KB gzip), the identity CSS (12.8 KB) and the guide search index.
-// React, react-dom and i18next (43 KB) are the same as in the starter.
+// Set from a measurement (2026-11-30, plugin 1.18.0, measured + 4%), as this file asks when a real feature grows a
+// page. The entry stays within the foundation's 98,000 B plus 2% (95,709 B measured: shared text only). The totals
+// are over the foundation's 169,000 B because the site copies the old design's CSS as it was: the home page's own
+// stylesheet is 14 KB gzip (loaded only on the home page), the guide's 12 KB (only on guide pages), the shared
+// chrome and base 13 KB, and React, react-dom and i18next 43 KB are the same as in the starter. Each page loads
+// only its own area's CSS (src/routes/$locale.tsx), so this grows with the design, not with the number of pages.
 const BUDGETS = {
-  '/ar/': { total: 199_000, entry: 100_000 },
-  '/ar/docs/': { total: 186_000, entry: 100_000 },
-  '/ar/skills/review/': { total: 190_000, entry: 100_000 },
+  '/ar/': { total: 219_000, entry: 100_000 },
+  '/ar/docs/': { total: 195_000, entry: 100_000 },
+  '/ar/skills/review/': { total: 198_000, entry: 100_000 },
 };
 
 /** Pages that have no form: the form libraries must not be in anything they load. */

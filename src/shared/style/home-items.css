@@ -1,0 +1,329 @@
+/* The per-item values the live site wrote as inline style (--i, --n, --k, --o, --w: an item's place in its list,
+   for the stagger; --h: a bar's height). The CSP refuses style attributes, so each comes from the item's place. */
+@layer components {
+  :where(.home) .hero-proof li:nth-child(1),
+  :where(.home) .wj-changes > span:nth-of-type(1),
+  :where(.home) .sp-products > .sp-product:nth-child(1),
+  :where(.home) .sp-kpis > span:nth-child(1),
+  :where(.home) .sp-bars > span:nth-child(1),
+  :where(.home) .sp-table > .sp-row:nth-child(2) {
+    --i: 0;
+  }
+
+  :where(.home) .hero-proof li:nth-child(2),
+  :where(.home) .wj-changes > span:nth-of-type(2),
+  :where(.home) .sp-products > .sp-product:nth-child(2),
+  :where(.home) .sp-kpis > span:nth-child(2),
+  :where(.home) .sp-bars > span:nth-child(2),
+  :where(.home) .sp-table > .sp-row:nth-child(3) {
+    --i: 1;
+  }
+
+  :where(.home) .hero-proof li:nth-child(3),
+  :where(.home) .wj-changes > span:nth-of-type(3),
+  :where(.home) .sp-products > .sp-product:nth-child(3),
+  :where(.home) .sp-kpis > span:nth-child(3),
+  :where(.home) .sp-bars > span:nth-child(3),
+  :where(.home) .sp-table > .sp-row:nth-child(4) {
+    --i: 2;
+  }
+
+  :where(.home) .hero-proof li:nth-child(4),
+  :where(.home) .wj-changes > span:nth-of-type(4),
+  :where(.home) .sp-kpis > span:nth-child(4),
+  :where(.home) .sp-bars > span:nth-child(4) {
+    --i: 3;
+  }
+
+  :where(.home) .sp-bars > span:nth-child(5) {
+    --i: 4;
+  }
+
+  :where(.home) .sp-bars > span:nth-child(6) {
+    --i: 5;
+  }
+
+  :where(.home) .sp-bars > span:nth-child(7) {
+    --i: 6;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(1) {
+    --w: 0;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(2) {
+    --w: 1;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(3) {
+    --w: 2;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(4) {
+    --w: 3;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(5) {
+    --w: 4;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(6) {
+    --w: 5;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(7) {
+    --w: 6;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(8) {
+    --w: 7;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(9) {
+    --w: 8;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(10) {
+    --w: 9;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(11) {
+    --w: 10;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(12) {
+    --w: 11;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(13) {
+    --w: 12;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(14) {
+    --w: 13;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(15) {
+    --w: 14;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(16) {
+    --w: 15;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(17) {
+    --w: 16;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(18) {
+    --w: 17;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(19) {
+    --w: 18;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(20) {
+    --w: 19;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(21) {
+    --w: 20;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(22) {
+    --w: 21;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(23) {
+    --w: 22;
+  }
+
+  :where(.home) .ce-claude .ce-w:nth-child(24) {
+    --w: 23;
+  }
+
+  :where(.home) .ce-ask li:nth-child(1),
+  :where(.home) .pp-body > .pp-tool:nth-child(2),
+  :where(.home) .pp-options > li:nth-child(1),
+  :where(.home) .pp-files > li:nth-child(1),
+  :where(.home) .pp-checks > li:nth-child(1) {
+    --o: 0;
+  }
+
+  :where(.home) .ce-ask li:nth-child(2),
+  :where(.home) .pp-body > .pp-tool:nth-child(3),
+  :where(.home) .pp-options > li:nth-child(2),
+  :where(.home) .pp-nodes > .pp-node:nth-child(1),
+  :where(.home) .pp-files > li:nth-child(2),
+  :where(.home) .pp-checks > li:nth-child(2) {
+    --o: 1;
+  }
+
+  :where(.home) .ce-ask li:nth-child(3),
+  :where(.home) .pp-options > li:nth-child(3),
+  :where(.home) .pp-nodes > .pp-node:nth-child(2),
+  :where(.home) .pp-files > li:nth-child(3),
+  :where(.home) .pp-checks > li:nth-child(3) {
+    --o: 2;
+  }
+
+  :where(.home) .pp-nodes > .pp-node:nth-child(3),
+  :where(.home) .pp-files > li:nth-child(4),
+  :where(.home) .pp-checks > li:nth-child(4) {
+    --o: 3;
+  }
+
+  :where(.home) .pp-files > li:nth-child(5) {
+    --o: 4;
+  }
+
+  :where(.home) .show-gets > li:nth-child(1),
+  :where(.home) .dash-table > p:nth-child(2),
+  :where(.home) .path > .path-stop:nth-child(3) {
+    --n: 0;
+  }
+
+  :where(.home) .show-gets > li:nth-child(2),
+  :where(.home) .dash-table > p:nth-child(3),
+  :where(.home) .path > .path-stop:nth-child(4) {
+    --n: 1;
+  }
+
+  :where(.home) .show-gets > li:nth-child(3),
+  :where(.home) .dash-table > p:nth-child(4),
+  :where(.home) .path > .path-stop:nth-child(5) {
+    --n: 2;
+  }
+
+  :where(.home) .show-gets > li:nth-child(4),
+  :where(.home) .dash-table > p:nth-child(5),
+  :where(.home) .path > .path-stop:nth-child(6) {
+    --n: 3;
+  }
+
+  :where(.home) .path > .path-stop:nth-child(7) {
+    --n: 4;
+  }
+
+  :where(.home) .path > .path-stop:nth-child(8) {
+    --n: 5;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(2),
+  :where(.home) .fd-files > li.is-grow:nth-child(5),
+  :where(.home) .fd-run > li:nth-child(1),
+  :where(.home) .fd-guard > li:nth-child(2) {
+    --k: 0;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(3),
+  :where(.home) .fd-files > li.is-grow:nth-child(6),
+  :where(.home) .fd-run > li:nth-child(2),
+  :where(.home) .fd-guard > li:nth-child(3) {
+    --k: 1;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(4),
+  :where(.home) .fd-run > li:nth-child(3),
+  :where(.home) .fd-guard > li:nth-child(4) {
+    --k: 2;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(5),
+  :where(.home) .fd-run > li:nth-child(4),
+  :where(.home) .fd-guard > li:nth-child(5) {
+    --k: 3;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(6) {
+    --k: 4;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(7) {
+    --k: 5;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(8) {
+    --k: 6;
+  }
+
+  :where(.home) .fd-json > li.in:nth-child(9) {
+    --k: 7;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(1),
+  :where(.home) .sp-bars > span:nth-child(1),
+  :where(.home) .dash-bars > i:nth-child(1) {
+    --h: 42%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(2),
+  :where(.home) .sp-bars > span:nth-child(2),
+  :where(.home) .dash-bars > i:nth-child(2) {
+    --h: 58%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(3),
+  :where(.home) .sp-bars > span:nth-child(3),
+  :where(.home) .dash-bars > i:nth-child(3),
+  :where(.home) .gm-bars > i:nth-of-type(3) {
+    --h: 50%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(4),
+  :where(.home) .sp-bars > span:nth-child(4),
+  :where(.home) .dash-bars > i:nth-child(4) {
+    --h: 74%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(5),
+  :where(.home) .sp-bars > span:nth-child(5),
+  :where(.home) .dash-bars > i:nth-child(5) {
+    --h: 66%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(6),
+  :where(.home) .sp-bars > span:nth-child(6),
+  :where(.home) .dash-bars > i:nth-child(6) {
+    --h: 88%;
+  }
+
+  :where(.home) .cv-chart > span:nth-child(7),
+  :where(.home) .sp-bars > span:nth-child(7),
+  :where(.home) .dash-bars > i:nth-child(7) {
+    --h: 96%;
+  }
+
+  :where(.home) .gm-bars > i:nth-of-type(1) {
+    --h: 40%;
+  }
+
+  :where(.home) .gm-bars > i:nth-of-type(2) {
+    --h: 65%;
+  }
+
+  :where(.home) .gm-bars > i:nth-of-type(4) {
+    --h: 85%;
+  }
+
+  :where(.home) .gm-bars > i:nth-of-type(5) {
+    --h: 100%;
+  }
+
+  :where(.home) .pp-bars > i:nth-child(1) {
+    --h: 45%;
+  }
+
+  :where(.home) .pp-bars > i:nth-child(2) {
+    --h: 70%;
+  }
+
+  :where(.home) .pp-bars > i:nth-child(3) {
+    --h: 55%;
+  }
+
+  :where(.home) .pp-bars > i:nth-child(4) {
+    --h: 90%;
+  }
+}

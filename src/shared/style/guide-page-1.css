@@ -1,0 +1,324 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    /* Code you copy: one window on every page - a dark body with an orange edge, body-size text,
+   and the copy action an orange soft-square pill at the top end. */
+
+    :where(.doc) .command {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      max-width: 40rem;
+      padding: 0.35rem 0.5rem 0.35rem 0.25rem;
+      border: 1px solid color-mix(in srgb, var(--dark-ivory) 16%, transparent);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 0.7rem;
+      background: color-mix(in srgb, var(--paper-ink) 85%, var(--board-ink));
+      color: var(--dark-ivory);
+
+      /* WebKit keeps the page's direction here unless told. */
+      text-align: left; /* physical-css-ok: a message window keeps dir=auto, and the live site set its text to the left */
+      overflow: hidden;
+    }
+
+    :where(.doc) .command code {
+      flex: 1;
+      min-width: 0;
+      padding: 0.875rem 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .command code,
+    :where(.doc) .command span {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* On a phone a long command scrolls sideways instead of breaking. */
+
+    @media (width < 48rem) {
+      :where(.doc) .command code {
+        white-space: pre;
+        overflow-wrap: normal;
+        overflow-x: auto;
+      }
+    }
+
+    :where(.doc) .command button {
+      display: none;
+      flex: none;
+      align-self: flex-start;
+      min-width: 0;
+      min-height: 2.75rem;
+      margin-block: 0.15rem;
+      padding-inline: 1rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: var(--paper-ink);
+      font-weight: 600;
+      text-align: center;
+      outline-offset: -5px;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+
+    :where(.doc) .command button * {
+      color: var(--paper-ink);
+    }
+
+    /* On the guide the button's own colour is orange (its words, in a span, stay dark). */
+
+    .doc .command button {
+      color: var(--accent);
+    }
+
+    :where(.doc) .command button:hover {
+      background: var(--amber);
+      color: var(--paper-ink);
+    }
+
+    :where(.doc) .command button {
+      display: block;
+    }
+
+    /* ---- old docs/details.css ---- */
+
+    :where(.doc) .inventory {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem var(--edge);
+    }
+
+    :where(.doc) .inventory div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    :where(.doc) .inventory dt {
+      font-size: clamp(3rem, 2rem + 3vw, 5rem);
+      font-weight: 560;
+      line-height: 1;
+    }
+
+    :where(.doc) .inventory dd,
+    :where(.doc) .questions p,
+    :where(.doc) .note {
+      color: var(--muted);
+    }
+
+    :where(.doc) .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-start: 0.875rem;
+    }
+
+    :where(.doc) .tags li {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: var(--small);
+    }
+
+    :where(.doc) .note {
+      max-width: 38rem;
+      margin-block-start: 1.75rem;
+    }
+
+    :where(.doc) .gate-commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    :where(.doc) .gate-commands li {
+      max-width: 100%;
+    }
+
+    :where(.doc) .gate-commands button {
+      max-width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+
+    :where(.doc) .gate-commands button:hover {
+      border-color: var(--ivory);
+    }
+
+    :where(.doc) .gate-commands button[aria-pressed='true'] {
+      background: var(--ivory);
+      color: var(--void);
+    }
+
+    :where(.doc) .gate-output {
+      min-height: 12rem;
+      margin-block-start: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--muted);
+    }
+
+    :where(.doc) .gate-output[data-result='deny'] {
+      border-color: var(--bad);
+    }
+
+    :where(.doc) .gate-title {
+      color: var(--ivory);
+      font-size: 2rem;
+      font-weight: 560;
+      line-height: 1.3;
+    }
+
+    :where(.doc) [data-result='deny'] .gate-title {
+      color: var(--bad);
+    }
+
+    :where(.doc) .gate-reason {
+      margin-block: 0.625rem;
+      color: var(--ivory);
+      font:
+        500 0.875rem / 1.6 var(--code),
+        var(--type);
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .questions details {
+      border-block-end: 1px solid var(--line);
+    }
+
+    :where(.doc) .questions summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+      padding-block: 1rem;
+      font-size: 1.25rem;
+      font-weight: 560;
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    :where(.doc) .questions summary::-webkit-details-marker {
+      display: none;
+    }
+
+    :where(.doc) .questions summary::after {
+      content: '';
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+      transition: rotate 0.3s;
+    }
+
+    :where(.doc) .questions [open] summary::after {
+      rotate: 45deg;
+    }
+
+    :where(.doc) .questions p {
+      padding-block-end: 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :where(.doc) .questions summary::after,
+      :where(.doc) .command button,
+      :where(.doc) .gate-commands button {
+        transition: none;
+      }
+    }
+
+    @media (width < 35rem) {
+      :where(.doc) .inventory {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    /* Pieces that explain, used on the home page and on every detail page. */
+
+    :where(.doc) .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap: 0.75rem;
+    }
+
+    .doc .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where(.doc) .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      height: 100%;
+      padding: 1.375rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--ivory) 4.5%, transparent),
+        transparent 55%
+      );
+      color: var(--muted);
+      font-size: var(--small);
+      text-decoration: none;
+      transition:
+        border-color 0.25s,
+        background-color 0.25s;
+    }
+
+    :where(.doc) .card:hover {
+      border-color: color-mix(in srgb, var(--ivory) 60%, transparent);
+      background-color: var(--raised);
+    }
+
+    :where(.doc) .card strong {
+      color: var(--ivory);
+      font: 560 1.1875rem / 1.2 var(--latin);
+      overflow-wrap: anywhere;
+    }
+
+    :where(.doc) .card-say {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-block-start: auto;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    :where(.doc) .card-say em {
+      color: var(--faint);
+      font-size: 0.8125rem;
+      font-style: normal;
+    }
+
+    :where(.doc) .card-say q {
+      color: var(--ivory);
+      quotes: none;
+    }
+
+    :where(.doc) .journey {
+      position: relative;
+    }
+
+    :where(.doc) .journey li {
+      position: relative;
+      padding-block: 0 2rem;
+      padding-inline-start: 2.5rem;
+    }
+  }
+}

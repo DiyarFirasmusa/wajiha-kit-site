@@ -42,37 +42,19 @@ function RuleGroup({
   // The "read when" line is said once for each run of rules that share it.
   const lines = group.rules.map(({ loads }) => readWhen(t, loads));
   return (
-    <details open={isFirst} className="guide-fold group/rules">
-      <summary className="text-text flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold">
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          className="stroke-accent icon-directional size-3.5 transition-transform group-open/rules:rotate-90"
-        >
-          <path d="M6 3l5 5-5 5" strokeWidth="2" fill="none" />
-        </svg>
-        {t('rules.show', { total: group.rules.length })}
-      </summary>
-      <dl>
+    <details className="fold-all" open={isFirst}>
+      <summary>{t('rules.show', { total: group.rules.length })}</summary>
+      <dl className="rows">
         {group.rules.map(({ target, name, about }, index) => (
-          <div
-            key={name}
-            className="border-border grid items-baseline gap-x-8 gap-y-1 border-t py-4 sm:grid-cols-3"
-          >
-            <dt className="font-semibold">
-              <GuideLink
-                locale={locale}
-                target={target}
-                className="text-text inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline"
-              >
+          <div key={name}>
+            <dt>
+              <GuideLink locale={locale} target={target}>
                 <bdi>{name}</bdi>
               </GuideLink>
             </dt>
-            <dd className="text-muted sm:col-span-2">
+            <dd>
               {about}
-              {lines[index] === lines[index - 1] ? null : (
-                <small className="text-faint mt-2 block text-xs">{lines[index]}</small>
-              )}
+              {lines[index] === lines[index - 1] ? null : <small>{lines[index]}</small>}
             </dd>
           </div>
         ))}

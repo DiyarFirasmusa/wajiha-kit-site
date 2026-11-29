@@ -10,8 +10,6 @@ import { Tags } from './tags';
 
 const route = getRouteApi('/$locale/project-types');
 
-const subheading = 'text-text mt-6 mb-2.5 text-lg font-semibold first:mt-0';
-
 /** /project-types (What can I build?): the kinds of new project, and for each what you get, its tools, skills and rules. */
 export function ProjectTypesPage() {
   const { t } = useTranslation();
@@ -27,50 +25,39 @@ export function ProjectTypesPage() {
         <TermRows
           rows={topic.map(({ id, name, fits }) => ({
             key: id,
-            term: (
-              <a
-                href={`#${id}`}
-                className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-              >
-                {name}
-              </a>
-            ),
+            term: <a href={`#${id}`}>{name}</a>,
             text: fits,
           }))}
         />
       </Block>
       {topic.map((kind) => (
         <Block key={kind.id} id={kind.id} title={kind.name} lead={kind.fits}>
-          <h3 className={subheading}>{t('projectTypes.describe')}</h3>
-          <p className="text-text max-w-prose text-lg">{kind.example}</p>
-          <h3 className={subheading}>{t('projectTypes.gets')}</h3>
+          <h3>{t('projectTypes.describe')}</h3>
+          <p className="big">{kind.example}</p>
+          <h3>{t('projectTypes.gets')}</h3>
           <MarkedList kind="ticks" items={kind.gets} />
-          <h3 className={subheading}>{t('projectTypes.ask')}</h3>
+          <h3>{t('projectTypes.ask')}</h3>
           <Prompt text={kind.ask} />
-          <h3 className={subheading}>{t('projectTypes.curious')}</h3>
-          <p className="text-muted max-w-prose">{t('projectTypes.curiousText')}</p>
-          <h3 className={subheading}>{t('projectTypes.stack')}</h3>
+          <h3>{t('projectTypes.curious')}</h3>
+          <p className="muted">{t('projectTypes.curiousText')}</p>
+          <h3>{t('projectTypes.stack')}</h3>
           <Tags items={kind.stack.map((item) => ({ key: item, label: <bdi>{item}</bdi> }))} />
-          <h3 className={subheading}>{t('projectTypes.special')}</h3>
+          <h3>{t('projectTypes.special')}</h3>
           {kind.ownSkills.length > 0 ? (
             <Tags
               items={kind.ownSkills.map((name) => ({
                 key: name,
                 label: (
-                  <GuideLink
-                    locale={locale}
-                    target={{ kind: 'skills', slug: name }}
-                    className="text-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                  >
+                  <GuideLink locale={locale} target={{ kind: 'skills', slug: name }}>
                     <bdi>{name}</bdi>
                   </GuideLink>
                 ),
               }))}
             />
           ) : (
-            <p className="text-muted max-w-prose">{t('projectTypes.neutral')}</p>
+            <p className="muted">{t('projectTypes.neutral')}</p>
           )}
-          <h3 className={subheading}>{t('projectTypes.rules')}</h3>
+          <h3>{t('projectTypes.rules')}</h3>
           <Tags items={kind.rules.map((name) => ({ key: name, label: <bdi>{name}</bdi> }))} />
         </Block>
       ))}

@@ -1,0 +1,382 @@
+/* The live home page's keyframes (renamed home-*), part 1 of 3: see home.css. */
+@layer components {
+  @property --fd-turn {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-enter {
+      0% {
+        translate: 0 0.5rem;
+      }
+    }
+  }
+
+  @keyframes home-send {
+    0%,
+    58%,
+    70%,
+    to {
+      translate: 0;
+      scale: 1;
+    }
+    62% {
+      scale: 0.85;
+    }
+    66% {
+      translate: 0 -0.15rem;
+      scale: 1.1;
+    }
+  }
+
+  @keyframes home-chat-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes home-chat-in {
+    0% {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  @keyframes home-show-in {
+    0% {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  @keyframes home-line-run {
+    0% {
+      opacity: 0;
+      translate: 0 -100%;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 0 460%;
+    }
+  }
+
+  @keyframes home-dot-ring {
+    0%,
+    to {
+      box-shadow:
+        0 0 0 5px var(--void, var(--board-main)),
+        0 0 0 5px transparent;
+    }
+    10% {
+      box-shadow:
+        0 0 0 5px var(--void, var(--board-main)),
+        0 0 0 9px color-mix(in srgb, var(--dark-accent) 34.9%, transparent);
+    }
+    30% {
+      box-shadow:
+        0 0 0 5px var(--void, var(--board-main)),
+        0 0 0 14px transparent;
+    }
+  }
+
+  @keyframes home-show-window {
+    0% {
+      opacity: 0;
+      translate: 0 1rem;
+      scale: 0.96;
+    }
+  }
+
+  @keyframes home-path-run {
+    0% {
+      opacity: 0;
+      translate: -100%;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 720%;
+    }
+  }
+
+  @keyframes home-path-run-rtl {
+    0% {
+      opacity: 0;
+      translate: 100%;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: -720%;
+    }
+  }
+
+  @keyframes home-shine {
+    0%,
+    55% {
+      translate: -120%;
+    }
+    80%,
+    to {
+      translate: 120%;
+    }
+  }
+
+  @keyframes home-glow {
+    0% {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-accent) 5.9%, transparent);
+    }
+    to {
+      box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--dark-accent) 14.1%, transparent),
+        0 0 2.5rem color-mix(in srgb, var(--dark-accent) 18%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-pop {
+      0% {
+        opacity: 0;
+        transform: translateY(0.4rem) scale(0.92);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-draw {
+      0% {
+        stroke-dashoffset: 400px;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-fill {
+      0% {
+        transform: scaleX(0);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-grow {
+      0% {
+        transform: scaleY(0);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-count {
+      0% {
+        content: '0%';
+      }
+      20% {
+        content: '18%';
+      }
+      40% {
+        content: '41%';
+      }
+      60% {
+        content: '63%';
+      }
+      80% {
+        content: '87%';
+      }
+      to {
+        content: '100%';
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-task {
+      0% {
+        color: var(--dark-ivory);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-tick {
+      0% {
+        content: '';
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-cv-tasks-count {
+      0% {
+        content: '0/4';
+      }
+      25% {
+        content: '1/4';
+      }
+      46% {
+        content: '2/4';
+      }
+      68% {
+        content: '3/4';
+      }
+      90% {
+        content: '4/4';
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-up {
+      0% {
+        opacity: 0;
+        transform: translateY(0.8em) scale(0.96);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-grow {
+      0% {
+        transform: scaleY(0);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-breathe {
+      50% {
+        transform: scaleY(1.08);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-cursor {
+      0%,
+      10% {
+        opacity: 0;
+        transform: translate(6em, -6em);
+      }
+      20% {
+        opacity: 1;
+      }
+      38% {
+        opacity: 1;
+        transform: translate(0);
+      }
+      44% {
+        transform: translate(0) scale(0.85);
+      }
+      50%,
+      80% {
+        opacity: 1;
+        transform: translate(0);
+      }
+      90%,
+      to {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-press {
+      0%,
+      40%,
+      50%,
+      to {
+        color: var(--dark-ivory);
+        background: color-mix(in srgb, var(--dark-ivory) 10.2%, transparent);
+      }
+      44% {
+        color: var(--paper-ink);
+        background: var(--dark-accent);
+        scale: 0.94;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-toast {
+      0%,
+      46% {
+        opacity: 0;
+        translate: var(--tx) 0.8em;
+      }
+      52%,
+      82% {
+        opacity: 1;
+        translate: var(--tx) 0;
+      }
+      90%,
+      to {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-bump {
+      0%,
+      46%,
+      60%,
+      to {
+        scale: 1;
+      }
+      52% {
+        scale: 1.5;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-old {
+      0% {
+        visibility: visible;
+      }
+      25%,
+      to {
+        visibility: hidden;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-new-input {
+      0% {
+        visibility: hidden;
+      }
+      25%,
+      to {
+        visibility: visible;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes home-sp-old-site {
+      0% {
+        visibility: visible;
+      }
+      50%,
+      to {
+        visibility: hidden;
+      }
+    }
+  }
+}

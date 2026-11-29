@@ -1,0 +1,363 @@
+/* The live home page's rules, part 11 of 27: see home.css. */
+@layer components {
+  :where(.home) .cv-count:after {
+    content: '4/4';
+    color: var(--dark-turq);
+    font: 500 0.75rem var(--code);
+  }
+
+  :where(.home) .cv-head .cv-count {
+    margin-inline-start: auto;
+  }
+
+  :where(.home) .cv-tasks {
+    color: var(--dark-muted);
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  :where(.home) .cv-tasks li {
+    align-items: center;
+    gap: 0.5rem;
+    display: flex;
+  }
+
+  :where(.home) .cv-tasks i {
+    background: color-mix(in srgb, var(--dark-turq) 20%, transparent);
+    border-radius: 0.3rem;
+    place-items: center;
+    block-size: 1rem;
+    inline-size: 1rem;
+    display: inline-grid;
+  }
+
+  :where(.home) .cv-tasks i:after {
+    content: '✓';
+    color: var(--dark-turq);
+    font-size: 0.6rem;
+    font-style: normal;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .chat.is-playing .is-in .cv-tasks li {
+      animation: 0.6s step-end both home-cv-task;
+      animation-delay: calc(var(--d, 0) * 0.6s + 0.4s);
+    }
+
+    :where(.home) .chat.is-playing .is-in .cv-tasks i:after {
+      animation: 0.6s step-end both home-cv-tick;
+      animation-delay: calc(var(--d, 0) * 0.6s + 0.4s);
+    }
+
+    :where(.home) .chat.is-playing .is-in.is-todo .cv-count:after {
+      animation: 2.8s step-end both home-cv-tasks-count;
+    }
+  }
+
+  :where(.home) .show-picture:before {
+    content: none;
+  }
+
+  :where(.home) .browser-page:has(.sp) {
+    padding: 0;
+    container-type: inline-size;
+  }
+
+  :where(.home) .sp {
+    color: var(--dark-ivory);
+    background: var(--board-ink);
+    block-size: 100%;
+    font-size: 1.85cqw;
+    line-height: 1.35;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(.home) .sp small {
+    font-size: 0.8em;
+  }
+
+  :where(.home) .sp-brand {
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 700;
+    display: inline-flex;
+  }
+
+  :where(.home) .sp-brand i {
+    background: linear-gradient(135deg, var(--dark-accent), var(--dark-amber));
+    border-radius: 0.4em;
+    block-size: 1.4em;
+    inline-size: 1.4em;
+  }
+
+  :where(.home) .sp-site {
+    flex: 1;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 1.1em;
+    min-inline-size: 0;
+    padding: 1.1em 1.4em;
+    display: grid;
+    position: relative;
+  }
+
+  :where(.home) .sp-nav {
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    align-items: center;
+    gap: 1.5em;
+    padding-block-end: 0.8em;
+    display: flex;
+  }
+
+  :where(.home) .sp-links {
+    color: var(--dark-muted);
+    gap: 1.2em;
+    margin-inline-start: auto;
+    display: flex;
+  }
+
+  :where(.home) .sp-cart {
+    display: inline-grid;
+    position: relative;
+  }
+
+  :where(.home) .sp-cart i {
+    border: 0.15em solid var(--dark-ivory);
+    border-block-start-width: 0.15em;
+    border-radius: 0.15em 0.15em 0.35em 0.35em;
+    block-size: 1.1em;
+    inline-size: 1.3em;
+  }
+
+  :where(.home) .sp-cart b {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+    border-radius: 50%;
+    place-items: center;
+    block-size: 1.3em;
+    inline-size: 1.3em;
+    font-size: 0.75em;
+    display: grid;
+    position: absolute;
+    inset-block-start: -0.7em;
+    inset-inline-end: -0.8em;
+  }
+
+  :where(.home) .sp-hero {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 1.5em;
+    display: grid;
+  }
+
+  :where(.home) .sp-hero-words {
+    justify-items: start;
+    gap: 0.6em;
+    display: grid;
+  }
+
+  :where(.home) .sp-tag {
+    color: var(--dark-turq);
+    background: color-mix(in srgb, var(--dark-turq) 16.1%, transparent);
+    border-radius: 0.4em;
+    padding: 0.2em 0.7em;
+    font-size: 0.85em;
+  }
+
+  :where(.home) .sp-headline {
+    font-size: 2.1em;
+    line-height: 1.15;
+  }
+
+  :where(.home) .sp-sub {
+    color: var(--dark-muted);
+  }
+
+  :where(.home) .sp-buttons {
+    gap: 0.6em;
+    margin-block-start: 0.3em;
+    display: flex;
+  }
+
+  :where(.home) .sp-btn {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 20%, transparent);
+    border-radius: 0.5em;
+    padding: 0.5em 1em;
+  }
+
+  :where(.home) .sp-btn.is-main {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  :where(.home) .sp-hero-picture {
+    background:
+      radial-gradient(
+        circle at 30% 30%,
+        color-mix(in srgb, var(--dark-turq) 50.2%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--dark-amber) 9%, var(--console-strip)),
+        color-mix(in srgb, var(--dark-accent) 3%, var(--paper-ink))
+      );
+    border-radius: 0.9em;
+    block-size: 100%;
+    min-block-size: 8em;
+    position: relative;
+  }
+
+  :where(.home) .sp-hero-picture i {
+    aspect-ratio: 3/2;
+    background: linear-gradient(135deg, var(--dark-amber), var(--dark-accent));
+    border-radius: 0.6em;
+    inline-size: 38%;
+    position: absolute;
+    box-shadow: 0 0.6em 1.2em color-mix(in srgb, var(--board-main) 40%, transparent);
+  }
+
+  :where(.home) .sp-hero-picture i:first-child {
+    inset: 22% auto auto 14%;
+    rotate: -8deg;
+  }
+
+  :where(.home) .sp-hero-picture i:nth-child(2) {
+    background: linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-ivory) 81%, var(--dark-accent)) 27%,
+        var(--k-agent)
+      ),
+      var(--dark-turq)
+    );
+    inset: 38% auto auto 46%;
+    rotate: 6deg;
+  }
+
+  :where(.home) .sp-hero-picture i:nth-child(3) {
+    background: linear-gradient(
+      135deg,
+      var(--dark-ivory),
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-ivory) 56%, var(--dark-amber)) 84%,
+        var(--dark-turq)
+      )
+    );
+    inset: 60% auto auto 22%;
+    rotate: -2deg;
+  }
+
+  :where(.home) .sp-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9em;
+    display: grid;
+  }
+
+  :where(.home) .sp-product {
+    background: color-mix(in srgb, var(--dark-ivory) 5.1%, transparent);
+    border-radius: 0.7em;
+    gap: 0.35em;
+    padding: 0.6em;
+    display: grid;
+  }
+
+  :where(.home) .sp-photo {
+    aspect-ratio: 16/9;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--dark-accent) 74.9%, transparent),
+      color-mix(in srgb, var(--dark-amber) 25.1%, transparent)
+    );
+    border-radius: 0.5em;
+    display: block;
+  }
+
+  :where(.home) .sp-product:nth-child(2) .sp-photo {
+    background: linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-ivory) 9%, var(--dark-amber)) 74.9%,
+        transparent
+      ),
+      color-mix(in srgb, var(--dark-amber) 25.1%, transparent)
+    );
+  }
+
+  :where(.home) .sp-product:nth-child(3) .sp-photo {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--paper-ink) 70%, var(--paper)),
+      color-mix(in srgb, var(--dark-ivory) 9%, var(--paper-ink))
+    );
+  }
+
+  :where(.home) .sp-stars {
+    color: var(--dark-amber);
+    letter-spacing: 0.1em;
+    justify-self: start;
+  }
+
+  :where(.home) .sp-add {
+    background: color-mix(in srgb, var(--dark-ivory) 10.2%, transparent);
+    border-radius: 0.4em;
+    justify-self: start;
+    padding: 0.3em 0.7em;
+    font-size: 0.85em;
+  }
+
+  :where(.home) .sp-toast {
+    --tx: -50%;
+    translate: var(--tx) 0;
+    color: color-mix(in srgb, var(--turq-deep) 31%, var(--board-main));
+    opacity: 0;
+    background: var(--dark-turq);
+    border-radius: 0.5em;
+    padding: 0.5em 1em;
+    font-weight: 600;
+    position: absolute;
+    inset-block-end: 1.2em;
+    inset-inline-start: 50%;
+  }
+
+  [dir='rtl'] :where(.home) .sp-toast {
+    --tx: 50%;
+  }
+
+  :where(.home) .sp-cursor {
+    clip-path: polygon(0 0, 0 100%, 30% 72%, 50% 100%, 62% 94%, 44% 66%, 82% 66%);
+    opacity: 0;
+    background: var(--dark-ivory);
+    block-size: 1.2em;
+    inline-size: 1.2em;
+    position: absolute;
+    inset-block-end: 2.4em;
+    inset-inline-start: 6em;
+  }
+
+  :where(.home) .sp-dash {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+  }
+
+  :where(.home) .sp-side {
+    background: color-mix(in srgb, var(--dark-amber) 1%, var(--board-ink));
+    border-inline-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    align-content: start;
+    gap: 0.35em;
+    inline-size: 9.5em;
+    padding: 1em 0.7em;
+    display: grid;
+  }
+}

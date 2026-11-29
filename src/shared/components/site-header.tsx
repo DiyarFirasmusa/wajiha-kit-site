@@ -5,17 +5,19 @@ import { siteName } from '@/config/site.config';
 import { version } from '@/content/kit/plugin';
 import { GuideSearch } from '@/shared/components/guide-search';
 import { HOME_PART_IDS, HeaderNav } from '@/shared/components/header-nav';
-import { ArrowIcon, CloseIcon, KitMark, MenuIcon } from '@/shared/components/icons';
 import { LanguageSwitcher } from '@/shared/components/language-switcher';
-import { ThemeToggle } from '@/shared/components/theme-toggle';
 import { useHeaderScroll } from '@/shared/components/use-header-scroll';
 import type { Locale } from '@/shared/lib/i18n/languages';
+import { cx } from '@/shared/utils/cx';
 
 const NO_PARTS: readonly string[] = [];
 
-const startClass =
-  'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-primary px-3 font-semibold text-on-primary transition-colors hover:bg-primary-hover sm:px-5';
-
+/**
+ * The header of every page, drawn as the live site drew it (chrome.css, its class names): fixed over the page,
+ * the brand with its version, the guide search on guide pages, the parts of the home page or the guide's own
+ * links, the language, Start, and the phone menu. On the home page it lifts into a floating console
+ * bar once the page moves (wide screens).
+ */
 export function SiteHeader({ locale }: { locale: Locale }) {
   const { t } = useTranslation();
   // Phone menu: UI state of this one component, so it is plain state, not a store. It remembers the page it
@@ -50,66 +52,51 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  const startBody = (
-    <>
-      {t('nav.start')}
-      <ArrowIcon className="size-4" />
-    </>
-  );
-
   return (
-    <header
-      className="chrome-header sticky top-0 z-40 h-16 xl:h-19"
-      data-scrolled={isScrolled ? 'true' : undefined}
-    >
-      {/* At rest the bar is a veil over the grid; once the page moves it lifts into a floating console bar
-          (wide screens). Both layers only fade and scale: nothing in the layout moves. */}
-      <span aria-hidden="true" className="chrome-rest" />
-      <span aria-hidden="true" className="chrome-float" />
-      <span ref={progressRef} aria-hidden="true" className="chrome-progress" />
-      <div className="px-gutter max-w-page relative mx-auto flex h-full items-center gap-1.5 sm:gap-3 xl:gap-5">
+    <header className={cx('top', isHome && 'top-home', isScrolled && 'is-scrolled')}>
+      <Link to="/$locale" params={{ locale }} className="brand">
+        <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect x="4" y="4" width="56" height="12" rx="3" />
+          <rect className="brand-menu" x="46" y="23" width="14" height="37" rx="3" />
+          <rect className="brand-block" x="4" y="23" width="35" height="17" rx="3" />
+          <rect x="4" y="47" width="35" height="13" rx="3" />
+        </svg>
+        <bdi>{siteName(locale)}</bdi>{' '}
+        <small className="brand-version" dir="ltr">
+          {t('nav.version', { version })}
+        </small>
+      </Link>
+
+      {isHome ? null : <GuideSearch locale={locale} />}
+
+      <HeaderNav
+        locale={locale}
+        isHome={isHome}
+        isOpen={open}
+        reading={reading}
+        onNavigate={() => setOpen(false)}
+      />
+
+      <Link to="/$locale/docs" params={{ locale }} className="top-docs">
+        {t('nav.docs')}
+      </Link>
+      <LanguageSwitcher locale={locale} />
+      {isHome ? (
+        <a href="#install" aria-label={t('nav.startLabel')} className="top-install">
+          {t('nav.start')}
+        </a>
+      ) : (
         <Link
           to="/$locale"
           params={{ locale }}
-          className="chrome-brand text-text me-auto flex min-h-11 shrink-0 items-center gap-2.5 text-base font-semibold whitespace-nowrap sm:text-xl"
+          hash="install"
+          aria-label={t('nav.startLabel')}
+          className="top-install"
         >
-          <KitMark className="hidden size-7 shrink-0 min-[24rem]:block" />
-          <bdi>{siteName(locale)}</bdi>{' '}
-          <small
-            dir="ltr"
-            className="border-accent/45 bg-accent/10 text-accent rounded-pill hidden border px-1.5 font-mono text-xs sm:inline"
-          >
-            {t('nav.version', { version })}
-          </small>
+          {t('nav.start')}
         </Link>
-
-        {isHome ? null : <GuideSearch locale={locale} />}
-
-        <HeaderNav
-          locale={locale}
-          isHome={isHome}
-          isOpen={open}
-          reading={reading}
-          onNavigate={() => setOpen(false)}
-        />
-
-        <LanguageSwitcher locale={locale} />
-        <ThemeToggle />
-        {isHome ? (
-          <a href="#install" aria-label={t('nav.startLabel')} className={startClass}>
-            {startBody}
-          </a>
-        ) : (
-          <Link
-            to="/$locale"
-            params={{ locale }}
-            hash="install"
-            aria-label={t('nav.startLabel')}
-            className={startClass}
-          >
-            {startBody}
-          </Link>
-        )}
+      )}
+      <div className="menu">
         <button
           ref={toggleButton}
           type="button"
@@ -117,11 +104,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-          className="text-text hover:text-accent inline-flex size-11 shrink-0 items-center justify-center rounded-md xl:hidden"
+          className="menu-button"
         >
-          {open ? <CloseIcon /> : <MenuIcon />}
+          <i aria-hidden="true" />
         </button>
       </div>
+      <span ref={progressRef} aria-hidden="true" className="progress" />
     </header>
   );
 }

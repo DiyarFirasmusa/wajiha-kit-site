@@ -1,0 +1,240 @@
+/* guide, copied from the live site (layer skin-page); see guide.css. */
+@layer components {
+  @layer guide-skin-page {
+    /* Light mode: paper, with the orange edge and the brighter orange pill. */
+
+    :root[data-theme='light'] :where(.doc) .command {
+      --ink-rgb: var(--paper-ink-rgb);
+      --ivory: var(--paper-ink);
+      --muted: var(--text-muted);
+      border-color: color-mix(in srgb, var(--paper-ink) 20%, transparent);
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    :root[data-theme='light'] :where(.doc) .command :is(code, span, pre) {
+      color: var(--paper-ink);
+    }
+
+    :root[data-theme='light'] :where(.doc) .command button {
+      background: var(--accent-bright);
+      color: var(--on-accent);
+    }
+
+    :root[data-theme='light'] :where(.doc) .prompt > span {
+      color: color-mix(in srgb, var(--accent-text) 75%, var(--primary-hover));
+    }
+
+    /* The command is a little smaller than the sentences around it; prose inside the window is regular weight. */
+
+    :where(.doc) .command .msg-command {
+      font-size: 0.8125rem;
+      line-height: 1.7;
+    }
+
+    :where(.doc) .command .msg-line {
+      font-size: 0.875rem;
+    }
+
+    :lang(ar) :where(.doc) .doc-article .command :is(.msg-line, p, span:not(.msg-command)) {
+      font-size: 0.9375rem;
+      line-height: 1.8;
+    }
+
+    :where(.doc) .doc-article .command code :is(p, .msg-line, span:not(.msg-command)) {
+      font-weight: 400;
+    }
+
+    /* The copy button has the primary button's size and weight. */
+
+    :where(.doc) .command button {
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+
+    /* Prompts and code windows run the full column, even where the reading text is capped at 68ch. */
+
+    :where(.doc) .doc-article :is(.command, .prompt) {
+      max-width: none;
+      width: 100%;
+    }
+
+    /* The copy button is at the top end of every code window. */
+
+    :where(.doc) .doc-article .command {
+      align-items: flex-start;
+    }
+
+    :where(.doc) .doc-article .command code {
+      align-self: stretch;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* In Arabic a message reads right to left; a plain command runs left to right inside, but its orange edge
+   stays on the page's start side (right). */
+
+    [dir='rtl'] :where(.doc) .doc-article .command.is-message {
+      direction: rtl;
+    }
+
+    :where(.doc) .doc-article .command:not(.is-message) {
+      direction: ltr;
+    }
+
+    [dir='rtl'] :where(.doc) .doc-article .command .msg-command {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+    }
+
+    /* Past a phone's width the copy button of a one-line Arabic window sits at the end side (left). */
+
+    @media (width >= 40rem) {
+      [dir='rtl'] :where(.doc) .doc-article .command:not(.is-message) {
+        flex-direction: row-reverse;
+      }
+    }
+
+    [dir='rtl'] :where(.doc) .doc-article .command:not(.is-message) {
+      border-left-width: 1px; /* physical-css-ok: the window is direction ltr, so its RTL mirror names the sides */
+      --guide-edge: color-mix(in srgb, var(--ivory) 16%, transparent);
+      border-left-color: var(--guide-edge); /* physical-css-ok: as above */
+      border-right: 3px solid var(--accent); /* physical-css-ok: as above */
+    }
+
+    /* On a phone the copy pill sits under the text at full width, and commands wrap at spaces so the whole command can be read. */
+
+    @media (width < 40rem) {
+      :where(.doc) .doc-article .command {
+        flex-direction: column;
+      }
+
+      :where(.doc) .doc-article .command button {
+        align-self: stretch;
+        width: 100%;
+        margin-block-start: 0.25rem;
+      }
+
+      :where(.doc) .doc-article .command .msg-command {
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        overflow-x: visible;
+        mask-image: none;
+      }
+    }
+
+    /* Row names: one size and weight, not underlined until hover, at least 24px wide; the small meta line is 13px. */
+
+    .doc :is(.index a, .rows dt a, .hub-path a) {
+      text-decoration: none;
+    }
+
+    .doc :is(.index a, .rows dt a, .hub-path a):hover {
+      text-decoration: underline;
+    }
+
+    .doc :is(.index p, .index span:last-child, .hub-path p) {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .doc .rows dt,
+    .doc .rows dt a {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .doc .rows dt a {
+      display: inline-block;
+      min-width: 1.5rem;
+      padding-block: 0.125rem;
+    }
+
+    .doc .rows dd small {
+      font-size: 0.8125rem;
+    }
+
+    :where(.doc) .heading-link {
+      display: inline-grid;
+      place-items: center;
+      min-width: 1.5rem;
+      min-height: 1.5rem;
+    }
+
+    /* The disclosure over a long list has a row's padding. */
+
+    :where(.doc) .doc-article .fold-all > summary {
+      padding-block: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Hub cards share one neutral ground in dark mode; the specialists card keeps its names at the bottom. */
+
+    :root:not([data-theme='light']) .doc .hub-kinds a {
+      background: var(--surface);
+    }
+
+    .doc .hub-kinds [data-kind='agent'] .hub-kind-rows {
+      margin-block-start: auto;
+    }
+
+    :where(.doc) .hub-kind-about {
+      font-weight: 400;
+    }
+
+    /* Arabic card descriptions have the line height of Arabic prose. */
+
+    :lang(ar) :where(.doc) .hub-kind-about {
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    /* The comparison's two lines sit tight; one small size in the specialists' rows. */
+
+    .doc .pair p,
+    .doc .pair p + p {
+      margin: 0;
+    }
+
+    .doc .card-say {
+      font-size: 0.875rem;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* ---------- The side list, "on this page" and the page head ---------- */
+
+    :lang(ar) :where(.doc) .tree small,
+    :lang(ar) :where(.doc) .tree summary {
+      font-size: max(0.875rem, 1em);
+      letter-spacing: 0;
+    }
+
+    :root[data-theme='light']
+      :is(.toc a:not([aria-current]), .toc-mini a, .doc .crumbs a, .tree a:not([aria-current])) {
+      color: color-mix(in srgb, var(--paper-ink) 74%, transparent);
+    }
+
+    /* Light mode: the head's black block has light words. */
+
+    :root[data-theme='light'] :where(.doc) .doc-head .doc-summary {
+      color: color-mix(in srgb, var(--dark-ivory) 55%, var(--dark-muted));
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main h1,
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main h1 bdi {
+      color: var(--dark-ivory);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main h1 em {
+      color: var(--block-accent);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main .crumbs,
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main .crumbs a,
+    :root[data-theme='light'] :where(.doc) .doc-head .board-main .crumbs span {
+      color: var(--block-muted);
+    }
+  }
+}

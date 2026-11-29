@@ -30,9 +30,6 @@ export const SOURCE_URL = 'github.com/DiyarFirasmusa/wajiha-kit';
 export const APP_DOWNLOAD = 'https://claude.com/download';
 export const LOCAL_URL = 'localhost:5173';
 
-/** A week of orders, as fractions of the tallest bar (literal class names, so Tailwind sees them). */
-export const WEEK_BARS = ['h-2/5', 'h-3/5', 'h-1/2', 'h-3/4', 'h-2/3', 'h-7/8', 'h-full'] as const;
-
 export const BUILD_CHANGES = {
   website: [
     { mark: '+', text: 'features/shop/' },

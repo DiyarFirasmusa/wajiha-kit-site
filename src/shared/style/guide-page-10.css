@@ -1,0 +1,321 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    .doc .doc-article .crosses {
+      padding: 0;
+    }
+
+    .doc .doc-article .crosses li::before {
+      width: 0.75rem;
+      background: color-mix(in srgb, var(--ivory) 45%, transparent);
+    }
+
+    /* ---- One disclosure: a flat row with a hairline and the turquoise plus that turns into a minus ---- */
+
+    .doc :is(.folds, .questions) {
+      border-block-start: 1px solid var(--line);
+    }
+
+    .doc :is(.fold, .questions details) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-block-end: 1px solid var(--line);
+      border-radius: 0;
+      background: none;
+    }
+
+    .doc .block > .fold {
+      margin-block-start: 1.25rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    .doc :is(.fold, .questions details, .toc-mini) > summary {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 3.25rem;
+      padding-block: 0.75rem;
+      color: var(--ivory);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.45;
+      list-style: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    :lang(ar) .doc :is(.fold, .questions details) > summary {
+      font-size: 1.125rem;
+    }
+
+    .doc :is(.fold, .questions details, .toc-mini) > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .doc :is(.fold, .questions details, .toc-mini) > summary::after {
+      content: '';
+      flex: none;
+      width: 0.875rem;
+      height: 0.875rem;
+      margin-inline-start: auto;
+      background:
+        linear-gradient(var(--turq), var(--turq)) center / 100% 2px no-repeat,
+        linear-gradient(var(--turq), var(--turq)) center / 2px 100% no-repeat;
+      font: inherit;
+      rotate: none;
+      /* (The live site grew the bar of the plus; background-size may not move here, so it changes at once.) */
+    }
+
+    .doc :is(.fold, .questions details, .toc-mini)[open] > summary::after {
+      content: '';
+      background-size:
+        100% 2px,
+        2px 0;
+      rotate: none;
+    }
+
+    .doc :is(.fold, .questions details) > summary:hover {
+      color: var(--turq-text);
+    }
+
+    .doc :is(.fold, .questions details, .toc-mini) > summary:focus-visible {
+      outline: 2px solid var(--turq);
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    .doc .fold > summary > code {
+      margin-inline-start: auto;
+      padding: 0;
+      background: none;
+      color: var(--faint);
+      font: 500 0.8125rem/1.4 var(--code);
+    }
+
+    .doc :is(.fold, .questions details) > :not(summary) {
+      max-width: var(--measure);
+      margin-block: 0 1.25rem;
+    }
+
+    .doc .fold > :is(.source-doc, pre, .command, .tags) {
+      max-width: none;
+    }
+
+    .doc .questions details > p {
+      padding: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .doc :is(.fold, .questions details, .toc-mini) > summary,
+      .doc :is(.fold, .questions details, .toc-mini) > summary::after {
+        transition: none;
+      }
+    }
+
+    /* ---- Code you read: one quiet window, dark in both themes, left to right ---- */
+
+    .doc .doc-article :is(.block pre, .source-doc pre, .fold pre, .script-about) {
+      max-width: 100%;
+      margin-block: 0.75rem;
+      padding: 1rem 1.125rem;
+      overflow-x: auto;
+      border: 1px solid color-mix(in srgb, var(--dark-ivory) 12%, transparent);
+      border-radius: 0.7rem;
+      background: var(--code-ground);
+      color: var(--code-ink);
+      font: 500 0.8125rem/1.65 var(--code);
+      direction: ltr;
+      text-align: start; /* direction is ltr, so start is its left */
+    }
+
+    .doc .doc-article :is(.block pre, .source-doc pre, .fold pre) code {
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
+
+    .doc .doc-article .script-about {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Names of files, commands and settings in a sentence: code in ivory, not a link colour. */
+
+    .doc .doc-article :is(p, li, dd, h3) > code {
+      padding: 0.12em 0.35em;
+      border-radius: 0.3rem;
+      background: color-mix(in srgb, var(--ivory) 7%, transparent);
+      color: var(--ivory);
+      font: 500 0.875em/1 var(--code);
+    }
+
+    /* The text of a source file shown in a fold. */
+
+    .doc .source-doc {
+      font-size: var(--small);
+      line-height: 1.65;
+    }
+
+    .doc .source-doc h3::before {
+      background: color-mix(in srgb, var(--ivory) 35%, transparent);
+    }
+
+    .doc .source-doc th {
+      background: color-mix(in srgb, var(--ivory) 6%, transparent);
+    }
+
+    /* ---- The one fixed way out to the original file ---- */
+
+    .doc .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2.75rem;
+      margin-block-start: 0.75rem;
+      color: var(--ivory);
+      font-size: var(--small);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--turq) 70%, transparent);
+      text-underline-offset: 0.3em;
+    }
+
+    .doc .source-link::after {
+      content: '\2197';
+      color: var(--turq-text);
+    }
+
+    [dir='rtl'] .doc .source-link::after {
+      content: '\2196';
+    }
+
+    .doc .source-link:hover {
+      color: var(--turq-text);
+    }
+
+    /* ---- What you can say: the prompt row, and the name to call in the command window ---- */
+
+    .doc .doc-article .prompt {
+      max-width: var(--measure);
+      margin-block: 0 0.625rem;
+    }
+
+    .doc .by-name {
+      margin-block: 1.25rem 0.5rem;
+      color: var(--muted);
+    }
+
+    .doc .block > .command {
+      max-width: var(--measure);
+    }
+
+    /* ---- Pills: a plain fact is quiet, a pill you can open is a link ---- */
+
+    .doc .doc-article .tags {
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+    }
+
+    .doc .doc-article .tags li {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+    }
+
+    .doc .doc-article .tags a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding-inline: 0.85rem;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+
+    .doc .doc-article .tags a:hover {
+      color: var(--turq-text);
+    }
+
+    @media (pointer: coarse) {
+      .doc .doc-article .tags a {
+        min-height: 2.75rem;
+      }
+    }
+
+    /* ---- Lists of skills and specialists: flat rows you can press, the sentence to say last ---- */
+
+    .doc .doc-article .cards {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border-block-end: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .doc .doc-article .cards > li {
+      border-block-start: 1px solid var(--line);
+    }
+
+    .doc .doc-article .card {
+      display: grid;
+      gap: 0.3rem;
+      height: auto;
+      margin-inline: -0.75rem;
+      padding: 0.9rem 0.75rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: none;
+      color: var(--muted);
+      font-size: var(--small);
+      font-weight: 400;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .doc .doc-article .card:hover {
+      border: 0;
+      background: color-mix(in srgb, var(--ivory) 4%, transparent);
+    }
+
+    .doc .doc-article .card strong {
+      color: var(--ivory);
+      font: 600 1.0625rem/1.35 var(--latin);
+      transition: color 0.2s;
+    }
+
+    .doc .doc-article .card:hover strong {
+      color: var(--turq-text);
+    }
+
+    .doc .doc-article .card > span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .doc .doc-article .card-say {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.6rem;
+      margin: 0.15rem 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .doc .doc-article .card-say em {
+      color: var(--faint);
+      font-size: 0.8125rem;
+      font-style: normal;
+    }
+
+    .doc .doc-article .card-say q {
+      color: var(--ivory);
+      font: 400 var(--small) / 1.5 var(--type);
+      quotes: none;
+    }
+  }
+}

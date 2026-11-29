@@ -2,15 +2,13 @@ import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Block } from '@/shared/components/guide/block';
 import { CommandBox } from '@/shared/components/guide/command-box';
+import { Folds } from '@/shared/components/guide/fold';
 import { GuideFrame } from '@/shared/components/guide/guide-frame';
 import { GuideLink } from '@/shared/components/guide/guide-link';
 import { Source } from '@/shared/components/guide/source';
 import { TermRows } from '@/shared/components/guide/term-rows';
 
 const route = getRouteApi('/$locale/modes');
-
-const LINK =
-  'text-text mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4';
 
 /** /modes: what each working mode is, why it exists, what the safety checks hold, and the report styles. */
 export function ModesPage() {
@@ -28,7 +26,7 @@ export function ModesPage() {
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="intro" title={t('modes.intro')} lead={t('modes.introText')} />
       <Block id="switch" tone="act" title={t('modes.switching')} lead={t('modes.switchingLead')}>
-        <ol data-tone="act" className="guide-numbered space-y-4">
+        <ol className="explained">
           {topic.commands.map((command) => (
             <li key={command}>
               <CommandBox command={command} />
@@ -38,46 +36,39 @@ export function ModesPage() {
       </Block>
       {topic.groups.map(({ id, title, lead, modes }) => (
         <Block key={id} id={id} title={title} lead={lead}>
-          <div className="space-y-8">
-            {modes.map(({ name, text, why, held }) => (
-              <div key={name}>
-                <h3
-                  id={`mode-${name}`}
-                  className="text-text mb-2 scroll-mt-24 text-lg font-semibold"
-                >
-                  <code dir="ltr" className="font-mono">
-                    {name}
-                  </code>
-                </h3>
-                <TermRows
-                  rows={[
-                    { key: 'is', term: t('modes.is'), text },
-                    { key: 'why', term: t('modes.why'), text: why },
-                    { key: 'held', term: t('modes.held'), text: held },
-                  ]}
-                />
-              </div>
-            ))}
-          </div>
+          {modes.map(({ name, text, why, held }) => (
+            <div key={name} className="question">
+              <h3 id={`mode-${name}`}>
+                <code dir="ltr">{name}</code>
+              </h3>
+              <TermRows
+                rows={[
+                  { key: 'is', term: t('modes.is'), text },
+                  { key: 'why', term: t('modes.why'), text: why },
+                  { key: 'held', term: t('modes.held'), text: held },
+                ]}
+              />
+            </div>
+          ))}
         </Block>
       ))}
       <Block id="enforced" title={t('modes.honest')}>
-        <p className="text-muted max-w-prose">{t('modes.honestText')}</p>
-        <p className="flex flex-wrap gap-x-8">
-          <GuideLink locale={locale} target={topic.skill} className={LINK}>
+        <p className="big">{t('modes.honestText')}</p>
+        <p className="links">
+          <GuideLink locale={locale} target={topic.skill} className="source">
             {t('modes.skill')}
           </GuideLink>
-          <GuideLink locale={locale} target={topic.settings} className={LINK}>
+          <GuideLink locale={locale} target={topic.settings} className="source">
             {t('modes.config')}
           </GuideLink>
         </p>
       </Block>
       <Block id="report" title={t('modes.report')} lead={t('modes.reportLead')}>
-        <div className="border-border border-t">
+        <Folds>
           {topic.reports.map(({ source, label }) => (
             <Source key={source.file} source={source} label={label} />
           ))}
-        </div>
+        </Folds>
       </Block>
     </GuideFrame>
   );

@@ -1,0 +1,288 @@
+/* guide, copied from the live site (layer shared); see guide.css. */
+@layer components {
+  @layer guide-shared {
+    /* In film mode a section's top is exactly the frame it starts on. */
+
+    :where(.doc) .column:focus {
+      outline: none;
+    }
+
+    /* ---- old stage.css ---- */
+
+    :where(.doc) .column {
+      padding-inline: var(--edge);
+    }
+
+    /* Motion is the rule here, never the exception. All of it waits for the visitor's own setting. */
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Whatever opens, opens. */
+
+      /* The live site's "lit" also grew a background-size from 0; only its fade may move here. */
+      @keyframes guide-lit {
+        from {
+          opacity: 0.4;
+        }
+      }
+    }
+
+    /* Less motion, in one place: the parts that move on their own or on hover stand still. !important because this has to
+   beat every animation, transition and hover shift set anywhere else, in any layer. */
+
+    @media (prefers-reduced-motion: reduce) {
+      :where(.doc) .board .board-top * {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    /* The search fields' focus ring beats the fields' own `outline: none`, wherever that is set. */
+
+    :where(.doc) .tree-search input:focus-visible,
+    :where(.doc) .finder input:focus-visible {
+      outline: 2px solid var(--turq);
+      outline-offset: 2px;
+    }
+
+    /* The pause button in the corner of the chat stops every animation on the page. */
+
+    :where(.doc) :root.is-paused *,
+    :where(.doc) :root.is-paused *::before {
+      animation-play-state: paused;
+    }
+
+    /* The commands in a message, on every page. */
+
+    :where(.doc) .msg-command {
+      margin-block: 0.375rem;
+      color: var(--ivory);
+      font: 500 0.8125rem / 1.6 var(--code);
+      direction: ltr;
+      text-align: start; /* the element is left to right (dir or direction), so start is its left */
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    :where(.doc) .msg-line {
+      display: block;
+    }
+
+    /* Search fields: 16px so a phone does not zoom in, and tall enough to press. */
+
+    @media (width < 56.25rem) {
+      :where(.doc) input[type='search'] {
+        min-height: 2.75rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* ---------- Identity: the mark, put together part by part down the home page ---------- */
+
+    :where(.doc) #example {
+      --sec: var(--dark-accent);
+    }
+
+    :where(.doc) #install {
+      --sec: var(--dark-accent);
+    }
+
+    :where(.doc) #example,
+    :where(.doc) #install {
+      position: relative;
+    }
+
+    /* =====================================================================================================
+   THE BOARD: the mark made big, and the one layout of the home page.
+   A dark bar on top, a main block, a tall turquoise side column, a dark note bar below. Every part of the page
+   is this board, under its title, as wide as the column. The main block says what the part is about: you act =
+   orange, you look = dark ink. The side column holds what you get. The action of a part is the pill at the end
+   of its note bar. On the dark theme each block is a dark surface with its colour as an edge and a tint; in
+   light mode (theme-light.css) the blocks are the solid colours of the mark.
+   ===================================================================================================== */
+
+    :where(.doc) .board {
+      --tone: var(--accent);
+      --side: var(--turq);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      direction: ltr;
+    }
+
+    :where(.doc) .board.tone-ink {
+      --tone: color-mix(in srgb, var(--dark-ivory) 2%, var(--console-strip));
+    }
+
+    :where(.doc) .board > * {
+      min-width: 0;
+      margin: 0;
+    }
+
+    :where(.doc) .board-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.65rem 1.1rem;
+      border: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
+      background: var(--console-strip);
+      color: var(--dark-ivory);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-radius: 0.7rem;
+    }
+
+    :where(.doc) .board-top {
+      grid-column: 1 / -1;
+      font-family: var(--code);
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+    }
+
+    :where(.doc) .board-main {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 0.9rem;
+      border-radius: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    :where(.doc) .board-top svg {
+      flex: none;
+    }
+
+    [dir='rtl'] :where(.doc) .board-top,
+    [dir='rtl'] :where(.doc) .board-main {
+      direction: rtl;
+    }
+
+    [dir='rtl'] :where(.doc) .board-top {
+      font-family: var(--type);
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    @media (width < 48rem) {
+      :where(.doc) .board {
+        grid-template-rows: none;
+      }
+
+      :where(.doc) .board-top,
+      :where(.doc) .board-main {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      :where(.doc) .board-main {
+        padding: 0.6rem;
+        border-radius: 1.1rem;
+      }
+    }
+
+    /* ---------- The board, tightened after the design review ---------- */
+
+    :where(.doc) .board {
+      gap: 0.5rem;
+    }
+
+    /* A side column of what you need is neutral: it is not what you get. */
+
+    :where(.doc) .board-main {
+      border-radius: 0.9rem;
+    }
+
+    /* What sits in the main block is centred in it, so a short drawing never leaves an empty band under it. */
+
+    :where(.doc) .board-main > * {
+      width: 100%;
+    }
+
+    /* The side column is wide enough for its sentences. */
+
+    :where(.doc) .board {
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.3fr);
+    }
+
+    @media (width < 48rem) {
+      :where(.doc) .board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* A command is one line you can scroll, never broken in the middle of a flag. */
+
+    :where(.doc) .msg-command {
+      display: block;
+    }
+
+    /* Headings and strong words are ink, whatever gradient or white they had. */
+
+    :root[data-theme='light']
+      :where(.doc)
+      :is(h1, h2, h3, h4, strong, th):not(.board *):not(.chat *):not(.browser *):not(.ba *) {
+      color: var(--ivory);
+      -webkit-text-fill-color: currentColor;
+    }
+
+    /* Active items and titles that were hard-coded white are ink on ivory. */
+
+    :root[data-theme='light']
+      :is(
+        .top-nav a[aria-current],
+        .menu nav [aria-current],
+        .tree a[aria-current],
+        .doc .pager a bdi,
+        .toc a[aria-current],
+        .foot-logo,
+        .foot-title,
+        .foot-logo bdi
+      ) {
+      color: var(--ivory);
+    }
+
+    /* =====================================================================================================
+   LIGHT MODE, TUNED: airy paper with dark screens.
+   The bars of the boards are paper-dark (not black), the "look" block is a warm grey, the blocks of "you act"
+   and "you get" are the solid colours of the mark, and only the drawings of the Claude app stay dark.
+   ===================================================================================================== */
+
+    :root[data-theme='light'] :where(.doc) .board-top {
+      border-color: color-mix(in srgb, var(--paper-ink) 14%, transparent);
+      background: var(--paper-sunk);
+      color: var(--paper-ink);
+    }
+
+    /* Commands never break at a hyphen: they scroll inside their own window. */
+
+    @media (width < 48rem) {
+      /* The opening bar's label is one line: no capitals, the mark beside it. */
+      :where(.doc) .board-top {
+        letter-spacing: 0.02em;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+    }
+
+    /* The comparison keeps a real height on a phone, and the drag pill never covers the cards. */
+
+    @media (width < 48rem) {
+      /* One layout for the opening bar in both languages: the mark and one line of words. */
+
+      :where(.doc) .board-top > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    /* Light mode: small coloured text uses the deeper tones. */
+
+    :root[data-theme='light'] :where(.doc) [data-tree-group] > summary span {
+      color: var(--amber);
+    }
+  }
+}

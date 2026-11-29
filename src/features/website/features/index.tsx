@@ -27,24 +27,20 @@ export function FeaturesPage() {
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="inventory" title={topic.inventory.title}>
-        <dl className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
-          {topic.inventory.items.map(({ amount, label }) => (
-            <div key={label} className="flex flex-col gap-2">
-              <dt className="text-text text-4xl font-semibold">{amount}</dt>
-              <dd className="text-muted">{label}</dd>
-            </div>
-          ))}
-        </dl>
+        <TermRows
+          variant="inventory"
+          rows={topic.inventory.items.map(({ amount, label }) => ({
+            key: label,
+            term: amount,
+            text: label,
+          }))}
+        />
       </Block>
       {topic.groups.map(({ id, title, items, detail }) => (
         <Block key={id} id={id} title={title}>
           <TermRows rows={items.map(({ name, text }) => ({ key: name, term: name, text }))} />
           {detail === undefined ? null : (
-            <GuideLink
-              locale={locale}
-              target={{ kind: 'page', id: detail }}
-              className="text-text mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
-            >
+            <GuideLink locale={locale} target={{ kind: 'page', id: detail }} className="source">
               {t('features.readMore')}
             </GuideLink>
           )}

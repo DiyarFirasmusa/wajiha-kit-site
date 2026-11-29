@@ -1,0 +1,332 @@
+/* The live home page's rules, part 22 of 27: see home.css. */
+@layer components {
+  :where(.home) .vs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+    display: grid;
+  }
+
+  :where(.home) .vs-side {
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    margin: 0;
+    display: grid;
+  }
+
+  :where(.home) .vs-label {
+    align-items: center;
+    gap: 0.7rem;
+    display: flex;
+  }
+
+  :where(.home) .vs-label > span {
+    line-height: 1.3;
+    display: grid;
+  }
+
+  :where(.home) .vs-label b {
+    font-size: 1.0625rem;
+  }
+
+  :where(.home) .vs-label small {
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  :where(.home) .vs-label .ba-mark {
+    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
+    border-radius: 0.5rem;
+    block-size: 1.9rem;
+    inline-size: 1.9rem;
+    padding: 0.3rem;
+  }
+
+  :where(.home) .vs-label .ba-spark {
+    block-size: 1.9rem;
+    inline-size: 1.9rem;
+  }
+
+  :where(.home) .vs-verdict {
+    border-radius: 50%;
+    place-items: center;
+    block-size: 1.75rem;
+    inline-size: 1.75rem;
+    margin-inline-start: auto;
+    font-style: normal;
+    font-weight: 700;
+    display: grid;
+  }
+
+  :where(.home) .is-bad .vs-verdict {
+    color: var(--bad);
+    background: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 18%,
+      transparent
+    );
+  }
+
+  :where(.home) .is-good .vs-verdict {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    background: color-mix(in srgb, var(--dark-turq) 20%, transparent);
+  }
+
+  :where(.home) .vs-window {
+    font-size: clamp(0.5rem, 0.15rem + 0.55vw, 0.75rem);
+  }
+
+  :where(.home) .vs-window .browser-bar {
+    font-size: 1rem;
+  }
+
+  :where(.home) .vs .dash {
+    block-size: 27em;
+    min-block-size: 0;
+    padding-block-start: 0;
+  }
+
+  :where(.home) .vs .dash-error,
+  :where(.home) .vs .dash-top,
+  :where(.home) .vs .dash-stats,
+  :where(.home) .vs .dash-panels {
+    position: relative;
+  }
+
+  :where(.home) .vs-pin {
+    z-index: 2;
+    block-size: 1.9em;
+    inline-size: 1.9em;
+    font: 700 1em / 1 var(--latin);
+    border: 2px solid var(--board-ink);
+    border-radius: 50%;
+    place-items: center;
+    block-size: 1.6rem;
+    inline-size: 1.6rem;
+    font-size: 0.8125rem;
+    display: grid;
+    position: absolute;
+    inset-block-start: -0.8em;
+    inset-inline-end: -0.6em;
+  }
+
+  :where(.home) .is-bad .vs-pin {
+    background: var(--bad);
+    color: color-mix(in srgb, var(--block-accent) 4%, var(--board-main));
+  }
+
+  :where(.home) .is-good .vs-pin {
+    color: color-mix(in srgb, var(--turq-deep) 31%, var(--board-main));
+    background: var(--dark-turq);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .vs[data-alive] .vs-pin {
+      animation: 4s infinite home-vs-pin;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .vs[data-alive] .dash-stats .vs-pin {
+      animation-delay: 0.4s;
+    }
+
+    :where(.home) .vs[data-alive] .dash-panels .vs-pin {
+      animation-delay: 0.8s;
+    }
+
+    :where(.home) .vs[data-alive] .dash:not(.is-broken) .dash-bars i {
+      transform-origin: bottom;
+      animation: 6s infinite home-dash-grow;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  @media (max-width: 860px) {
+    :where(.home) .vs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    :where(.home) .vs-window {
+      font-size: clamp(0.5rem, 0.2rem + 1.4vw, 0.75rem);
+    }
+  }
+
+  :where(.home) .vs [data-n] {
+    transition:
+      outline-color 0.3s,
+      box-shadow 0.3s,
+      opacity 0.3s,
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  :where(.home) .vs .dash [data-n] {
+    outline-offset: 0.25em;
+    border-radius: 0.6em;
+    outline: 2px solid transparent;
+  }
+
+  :where(.home) .vs-pin {
+    transition:
+      scale 0.35s var(--spring, ease),
+      box-shadow 0.35s;
+  }
+
+  :where(.home) .is-bad:is([data-on='1'], [data-on='2'], [data-on='3']) .dash [data-n] {
+    opacity: 0.55;
+  }
+
+  :where(.home) .is-good:is([data-on='1'], [data-on='2'], [data-on='3']) .dash [data-n] {
+    opacity: 0.6;
+  }
+
+  :where(.home) .vs-side[data-on='1'] .dash [data-n='1'],
+  :where(.home) .vs-side[data-on='2'] .dash [data-n='2'],
+  :where(.home) .vs-side[data-on='3'] .dash [data-n='3'] {
+    opacity: 1;
+  }
+
+  :where(.home) .is-bad[data-on='1'] .dash [data-n='1'],
+  :where(.home) .is-bad[data-on='2'] .dash [data-n='2'],
+  :where(.home) .is-bad[data-on='3'] .dash [data-n='3'] {
+    outline-color: var(--bad);
+    box-shadow: 0 0 0 0.5em
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 12.2%,
+        transparent
+      );
+  }
+
+  :where(.home) .is-good[data-on='1'] .dash [data-n='1'],
+  :where(.home) .is-good[data-on='2'] .dash [data-n='2'],
+  :where(.home) .is-good[data-on='3'] .dash [data-n='3'] {
+    outline-color: var(--dark-turq);
+    box-shadow: 0 0 0 0.5em color-mix(in srgb, var(--dark-turq) 12.2%, transparent);
+  }
+
+  :where(.home) .vs-side[data-on='1'] [data-n='1'] > .vs-pin,
+  :where(.home) .vs-side[data-on='2'] [data-n='2'] > .vs-pin,
+  :where(.home) .vs-side[data-on='3'] [data-n='3'] > .vs-pin {
+    scale: 1.3;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .vs-window[data-tilt] {
+      transform: perspective(70rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition:
+        transform 0.5s var(--glide, ease),
+        border-color 0.3s;
+    }
+
+    :where(.home) .vs[data-alive] .vs-pin {
+      animation: none;
+    }
+  }
+
+  :where(.home) .vs {
+    position: relative;
+  }
+
+  @media (min-width: 901px) {
+    :where(.home) .vs {
+      column-gap: 9rem;
+    }
+  }
+
+  :where(.home) .vs-mid {
+    z-index: 5;
+    pointer-events: none;
+    justify-items: center;
+    gap: 0.45rem;
+    display: grid;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+
+  [dir='rtl'] :where(.home) .vs-mid {
+    translate: 50% -50%;
+  }
+
+  :where(.home) .vs-mid:before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--dark-ivory) 25.1%, transparent) 30% 70%,
+      transparent
+    );
+    inline-size: 1px;
+    position: absolute;
+    inset-block: -9rem;
+    inset-inline-start: 50%;
+  }
+
+  :where(.home) .vs-mid b {
+    white-space: nowrap;
+    background: var(--board-main);
+    border: 1px solid;
+    border-radius: 999px;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: inline-flex;
+    box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--board-main) 90.2%, transparent);
+  }
+
+  :where(.home) .vs-mid i {
+    font-style: normal;
+  }
+
+  :where(.home) .vs-mid span {
+    color: var(--faint);
+    background: var(--board-main);
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  :where(.home) .vs-mid .is-bad {
+    color: color-mix(in srgb, var(--paper) 33%, var(--accent-bright));
+    border-color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-faint) 2%, var(--accent-bright)) 54.9%,
+      transparent
+    );
+  }
+
+  :where(.home) .vs-mid .is-good {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    border-color: color-mix(in srgb, var(--dark-turq) 54.9%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .vs-mid .is-bad i {
+      animation: 1.6s ease-in-out infinite home-vs-point-bad;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .vs-mid .is-good i {
+      animation: 1.6s ease-in-out infinite home-vs-point-good;
+      animation-play-state: var(--play, running);
+    }
+
+    [dir='ltr'] :where(.home) .vs-mid .is-bad i {
+      animation-name: home-vs-point-good;
+    }
+
+    [dir='ltr'] :where(.home) .vs-mid .is-good i {
+      animation-name: home-vs-point-bad;
+    }
+  }
+
+  @media (max-width: 900px) {
+    :where(.home) .vs-mid {
+      display: none;
+    }
+  }
+}

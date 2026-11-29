@@ -1,0 +1,144 @@
+/* guide, copied from the live site (layer live); see guide.css. */
+@layer components {
+  /* The part you are reading: its square turns orange and grows, the others stay quiet. */
+
+  .doc .block > h2::before {
+    transition:
+      background-color 0.35s,
+      scale 0.45s var(--spring, ease);
+  }
+
+  /* (The live site grew the title's line while you read, a background-size transition; only transform and opacity
+     may move here, so it changes at once.) */
+
+  .doc .block.is-reading > h2::before {
+    background: var(--accent);
+    scale: 1.25;
+  }
+
+  /* Its line under the title (touch.css draws it as the part rises) grows longer while you read it. */
+
+  .doc .doc-article section.block.is-reading > h2 {
+    background-size: calc(var(--p, 1) * 7rem) 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The head of the page leans toward the mouse, like the windows on the home page. */
+    :where(.doc) .doc-head[data-tilt] {
+      transform: perspective(70rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.5s var(--glide, ease);
+    }
+
+    /* The mark in the head puts its four blocks together when the page opens. */
+    :where(.doc) .doc-mark rect {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: live-block 0.7s var(--spring, ease) both;
+    }
+
+    :where(.doc) .doc-mark .b1 {
+      animation-delay: 0.08s;
+    }
+
+    :where(.doc) .doc-mark .b2 {
+      animation-delay: 0.16s;
+    }
+
+    :where(.doc) .doc-mark .b3 {
+      animation-delay: 0.24s;
+    }
+
+    @keyframes live-block {
+      from {
+        opacity: 0;
+        scale: 0.3;
+      }
+    }
+
+    /* The coloured last word of the title is underlined. (The live site drew the line in as the page opened, a
+       background-size animation; only transform and opacity may move here, so it is there from the start.) */
+    :where(.doc) .doc-head h1 em {
+      background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 2px;
+    }
+
+    [dir='rtl'] :where(.doc) .doc-head h1 em {
+      background-position: 100% 100%;
+    }
+
+    /* The path of first steps: the row you point at lifts its number into a full orange square and moves its words in. */
+    .doc .hub-path > li {
+      transition: background-color 0.3s;
+    }
+
+    .doc .hub-path > li::before {
+      transition:
+        background-color 0.3s,
+        color 0.3s,
+        scale 0.4s var(--spring, ease),
+        rotate 0.4s var(--spring, ease);
+    }
+
+    .doc .hub-path p {
+      transition:
+        translate 0.4s var(--spring, ease),
+        color 0.3s;
+    }
+
+    .doc .hub-path > li:hover {
+      background: color-mix(in srgb, var(--ivory) 3%, transparent);
+    }
+
+    .doc .hub-path > li:hover::before {
+      background: var(--accent);
+      color: var(--paper-ink);
+      scale: 1.12;
+      rotate: -6deg;
+    }
+
+    .doc .hub-path > li:hover p {
+      translate: 4px 0;
+      color: var(--ivory);
+    }
+
+    [dir='rtl'] .doc .hub-path > li:hover p {
+      translate: -4px 0;
+    }
+
+    /* The lists of pages: the row you point at moves in a little. */
+    .doc .index li {
+      transition: translate 0.35s var(--spring, ease);
+    }
+
+    .doc .index li:hover {
+      translate: 4px 0;
+    }
+
+    [dir='rtl'] .doc .index li:hover {
+      translate: -4px 0;
+    }
+
+    /* Next and back at the end of a page: the arrow side leans the way it goes. */
+    .doc .pager a {
+      transition:
+        translate 0.4s var(--spring, ease),
+        border-color 0.3s;
+    }
+
+    .doc .pager a:hover {
+      translate: 0 -3px;
+      border-color: var(--accent);
+    }
+
+    .doc .pager a:active {
+      translate: 0 1px;
+    }
+  }
+
+  /* THE PAGE ANSWERS THE HAND ON WORDS (2026-11-29): selected text takes the kit's colours and a small "Copy" pill
+   rises above it (client/select.ts); section titles catch a light that sweeps across them when pointed at, and the
+   lines under them lift a little. Loaded from Layout.astro after site.css, so it sits above the layers. */
+
+  :where(.doc) code::selection {
+    background: color-mix(in srgb, var(--dark-turq) 40%, transparent);
+  }
+}

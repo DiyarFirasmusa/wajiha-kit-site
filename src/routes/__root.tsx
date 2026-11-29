@@ -14,7 +14,6 @@ import { getFixedT } from '@/shared/lib/i18n/create-i18n';
 import { DEFAULT_LOCALE, directionOf, localeFromPath, toLocale } from '@/shared/lib/i18n/languages';
 import { failedMeta, failureOf } from '@/shared/lib/seo/failed-page';
 import { PRELOAD_FONTS } from '@/shared/style/fonts';
-import { THEME_INIT_SCRIPT } from '@/shared/utils/theme';
 import appCss from '@/shared/style/styles.css?url';
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -43,7 +42,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
           crossOrigin: 'anonymous' as const,
         })),
       ],
-      scripts: [{ children: THEME_INIT_SCRIPT }],
     };
   },
   shellComponent: RootDocument,
@@ -54,8 +52,8 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const { i18n } = useRouter().options.context;
   const locale = toLocale(i18n.language);
   return (
-    // data-theme is set by the inline script before first paint, so React must not complain about it.
-    <html lang={locale} dir={directionOf(locale)} suppressHydrationWarning>
+    // The site is dark only (the Wajiha identity): data-theme is fixed, so every light rule stays off.
+    <html lang={locale} dir={directionOf(locale)} data-theme="dark">
       <head>
         <ThemeColorMeta />
         <HeadContent />

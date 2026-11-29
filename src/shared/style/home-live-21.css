@@ -1,0 +1,241 @@
+/* The live home page's rules, part 21 of 27: see home.css. */
+@layer components {
+  :where(.home) .dash-side {
+    grid-template-rows: auto repeat(4, auto) 1fr;
+  }
+
+  :where(.home) .dash-logo {
+    align-items: center;
+    gap: 0.5em;
+    display: flex;
+  }
+
+  :where(.home) .dash-mark {
+    background: linear-gradient(135deg, var(--accent) 55%, var(--turq) 55%);
+    border-radius: 0.3em;
+    block-size: 1.1em;
+    inline-size: 1.1em;
+  }
+
+  :where(.home) .dash-side > span {
+    align-items: center;
+    gap: 0.55em;
+    display: flex;
+  }
+
+  :where(.home) .dash-side > span > i {
+    inline-size: 1.1em;
+    color: var(--faint);
+    text-align: center;
+    font-style: normal;
+  }
+
+  :where(.home) .dash-side .is-on > i {
+    color: color-mix(in srgb, var(--paper) 21%, var(--k-agent));
+  }
+
+  :where(.home) .dash-side em {
+    background: var(--accent);
+    color: var(--paper-ink);
+    font: 600 0.8em / 1.5 var(--latin);
+    border-radius: 0.4em;
+    margin-inline-start: auto;
+    padding: 0 0.45em;
+  }
+
+  :where(.home) .dash-user {
+    color: var(--faint);
+    border-block-start: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    align-self: end;
+    margin-block-start: 0.5em;
+    font-size: 0.85em;
+    border-radius: 0;
+    padding-block-start: 0.7em;
+  }
+
+  .home.home .dash-user {
+    border-radius: 0;
+    padding-block-start: 0.7em;
+  }
+
+  :where(.home) .dash-avatar {
+    block-size: 1.6em;
+    inline-size: 1.6em;
+    color: var(--amber, var(--dark-amber));
+    font: normal 600 0.75em / 1 var(--type);
+    background: color-mix(in srgb, var(--dark-accent) 22%, transparent);
+    border-radius: 50%;
+    flex: none;
+    place-items: center;
+    display: inline-grid;
+  }
+
+  :where(.home) .dash-title {
+    display: grid;
+  }
+
+  :where(.home) .dash-title small {
+    color: var(--faint);
+    font-size: 0.8em;
+  }
+
+  :where(.home) .dash:not(.is-broken) .dash-stats span {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  :where(.home) .dash-stats em {
+    color: var(--faint);
+    font: normal 600 0.8em var(--latin);
+    grid-area: 1/2;
+    align-self: start;
+  }
+
+  :where(.home) .dash-stats em.is-up {
+    color: color-mix(in srgb, var(--paper) 21%, var(--k-agent));
+  }
+
+  :where(.home) .dash-panels {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 0.75em;
+    display: grid;
+  }
+
+  :where(.home) .dash:not(.is-broken) .dash-table p {
+    grid-template-columns: 4.5em minmax(0, 1fr) auto;
+    gap: 0.75em;
+    padding-block: 0.45em;
+    display: grid;
+  }
+
+  :where(.home) .dash-table p span {
+    white-space: nowrap;
+    align-items: center;
+    gap: 0.5em;
+    min-inline-size: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  :where(.home) .dash-table code {
+    color: var(--faint);
+    font: 0.85em var(--code);
+  }
+
+  :where(.home) .dash-head {
+    color: var(--faint);
+    font-size: 0.8em;
+  }
+
+  :where(.home) .dash:not(.is-broken) .dash-head span:last-child {
+    justify-self: end;
+  }
+
+  :where(.home) .dash-chart {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.75em;
+    grid-template-rows: auto 1fr;
+    gap: 0.6em;
+    padding: 0.75em 0.9em;
+    display: grid;
+  }
+
+  :where(.home) .dash-chart small {
+    color: var(--faint);
+    font-size: 0.8em;
+  }
+
+  :where(.home) .dash-bars {
+    align-items: flex-end;
+    gap: 0.35em;
+    min-block-size: 5em;
+    display: flex;
+  }
+
+  :where(.home) .dash-bars i {
+    block-size: var(--h);
+    background: color-mix(in srgb, var(--dark-turq) 54.9%, transparent);
+    border-radius: 0.25em 0.25em 0 0;
+    flex: 1;
+  }
+
+  :where(.home) .dash-bars i:last-child {
+    background: var(--accent);
+  }
+
+  :where(.home) .is-broken .dash-head {
+    font: 0.75em var(--code);
+    text-align: start;
+    gap: 1.2em;
+    display: flex;
+  }
+
+  :where(.home) .is-broken .dash-chart {
+    background: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 5.1%,
+      transparent
+    );
+    border-style: dashed;
+    border-color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 40%,
+      transparent
+    );
+    grid-template-rows: 1fr;
+    align-content: center;
+  }
+
+  :where(.home) .is-broken .dash-chart code {
+    color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--paper) 48%, var(--block-accent)) 85.1%,
+      transparent
+    );
+    font: 0.72em / 1.5 var(--code);
+    overflow-wrap: anywhere;
+  }
+
+  :where(.home) .is-broken .dash-side span:last-child {
+    font-family: var(--code);
+    font-size: 0.8em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) [data-alive] .dash:not(.is-broken) .dash-bars i {
+      transform-origin: bottom;
+      animation: 6s infinite home-dash-grow;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  @media (max-width: 720px) {
+    :where(.home) .dash-panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where(.home) .dash-chart,
+    :where(.home) .dash-user,
+    :where(.home) .dash-search {
+      display: none;
+    }
+  }
+
+  :where(.home) .ba-spark {
+    block-size: 1.7rem;
+    inline-size: 1.7rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--dark-accent) 18%, transparent);
+    border-radius: 0.5rem;
+    place-items: center;
+    font-size: 1rem;
+    font-style: normal;
+    display: grid;
+  }
+
+  @media (max-width: 720px) {
+    :where(.home) .ba-spark {
+      block-size: 1.3rem;
+      inline-size: 1.3rem;
+    }
+  }
+}

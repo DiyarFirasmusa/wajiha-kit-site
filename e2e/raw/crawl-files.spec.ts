@@ -24,6 +24,9 @@ test.describe('sitemap.xml', () => {
     request,
     baseURL,
   }) => {
+    // Every page of the site is fetched, and each one's other language again: 600+ requests. Alone this takes
+    // about 12 s; with the browser projects running it needs room.
+    test.setTimeout(150_000);
     const response = await request.get('/sitemap.xml');
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('xml');

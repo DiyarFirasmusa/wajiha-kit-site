@@ -1,0 +1,320 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    :where(.doc) .tree {
+      position: sticky;
+      inset-block-start: 0;
+      height: 100svh;
+      padding-block-start: var(--bar);
+      overflow: hidden;
+      border-inline-end: 1px solid var(--line);
+      background: color-mix(in srgb, var(--void) 90%, transparent);
+      pointer-events: auto;
+    }
+
+    :where(.doc) .tree > .tree-summary {
+      display: none;
+    }
+
+    :where(.doc) .tree-search {
+      display: none;
+    }
+
+    :where(.doc) .tree-search {
+      display: block;
+    }
+
+    :where(.doc) .tree-search input {
+      color: inherit;
+      font: inherit;
+      width: 100%;
+      min-height: 2.5rem;
+      padding-inline: 2.5rem 1rem;
+      background: color-mix(in srgb, var(--ivory) 4%, transparent);
+      font-size: 0.875rem;
+      transition:
+        border-color 0.2s,
+        background-color 0.2s;
+    }
+
+    :where(.doc) .tree-none {
+      padding-inline: 0.75rem;
+      color: var(--faint);
+      font-size: var(--small);
+    }
+
+    :where(.doc) .tree nav {
+      height: calc(100svh - var(--bar) - 68px);
+      padding: 0 0.75rem 2rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    :where(.doc) .tree nav summary {
+      border-block-end: 1px solid var(--line);
+      cursor: pointer;
+      list-style: none;
+      justify-content: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-height: 2.5rem;
+      padding-inline: 0.5rem;
+      color: var(--ivory);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    :where(.doc) .tree nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    :where(.doc) .tree nav summary span {
+      font-family: var(--latin);
+      margin-inline-start: 0;
+      padding: 0.05rem 0.5rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--gc) 14%, transparent);
+      color: var(--gc);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    :where(.doc) .tree small {
+      display: block;
+      padding-block: 0.625rem 0.125rem;
+      padding-inline: 0.75rem;
+      color: var(--faint);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    :where(.doc) .tree a {
+      display: flex;
+      align-items: center;
+      line-height: 1.3;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      position: relative;
+      min-height: 2.125rem;
+      margin-block: 1px;
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    :where(.doc) .tree a.is-name {
+      font-family: var(--latin);
+    }
+
+    :where(.doc) .tree a:hover {
+      color: var(--ivory);
+    }
+
+    :where(.doc) .tree a[aria-current] {
+      background: var(--ivory);
+      color: var(--void);
+    }
+
+    @media (width < 56.25rem) {
+      .doc {
+        display: block;
+      }
+
+      :where(.doc) .tree {
+        position: relative;
+        z-index: 2;
+        inset-block-start: auto;
+        height: auto;
+        margin-block-start: var(--bar);
+        padding-block-start: 0;
+        border: 0;
+        background: color-mix(in srgb, var(--void) 72%, transparent);
+      }
+
+      :where(.doc) .tree > .tree-summary {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding-inline: var(--edge);
+        border-block-end: 1px solid var(--line);
+        cursor: pointer;
+      }
+
+      :where(.doc) .tree[data-open] {
+        background: var(--void);
+      }
+
+      :where(.doc) .tree nav {
+        height: auto;
+        max-height: 60svh;
+      }
+    }
+
+    /* ---- old docs/rounded.css ---- */
+
+    :where(.doc) .card,
+    :where(.doc) .prompt,
+    :where(.doc) .gate-output,
+    :where(.doc) .block pre,
+    :where(.doc) .pair p,
+    :where(.doc) .source-doc,
+    :where(.doc) .questions details {
+      border-radius: var(--radius);
+    }
+
+    :where(.doc) .prompt,
+    :where(.doc) .gate-output {
+      overflow: hidden;
+    }
+
+    :where(.doc) .pager a,
+    :where(.doc) .finder input,
+    :where(.doc) .tree-search input,
+    :where(.doc) .gate-commands button,
+    :where(.doc) .numbered > li::before {
+      border-radius: var(--radius-sm);
+    }
+
+    :where(.doc) .tags li {
+      border-radius: var(--radius-pill);
+    }
+
+    :where(.doc) .tree a,
+    :where(.doc) .tree nav summary {
+      border-radius: var(--radius-sm);
+    }
+
+    :where(.doc) .finder,
+    :where(.doc) .finder input,
+    :where(.doc) .tree-search input {
+      border-radius: var(--radius-sm);
+    }
+
+    /* Tables sit in a rounded frame. */
+
+    :where(.doc) .wide {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* ---- old docs/motion.css ---- */
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(.doc) .command button,
+      :where(.doc) .tree a,
+      :where(.doc) .tree summary,
+      :where(.doc) .pager a,
+      :where(.doc) .tags li,
+      :where(.doc) .index a {
+        transition:
+          color 0.3s,
+          background-color 0.3s,
+          border-color 0.3s,
+          translate 0.45s var(--spring),
+          scale 0.3s var(--spring),
+          text-underline-offset 0.35s var(--glide);
+      }
+
+      :where(.doc) .tags li:hover {
+        translate: 0 -4px;
+      }
+
+      :where(.doc) .command button:active,
+      :where(.doc) .tree a:active {
+        scale: 0.93;
+      }
+
+      :where(.doc) .tree a:hover {
+        translate: 6px 0;
+      }
+
+      [dir='rtl'] :where(.doc) .tree a:hover {
+        translate: -6px 0;
+      }
+
+      :where(.doc) .index a:hover {
+        text-underline-offset: 10px;
+      }
+
+      :where(.doc) .rows > div,
+      :where(.doc) .index li {
+        background: linear-gradient(var(--ivory), var(--ivory)) no-repeat 0 0 / 0 1px;
+        /* (The live site drew this line in on hover; background-size may not move here, so it appears at once.) */
+      }
+
+      [dir='rtl'] :where(.doc) .rows > div,
+      [dir='rtl'] :where(.doc) .index li {
+        background-position: 100% 0;
+      }
+
+      :where(.doc) .rows > div:hover,
+      :where(.doc) .index li:hover {
+        background-size: 100% 1px;
+      }
+
+      :where(.doc) .tree a[aria-current] {
+        animation: guide-lit 0.7s var(--glide);
+      }
+
+      :where(.doc) .tree li:not([hidden]) {
+        animation: listed 0.45s var(--glide) both;
+      }
+    }
+
+    @keyframes listed {
+      from {
+        opacity: 0;
+      }
+    }
+
+    /* The result: every check. */
+
+    :where(.doc) .ticks li::before {
+      background: var(--turq);
+    }
+
+    /* ---------------------------------------------------------------------------------------------
+   DOCS. Every page wears the colour of its section; the side list shows each section's colour.
+   --------------------------------------------------------------------------------------------- */
+
+    .doc[data-section='skills'] {
+      --kc: var(--k-skill);
+    }
+
+    .doc[data-section='rules'] {
+      --kc: var(--k-rule);
+    }
+
+    .doc[data-section='agents'] {
+      --kc: var(--k-agent);
+    }
+
+    .doc[data-section='checks'] {
+      --kc: var(--k-hook);
+    }
+
+    /* The side list: a colour square for each section, its count in that colour, and the page
+   you are on marked with a bar of it. */
+
+    :where(.doc) .tree [data-tree-group] {
+      --gc: var(--ivory);
+    }
+
+    :where(.doc) .tree [data-kind='skill'] {
+      --gc: var(--k-skill);
+    }
+
+    :where(.doc) .tree [data-kind='rule'] {
+      --gc: var(--k-rule);
+    }
+
+    :where(.doc) .tree [data-kind='agent'] {
+      --gc: var(--k-agent);
+    }
+
+    :where(.doc) .tree [data-kind='hook'] {
+      --gc: var(--k-hook);
+    }
+  }
+}

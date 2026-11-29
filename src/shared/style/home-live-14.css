@@ -1,0 +1,268 @@
+/* The live home page's rules, part 14 of 27: see home.css. */
+@layer components {
+  :where(.home) .path-picture.pp {
+    color: var(--dark-ivory);
+    text-align: start;
+    background: color-mix(in srgb, var(--dark-amber) 1%, var(--board-ink));
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 10.2%, transparent);
+    flex-direction: column;
+    place-items: stretch stretch;
+    block-size: 12.5rem;
+    padding: 0;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    display: flex;
+    overflow: hidden;
+  }
+
+  :where(.home) .pp p,
+  :where(.home) .pp ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.home) .pp-body {
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 0;
+    padding: 0.9rem 1rem;
+    display: flex;
+  }
+
+  :where(.home) .pp .pp-user {
+    background: color-mix(in srgb, var(--dark-muted) 11%, var(--console-strip));
+    border-radius: 0.6rem;
+    align-self: flex-end;
+    max-inline-size: 88%;
+    margin-block-end: 0.15rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  [dir='rtl'] :where(.home) .pp-user {
+    align-self: flex-start;
+  }
+
+  :where(.home) .pp-tool {
+    color: var(--dark-muted);
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.15rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-tool i,
+  :where(.home) .pp-files i,
+  :where(.home) .pp-checks i {
+    color: var(--dark-turq);
+    background: color-mix(in srgb, var(--dark-turq) 20%, transparent);
+    border-radius: 0.3rem;
+    place-items: center;
+    block-size: 0.95rem;
+    inline-size: 0.95rem;
+    font-size: 0.55rem;
+    font-style: normal;
+    display: inline-grid;
+  }
+
+  :where(.home) .pp-input {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 12.2%, transparent);
+    border-radius: 0.55rem;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: 0.35rem;
+    padding: 0.3rem 0.35rem 0.3rem 0.55rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-input span {
+    background: color-mix(in srgb, var(--dark-ivory) 12.2%, transparent);
+    border-radius: 0.2rem;
+    flex: 1;
+    block-size: 0.35rem;
+  }
+
+  :where(.home) .pp-input b {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+    border-radius: 0.35rem;
+    place-items: center;
+    block-size: 1.1rem;
+    inline-size: 1.1rem;
+    font-size: 0.6rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-q {
+    font-weight: 600;
+  }
+
+  :where(.home) .pp-options {
+    gap: 0.25rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-options li {
+    color: var(--dark-muted);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.45rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.5rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-options span {
+    background: color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.3rem;
+    place-items: center;
+    block-size: 0.95rem;
+    inline-size: 0.95rem;
+    font-size: 0.55rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-options .is-pick {
+    color: var(--dark-ivory);
+    background: color-mix(in srgb, var(--dark-accent) 14.1%, transparent);
+    border-color: color-mix(in srgb, var(--dark-accent) 60%, transparent);
+  }
+
+  :where(.home) .pp-options .is-pick span {
+    color: var(--paper-ink);
+    background: var(--dark-accent);
+  }
+
+  :where(.home) .pp .pp-chip {
+    color: var(--dark-muted);
+    background: color-mix(in srgb, var(--dark-ivory) 7.1%, transparent);
+    border-radius: 0.35rem;
+    align-self: flex-start;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.6rem;
+  }
+
+  :where(.home) .pp-map {
+    justify-items: center;
+    display: grid;
+  }
+
+  :where(.home) .pp-map svg {
+    fill: none;
+    stroke: color-mix(in srgb, var(--dark-turq) 70.2%, transparent);
+    stroke-width: 1.3px;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 300;
+    block-size: 0.9rem;
+    inline-size: 100%;
+    display: block;
+  }
+
+  :where(.home) .pp-nodes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    inline-size: 100%;
+    display: grid;
+  }
+
+  :where(.home) .pp-node {
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--dark-ivory) 5%, var(--paper-ink));
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 14.1%, transparent);
+    border-radius: 0.35rem;
+    place-items: center;
+    padding: 0.25rem 0.2rem;
+    font-size: 0.6rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-node.is-root {
+    background: color-mix(in srgb, var(--dark-accent) 14.1%, transparent);
+    border-color: color-mix(in srgb, var(--dark-accent) 60%, transparent);
+    padding-inline: 0.6rem;
+  }
+
+  :where(.home) .pp .pp-yes {
+    color: var(--paper-ink);
+    background: var(--dark-ivory);
+    border-radius: 0.6rem;
+    align-self: flex-end;
+    padding: 0.3rem 0.6rem;
+    font-weight: 600;
+  }
+
+  [dir='rtl'] :where(.home) .pp-yes {
+    align-self: flex-start;
+  }
+
+  :where(.home) .pp-progress {
+    align-items: center;
+    gap: 0.45rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-progress span {
+    background: color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    border-radius: 0.2rem;
+    flex: 1;
+    block-size: 0.35rem;
+    overflow: hidden;
+  }
+
+  :where(.home) .pp-progress i {
+    transform-origin: 0;
+    /* prettier-ignore */
+    background: linear-gradient(90deg,var(--dark-accent),var(--dark-turq)); /* physical-css-ok: as the live site drew it */
+    block-size: 100%;
+    display: block;
+  }
+
+  [dir='rtl'] :where(.home) .pp-progress i {
+    transform-origin: 100%;
+    /* prettier-ignore */
+    background: linear-gradient(270deg,var(--dark-accent),var(--dark-turq)); /* physical-css-ok: as the live site drew it */
+  }
+
+  :where(.home) .pp-progress b:after {
+    content: '100%';
+    color: var(--dark-turq);
+    font: 500 0.6rem var(--code);
+  }
+
+  :where(.home) .pp-files {
+    color: var(--dark-muted);
+    font: 0.6rem / 1.4 var(--code);
+    text-align: start;
+    gap: 0.2rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-files li {
+    align-items: center;
+    gap: 0.35rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-checks {
+    gap: 0.25rem;
+    display: grid;
+  }
+
+  :where(.home) .pp-checks li {
+    color: var(--dark-muted);
+    background: color-mix(in srgb, var(--dark-turq) 7.1%, transparent);
+    border-radius: 0.4rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.5rem;
+    display: flex;
+  }
+
+  :where(.home) .pp-checks b {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    font: 500 0.6rem var(--code);
+    margin-inline-start: auto;
+  }
+}

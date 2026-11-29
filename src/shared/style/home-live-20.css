@@ -1,0 +1,221 @@
+/* The live home page's rules, part 20 of 27: see home.css. */
+@layer components {
+  :where(.home) .gm-lang > span {
+    block-size: 1.5rem;
+    inline-size: 1.7rem;
+    color: var(--faint);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 18%, transparent);
+    border-radius: 0.4rem;
+    place-items: center;
+    font-weight: 600;
+    display: grid;
+  }
+
+  :where(.home) .gm-lang > .on {
+    color: var(--dark-ivory);
+    border-color: var(--dark-ivory);
+  }
+
+  :where(.home) .show-gets .gm-lang i {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    margin-inline-start: 0.4rem;
+  }
+
+  :where(.home) .gm-table {
+    flex: 1;
+    gap: 0.2rem;
+    display: grid;
+  }
+
+  :where(.home) .gm-search {
+    color: var(--faint);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 14.1%, transparent);
+    border-radius: 0.3rem;
+    padding: 0.05rem 0.4rem;
+  }
+
+  :where(.home) .show-gets .gm-table i {
+    background: color-mix(in srgb, var(--dark-ivory) 12.2%, transparent);
+    border-radius: 0.1rem;
+    block-size: 0.22rem;
+  }
+
+  :where(.home) .show-gets .gm-table .hit {
+    background: var(--dark-turq);
+  }
+
+  :where(.home) .gm-form {
+    flex: 1;
+    gap: 0.25rem;
+    display: grid;
+  }
+
+  :where(.home) .gm-input {
+    border: 1px solid color-mix(in srgb, var(--dark-accent) 92%, var(--paper));
+    border-radius: 0.3rem;
+    block-size: 1.1rem;
+  }
+
+  :where(.home) .show-gets .gm-form small {
+    color: color-mix(in srgb, var(--dark-accent) 60%, var(--paper));
+  }
+
+  :where(.home) .gm-roles {
+    gap: 0.35rem;
+    display: flex;
+  }
+
+  :where(.home) .gm-roles > span {
+    color: var(--faint);
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+    border-radius: 0.4rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  :where(.home) .gm-roles > .ok {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    border-color: color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
+  }
+
+  :where(.home) .gm-bars {
+    align-items: flex-end;
+    gap: 0.2rem;
+    block-size: 2.2rem;
+    display: flex;
+  }
+
+  :where(.home) .show-gets .gm-bars b {
+    color: var(--dark-ivory);
+    font: 600 0.95rem var(--latin);
+    align-self: center;
+    margin-inline-end: 0.4rem;
+  }
+
+  :where(.home) .show-gets .gm-bars i {
+    inline-size: 0.45rem;
+    block-size: var(--h);
+    transform-origin: bottom;
+    background: var(--dark-turq);
+    border-radius: 0.15rem 0.15rem 0 0;
+  }
+
+  :where(.home) .show-gets .gm-bars i:last-child {
+    background: var(--dark-accent);
+  }
+
+  :where(.home) .gm-pair {
+    align-items: center;
+    gap: 0.4rem;
+    display: flex;
+  }
+
+  :where(.home) .show-gets .gm-pair i {
+    background: linear-gradient(
+      color-mix(in srgb, var(--dark-ivory) 12.2%, transparent) 0 0.3rem,
+      transparent 0.3rem
+    );
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 20%, transparent);
+    border-radius: 0.3rem;
+    block-size: 1.5rem;
+    inline-size: 2.2rem;
+  }
+
+  :where(.home) .show-gets .gm-pair .b {
+    /* prettier-ignore */
+    background: linear-gradient(90deg,color-mix(in srgb, var(--dark-turq) 25.1%, transparent) 0 .5rem,transparent .5rem); /* physical-css-ok: as the live site drew it */
+  }
+
+  :where(.home) .gm-folder {
+    font-family: var(--code);
+    display: grid;
+  }
+
+  :where(.home) .show-gets .gm-folder b {
+    color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--dark-amber) 89%, var(--dark-turq)) 88%,
+      var(--block-accent)
+    );
+  }
+
+  :where(.home) .gm-sync,
+  :where(.home) .gm-split {
+    align-items: center;
+    gap: 0.4rem;
+    display: flex;
+  }
+
+  :where(.home) .gm-sync > span,
+  :where(.home) .gm-split > span {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+    border-radius: 0.4rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  :where(.home) .show-gets .gm-sync i {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+  }
+
+  :where(.home) .gm-split > .open {
+    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
+    border-color: color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
+  }
+
+  :where(.home) .gm-split > .lock {
+    color: var(--dark-ivory);
+    border-color: color-mix(in srgb, var(--dark-ivory) 30.2%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .show-gets.is-rich li[data-n] .gm > * {
+      transition: translate 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+    }
+
+    :where(.home) .show-gets.is-rich li:hover .gm > * {
+      translate: 0 -2px;
+    }
+
+    :where(.home) .show-gets.is-rich[data-on='1'] li[data-n='1'] .gm-load i {
+      animation: 1.6s both home-gm-load;
+    }
+
+    :where(.home) .show-gets.is-rich[data-on='4'] li[data-n='4'] .gm-bars i {
+      animation: 0.8s both home-gm-grow;
+    }
+
+    :where(.home) .show-gets.is-rich[data-on='1'] li[data-n='1'] .gm-table .hit {
+      animation: 1.6s both home-gm-hit;
+    }
+
+    :where(.home) .show-gets.is-rich[data-on='2'] li[data-n='2'] .gm-input {
+      animation: 0.5s 0.4s both home-gm-shake;
+    }
+
+    :where(.home) .show-gets.is-rich[data-on='3'] li[data-n='3'] .gm-sync i,
+    :where(.home) .show-gets.is-rich[data-on='4'] li[data-n='4'] .gm-lang i {
+      animation: 1s both home-gm-spin;
+    }
+  }
+
+  @media (min-width: 901px) {
+    :where(.home) .show-panel {
+      align-items: stretch;
+    }
+
+    :where(.home) .show-panel .show-words {
+      grid-template-rows: auto auto 1fr;
+      align-content: stretch;
+      align-self: stretch;
+    }
+
+    :where(.home) .show-panel .show-gets {
+      grid-auto-rows: 1fr;
+    }
+
+    :where(.home) .show-gets.is-rich li > .gm {
+      zoom: 1.45;
+      justify-content: center;
+      align-self: stretch;
+    }
+  }
+}

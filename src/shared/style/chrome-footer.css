@@ -1,0 +1,272 @@
+/* chrome-footer: the footer (docs-space.css, the board skin, touch.css, chrome-console.css).
+   Copied from the live site with its class names and in its cascade order (see chrome.css for what changed
+   and why). Imported by styles.css after chrome.css. */
+
+@layer components {
+  /* ---------- The footer (docs-space.css, the board skin) ---------- */
+  body > .foot {
+    position: relative;
+    z-index: 1;
+  }
+
+  .foot {
+    display: block;
+    max-width: none;
+    padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 2rem;
+    background: var(--void);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+
+  .foot p {
+    font-family: var(--latin);
+  }
+
+  .foot a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.25rem;
+    text-underline-offset: 4px;
+  }
+
+  .foot-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .foot-brand {
+    display: grid;
+    gap: 1rem;
+    max-width: 22rem;
+  }
+
+  .foot .foot-brand p {
+    margin: 0;
+    color: var(--muted);
+    font-family: inherit;
+    line-height: 1.65;
+  }
+
+  .foot-columns {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    justify-content: space-between;
+    gap: 2rem 1.5rem;
+  }
+
+  .foot-columns .foot-title {
+    margin: 0 0 0.75rem;
+    color: var(--white);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .foot-columns ul {
+    display: grid;
+    gap: 0;
+  }
+
+  .foot-columns a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .foot-columns a:hover,
+  .foot-bottom a:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .foot-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    color: var(--faint);
+    font-size: 0.875rem;
+  }
+
+  .foot .foot-bottom p {
+    margin: 0;
+    font-family: inherit;
+    line-height: 1.6;
+  }
+
+  .foot-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding-block: 0.4rem;
+    color: var(--muted);
+  }
+
+  .foot-version {
+    font-family: var(--latin);
+  }
+
+  @media (width < 68.75rem) {
+    .foot-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .foot-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-content: stretch;
+    }
+
+    .foot-columns a {
+      white-space: normal;
+    }
+  }
+
+  @media (width < 38.75rem) {
+    .foot-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .foot a:hover {
+      translate: calc(var(--push) / 2) 0;
+    }
+  }
+
+  /* An orange-to-turquoise line under each footer title. It was drawn growing (background-size); here it is
+     drawn at its full length. Only with motion allowed, as on the live site (touch.css). */
+  @media (prefers-reduced-motion: no-preference) {
+    .foot-title {
+      padding-block-end: 0.35rem;
+      background: linear-gradient(90deg, var(--accent), var(--turq)) no-repeat 0 100% / 1.75rem 2px; /* physical-css-ok: mirrored for RTL below */
+    }
+
+    [dir='rtl'] .foot-title {
+      background-image: linear-gradient(
+        270deg,
+        var(--accent),
+        var(--turq)
+      ); /* physical-css-ok: the RTL mirror of the line above */
+      background-position: 100% 100%;
+    }
+  }
+
+  /* The home page's own base (home9, unlayered) set the closing line in the page face, not mono. */
+  body:has(.top-home) .foot-window .foot-bottom p {
+    font-family: inherit;
+    line-height: 1.6;
+  }
+
+  /* Footer: a console window, the kit's strip on top and the closing line as its status bar. It stays dark
+     in the light theme, with the dark theme's words (the live site drew ink words on it there, unreadable). */
+  .foot-window {
+    overflow: hidden;
+    border: 1px solid var(--console-edge);
+    border-radius: 1.1rem;
+    background: var(--console-window);
+    box-shadow: 0 30px 70px -40px var(--board-ink);
+    color-scheme: dark;
+  }
+
+  .foot-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1.1rem;
+    border-block-end: 1px solid var(--console-rule);
+    background: var(--console-strip);
+  }
+
+  .foot-bar .foot-bar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark-ivory);
+    font-weight: 700;
+  }
+
+  .foot-bar svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+  }
+
+  .foot-bar code {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--console-edge);
+    border-radius: 0.5rem;
+    color: var(--dark-faint);
+    font: 0.75rem var(--code);
+  }
+
+  .foot-bar .foot-state {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-inline-start: auto;
+    color: var(--turq-lit);
+    font-size: 0.8125rem;
+  }
+
+  .foot-bar .foot-state i {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 0.1rem;
+    background: var(--dark-turq);
+  }
+
+  .foot-window .foot-top {
+    margin: 0;
+    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem);
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .foot-window .foot-bottom {
+    margin: 0;
+    padding: 0.75rem 1.1rem;
+    border: 0;
+    border-block-start: 1px solid var(--console-rule);
+    border-radius: 0;
+    background: var(--console-base);
+  }
+
+  .foot-window .foot-bottom p {
+    font: 0.75rem var(--code);
+  }
+
+  .foot-columns a {
+    transition:
+      color 0.25s,
+      translate 0.25s;
+  }
+
+  .foot-columns a:hover {
+    color: var(--dark-ivory);
+    translate: -3px 0;
+  }
+
+  [dir='rtl'] .foot-columns a:hover {
+    translate: 3px 0;
+  }
+
+  /* The state light breathes a few times, then rests (nothing loops on an idle page). */
+  @media (prefers-reduced-motion: no-preference) {
+    .foot-bar .foot-state i {
+      animation: foot-blink 2.4s ease-in-out 3;
+    }
+
+    @keyframes foot-blink {
+      50% {
+        opacity: 0.35;
+      }
+    }
+  }
+}

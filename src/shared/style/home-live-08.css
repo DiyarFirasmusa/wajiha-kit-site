@@ -1,0 +1,313 @@
+/* The live home page's rules, part 8 of 27: see home.css. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.home) .start-message {
+      animation: 4s ease-in-out infinite alternate home-glow;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .start-copy {
+      position: relative;
+      overflow: hidden;
+    }
+
+    :where(.home) .start-copy:after {
+      content: '';
+      background: linear-gradient(
+        105deg,
+        transparent 35%,
+        color-mix(in srgb, var(--paper) 34.9%, transparent) 50%,
+        transparent 65%
+      );
+      position: absolute;
+      inset: 0;
+      translate: -120%;
+    }
+
+    :where(.home) .start-copy:after {
+      animation: 4.5s ease-in-out 1s infinite home-shine;
+      animation-play-state: var(--play, running);
+    }
+
+    :where(.home) .start-message .chat-send {
+      animation: 4.5s 1s infinite home-send;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  :where(.home) .hero:before,
+  [dir='rtl'] :where(.home) .hero:before {
+    content: none;
+  }
+
+  :where(.home) .hero-actions a {
+    padding-block: 0.5rem;
+  }
+
+  @media (max-width: 360px) {
+    :where(.home) .show-tabs {
+      gap: 0.25rem;
+    }
+
+    :where(.home) .show-tabs button {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  :where(.home) .start-line a {
+    align-items: center;
+    min-height: 1.5rem;
+    display: inline-flex;
+  }
+
+  :where(.home) .chat-pause {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  :where(.home) .start-text {
+    white-space: normal;
+  }
+
+  :where(.home) .start-text .msg-line {
+    display: block;
+  }
+
+  :where(.home) .start-text .msg-command {
+    color: var(--ivory);
+    font: 500 0.8125rem / 1.6 var(--code);
+    text-align: start;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+    background: 0 0;
+    margin-block: 0.375rem;
+    padding: 0;
+    display: block;
+  }
+
+  :where(.home) .start-text .msg-line + .msg-line {
+    margin-block-start: 0.5rem;
+  }
+
+  :where(.home) .msg-command {
+    color: var(--ivory);
+    font: 500 0.8125rem / 1.6 var(--code);
+    text-align: start;
+    overflow-wrap: anywhere;
+    direction: ltr;
+    unicode-bidi: isolate;
+    margin-block: 0.375rem;
+    display: block;
+  }
+
+  :where(.home) .msg-line {
+    display: block;
+  }
+
+  :where(.home) p,
+  :where(.home) li {
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 600px) {
+    :where(.home) .hero h1,
+    [dir='rtl'] :where(.home) .hero h1 {
+      font-size: clamp(2.25rem, 10vw, 2.75rem);
+    }
+
+    .home h2 {
+      font-size: 1.625rem;
+    }
+
+    :where(.home) .hero-actions {
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      display: flex;
+    }
+  }
+
+  @media (max-width: 900px) {
+    :where(.home) .start-side {
+      display: contents;
+    }
+
+    :where(.home) .start-split > * {
+      order: 5;
+    }
+
+    :where(.home) .start-split .start-side > h2 {
+      order: 0;
+    }
+
+    :where(.home) .start-split .start-side > .start-lead {
+      order: 1;
+    }
+
+    :where(.home) .start-split .start-side > .start-line {
+      order: 2;
+    }
+
+    :where(.home) .start-split .start-window {
+      order: 3;
+    }
+  }
+
+  @media (max-width: 560px) {
+    :where(.home) .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 900px) {
+    :where(.home) .start-split > * {
+      order: 8;
+    }
+
+    :where(.home) .start-split .start-side > h2 {
+      order: 0;
+    }
+
+    :where(.home) .start-split .start-side > .start-lead {
+      order: 1;
+    }
+
+    :where(.home) .start-split .start-side > .start-line {
+      order: 4;
+    }
+
+    :where(.home) .start-split .start-window {
+      order: 5;
+    }
+  }
+
+  :where(.home) .chat-pause {
+    width: 1.75rem;
+    height: 1.75rem;
+    inset-block-start: 0.5rem;
+  }
+
+  :where(.home) .chat-pause:after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  :where(.home) .start-side a {
+    padding-block: 0.4rem;
+  }
+
+  @media (max-width: 620px) {
+    :where(.home) .show-tabs button {
+      min-height: 2.75rem;
+    }
+  }
+
+  :where(.home) .eyebrow {
+    color: var(--muted);
+    font-family: var(--code);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: 1.25rem;
+    font-size: 0.8125rem;
+    display: flex;
+  }
+
+  :where(.home) .eyebrow svg {
+    flex: none;
+  }
+
+  :where(.home) .eyebrow-count {
+    color: var(--turq);
+  }
+
+  :lang(ar) :where(.home) .eyebrow {
+    font-family: var(--type);
+    letter-spacing: 0;
+    font-size: 0.9375rem;
+  }
+
+  :where(.home) .start-side > .eyebrow {
+    margin-block-end: 1rem;
+  }
+
+  :where(.home) .chat-bar:after,
+  :where(.home) .browser-bar:after {
+    content: '';
+    opacity: 0.85;
+    background: none 50%/contain no-repeat;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-block: auto;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 1rem;
+  }
+
+  :where(.home) .chat.live .chat-bar:after {
+    inset-inline-end: 3.25rem;
+  }
+
+  :where(.home) .chat,
+  :where(.home) .browser,
+  :where(.home) .path-picture {
+    border: 1px solid color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+  }
+
+  :where(.home) .chat,
+  :where(.home) .browser {
+    border-radius: 1.25rem;
+  }
+
+  :where(.home) .path-picture {
+    background: var(--paper-ink);
+    border-radius: 1rem;
+    height: 12rem;
+    padding: 2.25rem 0.75rem 0.75rem;
+    position: relative;
+  }
+
+  :where(.home) .path-picture:before {
+    content: '';
+    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main)) none
+      calc(100% - 0.6rem)/0.8rem no-repeat;
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+    height: 1.5rem;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+
+  [dir='rtl'] :where(.home) .path-picture:before {
+    background-position: 0.6rem;
+  }
+
+  :where(.home) .path-picture:after {
+    content: '';
+    background: var(--accent);
+    border-radius: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.65rem;
+    box-shadow:
+      0.8rem 0 color-mix(in srgb, var(--dark-ivory) 16.1%, transparent),
+      1.6rem 0 color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+  }
+
+  [dir='rtl'] :where(.home) .path-picture:after {
+    box-shadow:
+      -0.8rem 0 color-mix(in srgb, var(--dark-ivory) 16.1%, transparent),
+      -1.6rem 0 color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
+  }
+
+  @media (max-width: 620px) {
+    :where(.home) .path-picture {
+      height: 9.5rem;
+      padding: 2rem 0.5rem 0.5rem;
+    }
+  }
+}

@@ -54,11 +54,7 @@ function RuleView({
           },
           {
             label: t('rules.becomes'),
-            value: (
-              <code dir="ltr" className="font-mono text-sm">
-                .claude/rules/{rule.file}
-              </code>
-            ),
+            value: <code dir="ltr">.claude/rules/{rule.file}</code>,
           },
         ]}
       />
@@ -74,16 +70,11 @@ function RuleView({
       />
       <SourceBlock href={rule.githubUrl}>
         {rule.paths.length === 0 ? null : (
-          <Fold label={t('rules.exact')}>
-            <ul className="flex flex-wrap gap-2">
+          <Fold label={<span>{t('rules.exact')}</span>}>
+            <ul className="tags">
               {rule.paths.map((path) => (
-                <li key={path} className="max-w-full min-w-0">
-                  <code
-                    dir="ltr"
-                    className="border-border text-text block rounded-sm border px-2 py-1 font-mono text-xs break-all"
-                  >
-                    {path}
-                  </code>
+                <li key={path}>
+                  <code dir="ltr">{path}</code>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,328 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    :where(.doc) .doc-head.board-head.tone-ink .board-main .doc-summary {
+      color: var(--dark-muted);
+    }
+
+    /* ---------- The words ---------- */
+
+    .doc .doc-article {
+      padding-inline: 0;
+    }
+
+    .doc .block {
+      padding-block: 2.5rem 1rem;
+      border: 0;
+      background: none;
+      scroll-margin-block-start: calc(var(--bar) + 1rem);
+    }
+
+    .doc .block + .block,
+    .doc .finder + .block {
+      border-block-start: 0;
+    }
+
+    .doc .block::before {
+      content: none;
+    }
+
+    .doc .block > h2 {
+      position: relative;
+      margin-block-end: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      margin-block: 0 0.875rem;
+      font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .doc .block > h2::before {
+      content: '';
+      display: block;
+      flex: none;
+      align-self: flex-start;
+      width: 0.6rem;
+      height: 0.6rem;
+      margin: calc((1.3em - 0.6rem) / 2) 0 0;
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--ivory) 35%, transparent);
+    }
+
+    :where(.doc) .heading-link {
+      color: var(--faint);
+      font-size: 0.8em;
+      text-decoration: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .doc .block > h2:hover .heading-link {
+      opacity: 1;
+    }
+
+    :where(.doc) .heading-link:hover {
+      color: var(--kc, var(--accent));
+    }
+
+    .doc .block-lead {
+      max-width: var(--measure);
+      color: var(--muted);
+    }
+
+    /* Steps and questions are not boxed: plain words on the page's own ground. */
+
+    .doc .explained li,
+    .doc .question {
+      border-color: transparent;
+      background: none;
+    }
+
+    /* Previous and next. */
+
+    .doc .pager {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      color: var(--dark-ivory);
+    }
+
+    .doc .pager a {
+      transition:
+        border-color 0.3s,
+        background-color 0.3s;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.6rem;
+      width: auto;
+      padding: 0.25rem 0;
+      background: none;
+      text-decoration: none;
+    }
+
+    .doc .pager a:hover {
+      border-color: color-mix(in srgb, var(--kc, var(--accent)) 55%, transparent);
+      background: color-mix(in srgb, var(--kc, var(--accent)) 6%, transparent);
+    }
+
+    .doc .pager a span {
+      font-size: 0.8125rem;
+      font: 500 0.8125rem/1.4 var(--code);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .doc .pager a bdi {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .doc .pager-next {
+      grid-column: 2;
+      text-align: end;
+    }
+
+    .doc .pager .pager-next {
+      min-height: 2.25rem;
+      margin-inline-start: auto;
+      padding: 0.25rem 1rem;
+      border: 1px solid color-mix(in srgb, var(--dark-ivory) 40%, transparent);
+      justify-self: auto;
+    }
+
+    /* ---------- On this page: a small route ----------
+   A line with a dot for each part. Parts you have read are dimmed, the part you are reading is lit,
+   and the line fills down to it. It never has a frame or a shadow; on a wide screen it is a dark side
+   column, sticky beside the words. */
+
+    :where(.doc) .toc {
+      display: none;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    @media (width >= 80rem) {
+      :where(.doc) .toc:not([hidden]) {
+        position: sticky;
+        inset-block-start: 0;
+        align-self: start;
+        display: block;
+        height: 100svh;
+        margin: 0;
+        padding: calc(var(--bar) + 2.5rem) 1.5rem 2rem;
+        border-radius: var(--radius);
+        background: var(--void);
+      }
+    }
+
+    :where(.doc) .toc p {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      color: var(--ivory);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    :where(.doc) .toc p::before {
+      content: '';
+      width: 0.875rem;
+      height: 0.625rem;
+      background:
+        linear-gradient(currentColor 0 0) 0 0 / 100% 2px no-repeat,
+        linear-gradient(currentColor 0 0) 0 50% / 70% 2px no-repeat,
+        linear-gradient(currentColor 0 0) 0 100% / 85% 2px no-repeat;
+      opacity: 0.7;
+    }
+
+    :where(.doc) .toc ol {
+      position: relative;
+      display: grid;
+      gap: 0.125rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* The route: a faint line, and the coloured part down to where you are. */
+
+    :where(.doc) .toc ol::before,
+    :where(.doc) .toc ol::after {
+      content: '';
+      position: absolute;
+      inset-block: 0.6rem;
+      inset-inline-start: 0.3rem;
+      width: 2px;
+      border-radius: 2px;
+    }
+
+    :where(.doc) .toc ol::before {
+      background: color-mix(in srgb, var(--ivory) 10%, transparent);
+    }
+
+    :where(.doc) .toc ol::after {
+      background: linear-gradient(180deg, var(--kc, var(--accent)), var(--turq));
+      transform: scaleY(var(--reached, 0));
+      transform-origin: top;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    :where(.doc) .toc a {
+      position: relative;
+      display: block;
+      padding: 0.35rem 0;
+      padding-inline-start: 1.5rem;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    :where(.doc) .toc a::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset-block-start: 0.7rem;
+      inset-inline-start: 0.05rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 2px solid color-mix(in srgb, var(--ivory) 25%, transparent);
+      border-radius: 50%;
+      background: var(--board-main);
+      transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        scale 0.2s;
+    }
+
+    :where(.doc) .toc a:hover {
+      color: var(--ivory);
+    }
+
+    :where(.doc) .toc a[data-passed] {
+      color: color-mix(in srgb, var(--ivory) 50%, transparent);
+    }
+
+    :where(.doc) .toc a[data-passed]::before {
+      border-color: color-mix(in srgb, var(--kc, var(--accent)) 60%, transparent);
+      background: color-mix(in srgb, var(--kc, var(--accent)) 60%, transparent);
+    }
+
+    :where(.doc) .toc a[aria-current] {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    :where(.doc) .toc a[aria-current]::before {
+      border-color: var(--kc, var(--accent));
+      background: var(--kc, var(--accent));
+      scale: 1.25;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--kc, var(--accent)) 20%, transparent);
+    }
+
+    /* ---------- Small screens ---------- */
+
+    @media (width < 56.25rem) {
+      .doc .column {
+        padding-inline: var(--edge, 1.25rem);
+        padding-block-start: 1rem;
+      }
+    }
+
+    @media (width >= 56.25rem) {
+      /* The search lives in the header now, so the page list starts straight with its sections. */
+      .doc .tree-search {
+        display: none;
+      }
+    }
+
+    /* ---------- The guide wears the home page's grid, quieter ----------
+   The grid is the ground of the head only: it stays at the top of the screen while the page moves and
+   fades out before the words, so no line ever crosses what you read. */
+
+    .doc {
+      position: relative;
+    }
+
+    .doc::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      height: 34rem;
+      background:
+        linear-gradient(color-mix(in srgb, var(--ivory) 11%, transparent) 1px, transparent 1px) 0
+          0 / 4rem 4rem,
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--ivory) 11%, transparent) 1px,
+            transparent 1px
+          )
+          0 0 / 4rem 4rem;
+      mask-image: linear-gradient(var(--paper-ink) 35%, transparent);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* ---------- A dark frame around the words ----------
+   The page list, the header and "On this page" share one darker colour, so together they wrap the middle
+   like an arch; the grid and the light show only where you read. The frame is told by its colour alone:
+   no lines on its edges. (The scrolled header's colour is set once, in docs-law.css.) */
+
+    @media (width >= 56.25rem) {
+      .doc .tree {
+        background: var(--void);
+        border: 0;
+      }
+    }
+
+    /* The middle keeps the ground; its corners meet the frame softly. */
+  }
+}

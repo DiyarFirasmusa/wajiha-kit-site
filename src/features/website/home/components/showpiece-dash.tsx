@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/shared/utils/cx';
-import { WEEK_BARS } from '../home-data';
 
 const SIDE = [
   'home.dashHome',
@@ -15,114 +14,78 @@ const KPIS = [
   { label: 'home.kpiDelivered', value: '96%', trend: '+2%' },
   { label: 'home.kpiNewCustomers', value: '23', trend: '+5' },
 ] as const;
+const WEEK = [
+  'home.daySat',
+  'home.daySun',
+  'home.dayMon',
+  'home.dayTue',
+  'home.dayWed',
+  'home.dayThu',
+  'home.dayFri',
+] as const;
 const ROWS = [
   {
     id: '#1042',
     who: 'home.personSara',
     what: 'home.items3',
     state: 'home.stateDelivered',
-    done: true,
+    tone: 'is-ok',
   },
   {
     id: '#1041',
     who: 'home.personAli',
     what: 'home.items1',
     state: 'home.statePreparing',
-    done: false,
+    tone: 'is-wait',
   },
   {
     id: '#1040',
     who: 'home.personNoor',
     what: 'home.items5',
     state: 'home.stateDelivered',
-    done: true,
+    tone: 'is-ok',
   },
 ] as const;
 
-/** The shop's dashboard, drawn in detail; in "Both" its main side is the product editor that changes the site. */
-export function ShowpieceDash({ editor = false }: { editor?: boolean }) {
+/** The dashboard's main side: greeting, four numbers, the week's chart and the latest orders. */
+function DashMain() {
   const { t } = useTranslation();
   return (
-    <div className="grid grid-cols-4 gap-3 p-3 text-xs">
-      <div className="border-border flex flex-col gap-1 border-e pe-2">
-        <i className="bg-accent mb-2 size-3 rounded-xs" />
-        {SIDE.map((key, index) => (
-          <span
-            key={key}
-            className={cx(
-              'flex items-center justify-between truncate rounded-xs px-1.5 py-1',
-              (editor ? index === 3 : index === 0) ? 'bg-accent-soft text-text' : 'text-muted',
-            )}
-          >
-            {t(key)}
-            {index === 1 && (
-              <b className="text-accent" dir="ltr">
-                14
-              </b>
-            )}
-          </span>
-        ))}
+    <div className="sp-main">
+      <div className="sp-top">
+        <b>{t('home.dashHello')}</b>
+        <span className="sp-search">⌕ {t('home.dashSearch')}</span>
+        <i className="sp-avatar" />
       </div>
-      {editor ? <Editor /> : <Overview />}
-    </div>
-  );
-}
-
-function Overview() {
-  const { t } = useTranslation();
-  return (
-    <div className="col-span-3 flex min-w-0 flex-col gap-2.5">
-      <div className="flex items-center gap-2">
-        <b className="text-text truncate text-sm">{t('home.dashHello')}</b>
-        <span className="border-border text-faint ms-auto hidden truncate rounded-sm border px-2 py-0.5 sm:inline">
-          ⌕ {t('home.dashSearch')}
-        </span>
-        <i className="rounded-pill bg-accent-soft size-5 shrink-0" />
-      </div>
-      <div className="home-stagger grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      <div className="sp-kpis">
         {KPIS.map(({ label, value, trend }) => (
-          <span
-            key={label}
-            className="home-pop border-border bg-surface flex flex-col rounded-sm border p-1.5"
-          >
-            <small className="text-faint truncate">{t(label)}</small>
-            <b className="text-text text-base leading-tight" dir="ltr">
-              {value}
-            </b>
-            <em className="text-accent not-italic" dir="ltr">
-              {trend}
-            </em>
+          <span key={label}>
+            <small>{t(label)}</small>
+            <b dir="ltr">{value}</b>
+            <em dir="ltr">{trend}</em>
           </span>
         ))}
       </div>
-      <div className="grid grid-cols-5 gap-2">
-        <div className="border-border bg-surface col-span-2 flex flex-col rounded-sm border p-2">
-          <small className="text-faint mb-1 truncate">{t('home.dashChartTitle')}</small>
-          <span className="home-stagger flex h-16 items-end gap-1">
-            {WEEK_BARS.map((height) => (
-              <i
-                key={height}
-                className={cx('home-grow block flex-1 rounded-t-xs bg-accent', height)}
-              />
+      <div className="sp-panels">
+        <div className="sp-chart">
+          <small>{t('home.dashChartTitle')}</small>
+          <div className="sp-bars">
+            {WEEK.map((day) => (
+              <span key={day}>
+                <i />
+                <small>{t(day)}</small>
+              </span>
             ))}
-          </span>
+          </div>
         </div>
-        <div className="border-border bg-surface col-span-3 flex flex-col gap-1 rounded-sm border p-2">
-          <small className="text-faint truncate">{t('home.dashLatest')}</small>
-          {ROWS.map(({ id, who, state, done }) => (
-            <span key={id} className="flex items-center gap-1.5">
-              <code className="text-faint font-mono" dir="ltr">
-                {id}
-              </code>
-              <span className="text-text flex-1 truncate">{t(who)}</span>
-              <b
-                className={cx(
-                  'truncate rounded-pill px-1.5 font-medium',
-                  done ? 'bg-accent-soft text-text' : 'text-amber',
-                )}
-              >
-                {t(state)}
-              </b>
+        <div className="sp-table">
+          <small>{t('home.dashLatest')}</small>
+          {ROWS.map(({ id, who, what, state, tone }) => (
+            <span key={id} className="sp-row">
+              <code dir="ltr">{id}</code>
+              <span>{t(who)}</span>
+              <span>{t(what)}</span>
+              <b className={tone}>{t(state)}</b>
             </span>
           ))}
         </div>
@@ -131,49 +94,68 @@ function Overview() {
   );
 }
 
-function Editor() {
+/** "Both": the product editor whose change shows on the site above it. */
+function DashEditor() {
   const { t } = useTranslation();
-  const label = 'mb-1 block text-faint';
   return (
-    <div className="col-span-3 flex min-w-0 flex-col gap-2">
-      <b className="text-text text-sm">{t('home.editTitle')}</b>
-      <span>
-        <small className={label}>{t('home.editName')}</small>
-        <span className="border-accent bg-surface text-text relative flex h-7 items-center rounded-sm border px-2">
-          <span className="home-swap-old">{t('home.shopLavender')}</span>
-          <span className="home-swap-new absolute inset-s-2">{t('home.editNewName')}</span>
+    <div className="sp-main sp-edit">
+      <b className="sp-edit-title">{t('home.editTitle')}</b>
+      <span className="sp-field">
+        <small>{t('home.editName')}</small>
+        <span className="sp-input">
+          <span className="sp-old">{t('home.shopLavender')}</span>
+          <span className="sp-new">{t('home.editNewName')}</span>
+          <i className="sp-caret" />
         </span>
       </span>
-      <span>
-        <small className={label}>{t('home.editDescription')}</small>
-        <span className="border-border bg-surface flex flex-col gap-1 rounded-sm border p-2">
-          <i className="bg-faint/40 h-1 rounded-xs" />
-          <i className="bg-faint/40 h-1 rounded-xs" />
-          <i className="bg-faint/40 h-1 w-2/3 rounded-xs" />
+      <span className="sp-field">
+        <small>{t('home.editDescription')}</small>
+        <span className="sp-area">
+          <i />
+          <i />
+          <i />
         </span>
       </span>
-      <span>
-        <small className={label}>{t('home.editPhotos')}</small>
-        <span className="flex gap-1.5">
-          <i className="home-soap-1 size-7 rounded-xs" />
-          <i className="home-soap-2 size-7 rounded-xs" />
-          <b className="border-border text-faint grid size-7 place-items-center rounded-xs border border-dashed">
-            +
-          </b>
+      <span className="sp-field">
+        <small>{t('home.editPhotos')}</small>
+        <span className="sp-thumbs">
+          <i />
+          <i />
+          <b>+</b>
         </span>
       </span>
-      <span className="flex items-center gap-3">
-        <span className="text-muted inline-flex items-center gap-1.5">
-          <i className="rounded-pill bg-accent h-3.5 w-6" />
-          {t('home.editInStock')}
+      <span className="sp-switch">
+        <i />
+        {t('home.editInStock')}
+      </span>
+      <span className="sp-save">
+        <span className="sp-save-idle">{t('home.editSave')}</span>
+        <span className="sp-save-done">✓ {t('home.editSaved')}</span>
+      </span>
+    </div>
+  );
+}
+
+/** The shop's dashboard (the live site's Showpiece, .sp-dash); in "Both" its main side is the product editor. */
+export function ShowpieceDash({ editor = false }: { editor?: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <div className="sp-dash">
+      <div className="sp-side">
+        <span className="sp-brand">
+          <i />
         </span>
-        <span className="bg-primary text-on-primary relative ms-auto rounded-sm px-3 py-1 font-semibold">
-          <span className="home-swap-old">{t('home.editSave')}</span>
-          <span className="home-swap-new absolute inset-0 text-center">
-            ✓ {t('home.editSaved')}
+        {SIDE.map((key, index) => (
+          <span
+            key={key}
+            className={cx('sp-side-item', (editor ? index === 3 : index === 0) && 'is-on')}
+          >
+            {t(key)}
+            {index === 1 && <b dir="ltr">14</b>}
           </span>
-        </span>
-      </span>
+        ))}
+      </div>
+      {editor ? <DashEditor /> : <DashMain />}
     </div>
   );
 }

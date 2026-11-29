@@ -29,5 +29,5 @@ export function useCycle(count: number, alive: boolean, stepMs: number) {
     setHeld(null);
   };
 
-  return { on: held ?? at, hold, release };
+  return { on: held ?? at, holding: held !== null, hold, release };
 }

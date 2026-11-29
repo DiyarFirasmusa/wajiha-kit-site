@@ -16,11 +16,6 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as LocaleSplatRouteImport } from './routes/$locale/$'
-import { Route as LocaleAboutRouteImport } from './routes/$locale/about'
-import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
-import { Route as LocaleServicesRouteImport } from './routes/$locale/services'
-import { Route as LocaleNewsIndexRouteImport } from './routes/$locale/news/index'
-import { Route as LocaleNewsSlugRouteImport } from './routes/$locale/news/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,31 +52,6 @@ const LocaleSplatRoute = LocaleSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleAboutRoute = LocaleAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocaleContactRoute = LocaleContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocaleServicesRoute = LocaleServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocaleNewsIndexRoute = LocaleNewsIndexRouteImport.update({
-  id: '/news/',
-  path: '/news/',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocaleNewsSlugRoute = LocaleNewsSlugRouteImport.update({
-  id: '/news/$slug',
-  path: '/news/$slug',
-  getParentRoute: () => LocaleRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,12 +60,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
   '/$locale/': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news/': typeof LocaleNewsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,12 +68,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
   '/$locale': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news': typeof LocaleNewsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,12 +78,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/$': typeof LocaleSplatRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/services': typeof LocaleServicesRoute
   '/$locale/': typeof LocaleIndexRoute
-  '/$locale/news/$slug': typeof LocaleNewsSlugRoute
-  '/$locale/news/': typeof LocaleNewsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,25 +89,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
     | '/$locale/'
-    | '/$locale/news/$slug'
-    | '/$locale/news/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/$'
-    | '/robots.txt'
-    | '/sitemap.xml'
-    | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
-    | '/$locale'
-    | '/$locale/news/$slug'
-    | '/$locale/news'
+  to: '/' | '/$' | '/robots.txt' | '/sitemap.xml' | '/$locale/$' | '/$locale'
   id:
     | '__root__'
     | '/'
@@ -161,12 +100,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/$'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/services'
     | '/$locale/'
-    | '/$locale/news/$slug'
-    | '/$locale/news/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -228,62 +162,17 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleSplatRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/about': {
-      id: '/$locale/about'
-      path: '/about'
-      fullPath: '/$locale/about'
-      preLoaderRoute: typeof LocaleAboutRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/contact': {
-      id: '/$locale/contact'
-      path: '/contact'
-      fullPath: '/$locale/contact'
-      preLoaderRoute: typeof LocaleContactRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/services': {
-      id: '/$locale/services'
-      path: '/services'
-      fullPath: '/$locale/services'
-      preLoaderRoute: typeof LocaleServicesRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/news/': {
-      id: '/$locale/news/'
-      path: '/news'
-      fullPath: '/$locale/news/'
-      preLoaderRoute: typeof LocaleNewsIndexRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/news/$slug': {
-      id: '/$locale/news/$slug'
-      path: '/news/$slug'
-      fullPath: '/$locale/news/$slug'
-      preLoaderRoute: typeof LocaleNewsSlugRouteImport
-      parentRoute: typeof LocaleRoute
-    }
   }
 }
 
 interface LocaleRouteChildren {
   LocaleSplatRoute: typeof LocaleSplatRoute
-  LocaleAboutRoute: typeof LocaleAboutRoute
-  LocaleContactRoute: typeof LocaleContactRoute
-  LocaleServicesRoute: typeof LocaleServicesRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
-  LocaleNewsSlugRoute: typeof LocaleNewsSlugRoute
-  LocaleNewsIndexRoute: typeof LocaleNewsIndexRoute
 }
 
 const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleSplatRoute: LocaleSplatRoute,
-  LocaleAboutRoute: LocaleAboutRoute,
-  LocaleContactRoute: LocaleContactRoute,
-  LocaleServicesRoute: LocaleServicesRoute,
   LocaleIndexRoute: LocaleIndexRoute,
-  LocaleNewsSlugRoute: LocaleNewsSlugRoute,
-  LocaleNewsIndexRoute: LocaleNewsIndexRoute,
 }
 
 const LocaleRouteWithChildren =

@@ -33,10 +33,10 @@ async function existingPath(path: string, site: CanonicalSite): Promise<string |
   if (path === '/') {
     return path;
   }
-  const [, language = '', ...rest] = path.replace(/\/$/, '').split('/');
-  if (!isLocale(language)) {
-    return undefined;
-  }
+  // English has no prefix (/docs/), Arabic has one (/ar/docs/), as on the Astro site.
+  const [, first = '', ...after] = path.replace(/\/$/, '').split('/');
+  const language = isLocale(first) ? first : '';
+  const rest = language ? after : [first, ...after];
   if (rest.length === 0 || site.pagePaths.has(`/${rest.join('/')}`)) {
     return path;
   }
@@ -47,7 +47,7 @@ async function existingPath(path: string, site: CanonicalSite): Promise<string |
     return undefined;
   }
   const stored = await resolve(decoded);
-  return stored === undefined ? undefined : `/${language}/${parent}/${encodePathSegment(stored)}`;
+  return stored === undefined ? undefined : `${language ? `/${language}` : ''}/${parent}/${encodePathSegment(stored)}`;
 }
 
 /**

@@ -1,0 +1,6 @@
+{
+  "checks": {
+    "metaTitle": "Safety checks",
+    "metaDescription": "Small programs that run by themselves at fixed moments. They stop risky actions and check the work, so the checks themselves do not depend on the assistant remembering."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "agents": {
+    "metaTitle": "Specialists",
+    "metaDescription": "A specialist is a separate helper with one job, like a reviewer or a tester. The main assistant gives it a task and gets a report back."
+  }
+}

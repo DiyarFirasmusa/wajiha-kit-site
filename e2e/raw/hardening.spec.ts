@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { SITE } from '../../src/config/site.config';
+import { DEFAULT_LOCALE } from '../../src/shared/lib/i18n/languages';
+import { toPublicPath } from '../fixtures/app';
 
 // Limits and headers outside the page middleware: server function body size, and files served straight from public/ and the build.
 test.describe('hardening', () => {
@@ -13,7 +16,7 @@ test.describe('hardening', () => {
   });
 
   test('static files carry nosniff, and images a CSP that blocks scripts', async ({ request }) => {
-    for (const path of ['/favicon.svg', '/og.png']) {
+    for (const path of ['/favicon.svg', SITE.ogImage.path]) {
       const headers = (await request.get(path)).headers();
       expect(headers['x-content-type-options'], path).toBe('nosniff');
       expect(headers['content-security-policy'], path).toContain("default-src 'none'");
@@ -24,7 +27,7 @@ test.describe('hardening', () => {
   });
 
   test('built JavaScript is sent compressed', async ({ request }) => {
-    const html = await (await request.get('/en')).text();
+    const html = await (await request.get(toPublicPath(`/${DEFAULT_LOCALE}`))).text();
     const script = /\/assets\/[^"]+\.js/.exec(html)?.[0];
     expect(script).toBeDefined();
     const response = await request.get(script ?? '', {

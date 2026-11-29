@@ -1,18 +1,30 @@
 import { expect, test } from '@playwright/test';
-import { DEFAULT_LOCALE, otherLocales } from '../../src/shared/lib/i18n/languages';
-import { ENTRY } from '../fixtures/app';
+import { ADDRESS, DEFAULT_LOCALE, otherLocales } from '../../src/shared/lib/i18n/languages';
+import { ENTRY, toPublicPath as pub, wrongSlash } from '../fixtures/app';
+import { metaContent, tags, titles } from '../fixtures/html';
 
 /** A language that is not the default: the browser and cookie tests must move "/" away from the default. */
 const OTHER = otherLocales(DEFAULT_LOCALE)[0] ?? DEFAULT_LOCALE;
-import { metaContent, titles } from '../fixtures/html';
+const D = DEFAULT_LOCALE;
+const SLUG = ENTRY.slug;
 
-// A missing thing is a real 404, a moved thing is a 301, and "/" is a temporary redirect.
+// Paths are written in the internal form (/<language>/...) and requested or expected in the site's public form
+// (ADDRESS), so the spec holds for every address style. A "wrong" spelling is one that is never canonical in
+// any style: another case, or the trailing slash the other way round (wrongSlash).
+
+// A missing thing is a real 404, a moved thing is a 301, and "/" is either a temporary redirect (every language
+// has a prefix) or the default language's home (no default prefix).
 test.describe('redirects', () => {
   test('"/" goes to the default language, and keeps the query', async ({ request }) => {
     const response = await request.get('/?utm_source=x', { maxRedirects: 0 });
-    expect(response.status()).toBe(302);
-    expect(response.headers()['location']).toBe(`/${DEFAULT_LOCALE}?utm_source=x`);
-    expect(response.headers()['vary']).toContain('Accept-Language');
+    if (ADDRESS.prefixDefault) {
+      expect(response.status()).toBe(302);
+      expect(response.headers()['location']).toBe(`${pub(`/${D}`)}?utm_source=x`);
+      expect(response.headers()['vary']).toContain('Accept-Language');
+    } else {
+      expect(response.status()).toBe(200);
+      expect(tags(await response.text(), 'html')[0]?.['lang']).toBe(D);
+    }
   });
 
   test('"/" follows the browser language', async ({ request }) => {
@@ -20,57 +32,77 @@ test.describe('redirects', () => {
       maxRedirects: 0,
       headers: { 'accept-language': `${OTHER};q=0.9` },
     });
-    expect(response.headers()['location']).toBe(`/${OTHER}`);
+    if (ADDRESS.prefixDefault) {
+      expect(response.headers()['location']).toBe(pub(`/${OTHER}`));
+    } else {
+      // "/" is the default language's own page: the browser language does not move it.
+      expect(response.status()).toBe(200);
+      expect(tags(await response.text(), 'html')[0]?.['lang']).toBe(D);
+    }
   });
 
   test('"/" prefers the saved language cookie', async ({ request }) => {
     const response = await request.get('/', {
       maxRedirects: 0,
-      headers: { cookie: `lang=${OTHER}`, 'accept-language': DEFAULT_LOCALE },
+      headers: { cookie: `lang=${OTHER}`, 'accept-language': D },
     });
-    expect(response.headers()['location']).toBe(`/${OTHER}`);
+    if (ADDRESS.prefixDefault) {
+      expect(response.headers()['location']).toBe(pub(`/${OTHER}`));
+    } else {
+      // "/" is the default language's own page: a saved choice does not move it either.
+      expect(response.status()).toBe(200);
+      expect(tags(await response.text(), 'html')[0]?.['lang']).toBe(D);
+    }
   });
 
   test('uppercase and trailing slashes get a permanent redirect to the one spelling', async ({
     request,
   }) => {
-    for (const [from, to] of [
-      ['/AR/Docs', '/ar/docs'],
-      ['/en/', '/en'],
-      ['/EN/SKILLS/', '/en/skills'],
-      [`/en/Skills/${ENTRY.slug}/`, `/en/skills/${ENTRY.slug}`],
-      ['/en/skills/?page=2', '/en/skills?page=2'],
-      ['/AR//Docs//', '/ar/docs'],
+    for (const [from, to, query = ''] of [
+      [`/${OTHER.toUpperCase()}/Docs`, `/${OTHER}/docs`],
+      [`/${D.toUpperCase()}/`, `/${D}`],
+      [wrongSlash(pub(`/${OTHER}`)), `/${OTHER}`],
+      [`/${D.toUpperCase()}/SKILLS/`, `/${D}/skills`],
+      [wrongSlash(pub(`/${D}/skills`)), `/${D}/skills`],
+      [`/${D}/Skills/${SLUG}/`, `/${D}/skills/${SLUG}`],
+      [`${wrongSlash(pub(`/${D}/skills`))}?page=2`, `/${D}/skills`, '?page=2'],
+      [`/${OTHER.toUpperCase()}//Docs//`, `/${OTHER}/docs`],
       // A slug in another case goes to the stored spelling, in one hop, because that page exists.
-      [`/en/skills/${ENTRY.slug.toUpperCase()}`, `/en/skills/${ENTRY.slug}`],
-      [`/EN/SKILLS/${ENTRY.slug.toUpperCase()}/?x=1`, `/en/skills/${ENTRY.slug}?x=1`],
+      [pub(`/${D}/skills/${SLUG.toUpperCase()}`), `/${D}/skills/${SLUG}`],
+      [`/${D.toUpperCase()}/SKILLS/${SLUG.toUpperCase()}/?x=1`, `/${D}/skills/${SLUG}`, '?x=1'],
     ] as const) {
       const response = await request.get(from, { maxRedirects: 0 });
       expect(response.status(), from).toBe(301);
-      expect(response.headers()['location'], from).toBe(to);
+      expect(response.headers()['location'], from).toBe(`${pub(to)}${query}`);
     }
   });
 
   test('a redirect always lands on a page: its target answers 200, never 404', async ({
     request,
   }) => {
-    const response = await request.get(`/EN/SKILLS/${ENTRY.slug.toUpperCase()}/`);
-    expect(response.url()).toMatch(new RegExp(`/en/skills/${ENTRY.slug}$`));
+    const response = await request.get(`/${D.toUpperCase()}/SKILLS/${SLUG.toUpperCase()}/`);
+    expect(new URL(response.url()).pathname).toBe(pub(`/${D}/skills/${SLUG}`));
     expect(response.status()).toBe(200);
   });
 
   test('a URL that names nothing is a direct 404, never a redirect to one', async ({ request }) => {
     for (const path of [
-      '/EN/NOTHING/',
+      `/${D.toUpperCase()}/NOTHING/`,
       '/xx/',
+      '/xx',
       '/zz/docs/',
-      '/en/Nothing',
-      '/EN/SKILLS/NO-SUCH-ENTRY/',
-      '/en/skills/No-Such-Article',
-      `/en/skills/${ENTRY.slug}/extra`,
-      '/ar/skills/%d9%85%d9%82%d8%a7%d9%84',
-      '/ar/skills/%D9%85%D9%82%D8%A7%D9%84',
-      '/ar/skills/مقال',
+      '/zz/docs',
+      `/${D}/Nothing`,
+      `/${D}/Nothing/`,
+      `/${OTHER}/nothing`,
+      `/${OTHER}/nothing/`,
+      `/${D.toUpperCase()}/SKILLS/NO-SUCH-ENTRY/`,
+      `/${D}/skills/No-Such-Article`,
+      pub(`/${D}/skills/${SLUG}/extra`),
+      wrongSlash(pub(`/${D}/skills/${SLUG}/extra`)),
+      `/${OTHER}/skills/%d9%85%d9%82%d8%a7%d9%84`,
+      `/${OTHER}/skills/%D9%85%D9%82%D8%A7%D9%84/`,
+      `/${OTHER}/skills/مقال`,
     ]) {
       const response = await request.get(path, { maxRedirects: 0 });
       expect(response.status(), path).toBe(404);
@@ -81,9 +113,25 @@ test.describe('redirects', () => {
   test('only GET and HEAD are redirected: a 301 would turn a POST into a GET and lose the body', async ({
     request,
   }) => {
-    const response = await request.post('/AR/docs/', { data: 'x=1', maxRedirects: 0 });
-    // The framework may still answer 307 (it keeps the method); 301 is what would lose the body.
-    expect(response.status()).not.toBe(301);
+    for (const path of [
+      `/${OTHER.toUpperCase()}/docs/`,
+      `/${OTHER.toUpperCase()}/docs`,
+      wrongSlash(pub(`/${OTHER}/docs`)),
+    ]) {
+      const response = await request.post(path, { data: 'x=1', maxRedirects: 0 });
+      // The framework may still answer 307 (it keeps the method); 301 is what would lose the body.
+      expect(response.status(), path).not.toBe(301);
+    }
+  });
+
+  test('a POST to a URL that names nothing is a direct 404, never a redirect to one', async ({
+    request,
+  }) => {
+    for (const path of ['/zz', '/zz/', `/${OTHER}/nothing`, `/${OTHER}/nothing/`]) {
+      const response = await request.post(path, { data: 'x=1', maxRedirects: 0 });
+      expect(response.status(), path).toBe(404);
+      expect(response.headers()['location'], path).toBeUndefined();
+    }
   });
 });
 
@@ -92,26 +140,29 @@ test.describe('not found', () => {
     '/zz',
     '/zz/docs',
     '/xx/docs',
-    '/EN/docs/extra',
-    '/en/nothing/extra',
-    '/ar/does-not-exist',
-    '/en/skills/no-such-article',
-    '/ar/skills/x/y',
+    `/${D.toUpperCase()}/docs/extra`,
+    `/${D}/nothing/extra`,
+    `/${OTHER}/does-not-exist`,
+    `/${D}/skills/no-such-article`,
+    `/${OTHER}/skills/x/y`,
   ]) {
     test(`${path} is a real 404, noindex, with a title`, async ({ request }) => {
-      const response = await request.get(path, { maxRedirects: 0 });
-      expect(response.status()).toBe(404);
-      expect(response.headers()['x-robots-tag']).toContain('noindex');
-      const html = await response.text();
-      expect(metaContent(html, 'name', 'robots')).toContain('noindex');
-      expect(titles(html)).toHaveLength(1);
-      expect(html).not.toContain('rel="canonical"');
+      // Both slash spellings: neither one may be redirected to the other before the 404.
+      for (const spelling of [path, wrongSlash(path)]) {
+        const response = await request.get(spelling, { maxRedirects: 0 });
+        expect(response.status(), spelling).toBe(404);
+        expect(response.headers()['x-robots-tag'], spelling).toContain('noindex');
+        const html = await response.text();
+        expect(metaContent(html, 'name', 'robots'), spelling).toContain('noindex');
+        expect(titles(html), spelling).toHaveLength(1);
+        expect(html, spelling).not.toContain('rel="canonical"');
+      }
     });
   }
 
   test('the 404 page speaks the language of the URL', async ({ request }) => {
-    expect(await (await request.get('/en/nope')).text()).toContain('Page not found');
-    expect(await (await request.get('/ar/nope')).text()).toContain('الصفحة غير موجودة');
+    expect(await (await request.get(pub('/en/nope'))).text()).toContain('Page not found');
+    expect(await (await request.get(pub('/ar/nope'))).text()).toContain('الصفحة غير موجودة');
   });
 
   test('missing build files are 404, not the app', async ({ request }) => {

@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { SITE } from '../../src/config/site.config';
 import { DEFAULT_LOCALE, LANGUAGES, LOCALES } from '../../src/shared/lib/i18n/languages';
-import { ENTRY, PAGES } from '../fixtures/app';
+import { ENTRY, isPublicForm, PAGES, toInternalPath, toPublicPath as pub } from '../fixtures/app';
 import {
   alternates,
   allMeta,
@@ -20,7 +20,8 @@ const cases = LOCALES.flatMap((language) =>
     ...LANGUAGES[language],
     language,
     page: page.name,
-    path: `/${language}${page.path}`,
+    path: pub(`/${language}${page.path}`),
+    defaultPath: pub(`/${DEFAULT_LOCALE}${page.path}`),
   })),
 );
 
@@ -64,9 +65,7 @@ test.describe('server HTML of every public page', () => {
         [...LOCALES.map((locale) => LANGUAGES[locale].hreflang), 'x-default'].toSorted(),
       );
       expect(alt[item.hreflang]).toBe(`${baseURL}${item.path}`);
-      expect(alt['x-default']).toBe(
-        `${baseURL}${item.path.replace(`/${item.language}`, `/${DEFAULT_LOCALE}`)}`,
-      );
+      expect(alt['x-default']).toBe(`${baseURL}${item.defaultPath}`);
 
       // Share tags.
       expect(metaContent(html, 'property', 'og:title')).toBe(titles(html)[0]);
@@ -94,11 +93,10 @@ test.describe('across pages', () => {
     for (const language of LOCALES) {
       const seen = new Set<string>();
       for (const page of PAGES) {
-        const html = await (await request.get(`/${language}${page.path}`)).text();
+        const path = pub(`/${language}${page.path}`);
+        const html = await (await request.get(path)).text();
         const title = titles(html)[0] ?? '';
-        expect(seen.has(title), `duplicate title "${title}" on /${language}${page.path}`).toBe(
-          false,
-        );
+        expect(seen.has(title), `duplicate title "${title}" on ${path}`).toBe(false);
         seen.add(title);
       }
     }
@@ -107,7 +105,7 @@ test.describe('across pages', () => {
   test('a page and its other-language version point at each other', async ({ request }) => {
     for (const page of PAGES) {
       const htmls = await Promise.all(
-        LOCALES.map(async (locale) => (await request.get(`/${locale}${page.path}`)).text()),
+        LOCALES.map(async (locale) => (await request.get(pub(`/${locale}${page.path}`))).text()),
       );
       for (const [index, locale] of LOCALES.entries()) {
         const own = alternates(htmls[index] ?? '');
@@ -121,26 +119,27 @@ test.describe('across pages', () => {
   });
 
   test('tracking parameters do not change the canonical', async ({ request, baseURL }) => {
-    const html = await (await request.get('/en/docs?utm_source=newsletter&x=1')).text();
-    expect(canonical(html)).toBe(`${baseURL}/en/docs`);
+    const docs = pub(`/${DEFAULT_LOCALE}/docs`);
+    const html = await (await request.get(`${docs}?utm_source=newsletter&x=1`)).text();
+    expect(canonical(html)).toBe(`${baseURL}${docs}`);
   });
 
   test('a guide entry carries BreadcrumbList data', async ({ request }) => {
-    const html = await (await request.get(`/en/skills/${ENTRY.slug}`)).text();
+    const html = await (await request.get(pub(`/${DEFAULT_LOCALE}/skills/${ENTRY.slug}`))).text();
     const types = jsonLd(html).map((block) => block['@type']);
     expect(types).toEqual(expect.arrayContaining(['BreadcrumbList']));
   });
 
   test('the home page carries Organization and WebSite data', async ({ request }) => {
-    const html = await (await request.get('/ar')).text();
+    const html = await (await request.get(pub(`/${DEFAULT_LOCALE}`))).text();
     const types = jsonLd(html).map((block) => block['@type']);
     expect(types).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
   });
 
-  test('every internal link in the server HTML stays inside a language prefix and returns 200', async ({
+  test('every internal link in the server HTML names a language, is written the public way and returns 200', async ({
     request,
   }) => {
-    const html = await (await request.get('/en')).text();
+    const html = await (await request.get(pub(`/${DEFAULT_LOCALE}`))).text();
     const links = new Set(
       tags(html, 'a')
         .map((tag) => tag['href'] ?? '')
@@ -148,9 +147,13 @@ test.describe('across pages', () => {
     );
     expect(links.size).toBeGreaterThan(5);
     for (const href of links) {
-      expect(href, 'internal links are language-prefixed').toMatch(
-        new RegExp(`^/(${LOCALES.join('|')})(/|#|$)`),
+      const path = href.split(/[?#]/)[0] ?? href;
+      // Inside the app every page path starts with its language; the link itself is the public spelling, so
+      // it answers 200 with no redirect in front of it.
+      expect(toInternalPath(path), `${href} names a language`).toMatch(
+        new RegExp(`^/(${LOCALES.join('|')})(/|$)`),
       );
+      expect(isPublicForm(path), `${href} is written the public way`).toBe(true);
       const response = await request.get(href.split('#')[0] ?? href, { maxRedirects: 0 });
       expect(response.status(), href).toBe(200);
     }

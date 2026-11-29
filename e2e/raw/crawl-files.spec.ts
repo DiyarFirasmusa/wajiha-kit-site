@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { SITE } from '../../src/config/site.config';
+import { DEFAULT_LOCALE, otherLocales } from '../../src/shared/lib/i18n/languages';
+import { isPublicForm, toPublicPath as pub } from '../fixtures/app';
 import { alternates, canonical, metaContent, pngSize } from '../fixtures/html';
 
 test.describe('robots.txt', () => {
@@ -26,17 +28,25 @@ test.describe('sitemap.xml', () => {
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('xml');
     const xml = await response.text();
+    const [second = DEFAULT_LOCALE] = otherLocales(DEFAULT_LOCALE);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? '');
 
     expect(locs.length).toBeGreaterThanOrEqual(2 * 6);
     expect(new Set(locs).size, 'no duplicate URLs').toBe(locs.length);
     expect(locs).toEqual(
-      expect.arrayContaining([`${baseURL}/ar`, `${baseURL}/en`, `${baseURL}/ar/questions`]),
+      expect.arrayContaining(
+        [`/${second}`, `/${DEFAULT_LOCALE}`, `/${second}/questions`].map(
+          (path) => `${baseURL}${pub(path)}`,
+        ),
+      ),
     );
     for (const loc of locs) {
       expect(loc.startsWith(`${baseURL}/`), loc).toBe(true);
       expect(loc).toBe(loc.toLowerCase());
-      expect(loc.endsWith('/')).toBe(false);
+      expect(
+        isPublicForm(loc.slice(baseURL?.length ?? 0)),
+        `${loc} is written the public way`,
+      ).toBe(true);
 
       const page = await request.get(loc.slice(baseURL?.length ?? 0), { maxRedirects: 0 });
       expect(page.status(), loc).toBe(200);
@@ -80,7 +90,7 @@ test.describe('static files', () => {
   });
 
   test('hashed build files are cacheable for a year', async ({ request }) => {
-    const html = await (await request.get('/ar')).text();
+    const html = await (await request.get(pub(`/${DEFAULT_LOCALE}`))).text();
     const css = /href="(\/assets\/[^"]+\.css)"/.exec(html)?.[1];
     expect(css).toBeDefined();
     const response = await request.get(css ?? '/');

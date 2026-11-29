@@ -46,6 +46,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   test('the guide search is accessible with its results showing', async ({
     page,
     open,
+    localized,
     t,
     isMobile,
   }) => {
@@ -53,7 +54,10 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     await open('/docs');
     await page.getByRole('searchbox', { name: t('nav.searchLabel') }).fill('review');
     await expect(
-      page.getByRole('banner').locator(`a[href$="/skills/review"]`).first(),
+      page
+        .getByRole('banner')
+        .locator(`a[href="${localized('/skills/review')}"]`)
+        .first(),
     ).toBeVisible();
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])

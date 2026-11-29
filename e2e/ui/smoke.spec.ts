@@ -1,5 +1,5 @@
 import { LANGUAGES, otherLocales } from '../../src/shared/lib/i18n/languages';
-import { expect, NOT_FOUND_PATH, PAGES, test } from '../fixtures/app';
+import { expect, NOT_FOUND_PATH, PAGES, test, urlWithPath } from '../fixtures/app';
 
 test.describe('every page renders in the project language and fits the screen', () => {
   for (const page of PAGES) {
@@ -25,15 +25,15 @@ test.describe('every page renders in the project language and fits the screen', 
   test('the 404 page keeps the header and offers a way home', async ({
     page,
     open,
-    language,
+    localized,
     t,
   }) => {
     const response = await open(NOT_FOUND_PATH);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('banner')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('error.notFoundTitle'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('error.notFoundHeading'));
     await page.getByRole('main').getByRole('link').first().click();
-    await expect(page).toHaveURL(new RegExp(`/${language}$`));
+    await expect(page).toHaveURL(urlWithPath(localized('')));
   });
 
   test('an unknown article is a 404 page, not an empty article', async ({ page, localized }) => {

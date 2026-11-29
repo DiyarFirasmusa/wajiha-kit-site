@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test as base, type Response } from '@playwright/test';
+import { toInternalPath, toPublicPath } from '../../src/shared/lib/i18n/address';
 import type { Locale } from '../../src/shared/lib/i18n/languages';
 
 export type Language = Locale;
@@ -12,7 +13,10 @@ export type AppOptions = {
 };
 
 type AppFixtures = {
-  /** '/about' becomes '/ar/about' or '/en/about' for the project's language. */
+  /**
+   * '/about' becomes the public URL of that page in the project's language: '/ar/about' or '/en/about' with the
+   * foundation's defaults, '/about/' or '/ar/about/' with no default prefix and trailing slashes (ADDRESS).
+   */
   localized: (path: string) => string;
   /**
    * The site's own text for a key in the project's language ('nav.docs'). Tests find buttons and
@@ -48,7 +52,7 @@ export const test = base.extend<AppOptions & AppFixtures>({
   language: ['en', { option: true }],
 
   localized: async ({ language }, provide) => {
-    await provide((path) => `/${language}${path === '/' ? '' : path}`);
+    await provide((path) => toPublicPath(`/${language}${path === '/' ? '' : path}`));
   },
 
   t: async ({ language }, provide) => {
@@ -117,10 +121,36 @@ export const PAGES = [
   { name: 'skills', path: '/skills' },
   { name: 'skill', path: `/skills/${ENTRY.slug}` },
   { name: 'agent', path: '/agents/frontend-reviewer' },
-  { name: 'rule', path: '/rules/website-performance' },
+  { name: 'rule', path: '/rules/website/performance' },
+  { name: 'variant-rule', path: '/rules/dashboard/next/routing' },
   { name: 'check', path: '/checks/pre-tool-use' },
   { name: 'questions', path: '/questions' },
 ] as const;
 
 /** A 404 page that still has the site header (unknown page under a valid language). */
 export const NOT_FOUND_PATH = '/does-not-exist';
+
+// Addresses: specs write a page in the internal form (/<language>/...) and request or expect its public form
+// (ADDRESS in languages.ts), so they hold for every address style.
+export { toInternalPath, toPublicPath };
+
+/** True when a path is already written the one public way (what canonical, hreflang and the sitemap print). */
+export function isPublicForm(path: string): boolean {
+  return toPublicPath(toInternalPath(path)) === path;
+}
+
+/**
+ * A public path with its trailing slash the other way round: never the canonical spelling, in any style. Not for
+ * the root ("/"), which has no other spelling.
+ */
+export function wrongSlash(path: string): string {
+  if (path === '/') {
+    throw new Error('"/" has no other slash spelling');
+  }
+  return path.endsWith('/') ? path.slice(0, -1) : `${path}/`;
+}
+
+/** Matches a full URL whose path (and query) is exactly `pathAndQuery`, on any origin: for toHaveURL. */
+export function urlWithPath(pathAndQuery: string): RegExp {
+  return new RegExp(`^[a-z]+://[^/]+${pathAndQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
+}

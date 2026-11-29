@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { ENTRY } from '../fixtures/app';
+import { DEFAULT_LOCALE } from '../../src/shared/lib/i18n/languages';
+import { ENTRY, toPublicPath } from '../fixtures/app';
 import { tags } from '../fixtures/html';
 
+// Written in the internal form, requested in the site's public form (ADDRESS); '/zz' is requested as it is.
 const HTML_PATHS = [
-  '/ar',
-  '/en/docs',
-  '/en/questions',
-  `/ar/skills/${ENTRY.slug}`,
-  '/en/nope',
+  ...['/ar', '/en/docs', '/en/questions', `/ar/skills/${ENTRY.slug}`, '/en/nope'].map((path) =>
+    toPublicPath(path),
+  ),
   '/zz',
 ];
 
@@ -42,8 +42,9 @@ test.describe('security headers on every HTML response', () => {
   test('the CSP nonce is fresh per response and is the one on every inline script', async ({
     request,
   }) => {
-    const first = await request.get('/en');
-    const second = await request.get('/en');
+    const home = toPublicPath(`/${DEFAULT_LOCALE}`);
+    const first = await request.get(home);
+    const second = await request.get(home);
     const nonceOf = (csp: string | undefined) => /'nonce-([^']+)'/.exec(csp ?? '')?.[1];
     const a = nonceOf(first.headers()['content-security-policy']);
     const b = nonceOf(second.headers()['content-security-policy']);

@@ -1,10 +1,17 @@
-import { LANGUAGES, otherLocales } from '../../src/shared/lib/i18n/languages';
-import { ENTRY, expect, test } from '../fixtures/app';
+import { SITE } from '../../src/config/site.config';
+import {
+  ADDRESS,
+  DEFAULT_LOCALE,
+  LANGUAGES,
+  otherLocales,
+} from '../../src/shared/lib/i18n/languages';
+import { ENTRY, expect, test, toPublicPath, urlWithPath } from '../fixtures/app';
 
 test.describe('navigation', () => {
   test('menu links move between pages without a full reload, then focus and announce the new page', async ({
     page,
     open,
+    localized,
     t,
     isMobile,
   }) => {
@@ -19,7 +26,7 @@ test.describe('navigation', () => {
     const nav = page.getByRole('navigation', { name: t('nav.main') });
     await nav.getByRole('link', { name: t('nav.getStarted') }).click();
 
-    await expect(page).toHaveURL(/\/get-started$/);
+    await expect(page).toHaveURL(urlWithPath(localized('/get-started')));
     const heading = page.getByRole('heading', { level: 1 });
     await expect(heading).toBeVisible();
     // Client-side navigation: the document (and our marker) survived.
@@ -67,17 +74,15 @@ test.describe('navigation', () => {
   test('the skills list reaches a skill and the browser comes back to the list', async ({
     page,
     open,
+    localized,
   }) => {
     await open('/skills');
-    await page
-      .getByRole('main')
-      .locator(`a[href$="/skills/${ENTRY.slug}"]:visible`)
-      .first()
-      .click();
-    await expect(page).toHaveURL(new RegExp(`/skills/${ENTRY.slug}$`));
+    const entry = localized(`/skills/${ENTRY.slug}`);
+    await page.getByRole('main').locator(`a[href="${entry}"]:visible`).first().click();
+    await expect(page).toHaveURL(urlWithPath(entry));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goBack();
-    await expect(page).toHaveURL(/\/skills$/);
+    await expect(page).toHaveURL(urlWithPath(localized('/skills')));
   });
 
   test('skip link jumps to the main content with the keyboard', async ({
@@ -168,14 +173,20 @@ test.describe('language switch', () => {
     await open(`/skills/${ENTRY.slug}`);
     await page.getByRole('banner').getByRole('link', { name: LANGUAGES[other].label }).click();
 
-    await expect(page).toHaveURL(new RegExp(`/${other}/skills/${ENTRY.slug}$`));
+    await expect(page).toHaveURL(urlWithPath(toPublicPath(`/${other}/skills/${ENTRY.slug}`)));
     await expect(page.locator('html')).toHaveAttribute('lang', other);
     await expect(page.locator('html')).toHaveAttribute('dir', LANGUAGES[other].dir);
 
     const cookies = await context.cookies();
     expect(cookies.find((cookie) => cookie.name === 'lang')?.value).toBe(other);
     await page.goto('/');
-    await expect(page).toHaveURL(new RegExp(`/${other}$`));
+    if (ADDRESS.prefixDefault) {
+      await expect(page).toHaveURL(urlWithPath(toPublicPath(`/${other}`)));
+    } else {
+      // With no default prefix "/" is the default language's own page: the saved choice does not move it.
+      await expect(page).toHaveURL(urlWithPath('/'));
+      await expect(page.locator('html')).toHaveAttribute('lang', DEFAULT_LOCALE);
+    }
   });
 });
 
@@ -188,7 +199,16 @@ test.describe('theme', () => {
   }) => {
     await open('');
     const root = page.locator('html');
-    const start = colorScheme === 'dark' ? 'dark' : 'light';
+    // With no saved choice the site's default theme applies; 'system' follows the device (the project's scheme).
+    const start =
+      SITE.defaultTheme === 'system'
+        ? colorScheme === 'dark'
+          ? 'dark'
+          : 'light'
+        : SITE.defaultTheme;
+    if (SITE.defaultTheme !== 'system') {
+      await expect(root).toHaveAttribute('data-theme', start);
+    }
     const next = start === 'dark' ? 'light' : 'dark';
     const background = () =>
       page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);

@@ -46,7 +46,8 @@ paths:
 - `VITE_ALLOW_INDEXING` is `true` only on the real site. Anything else sends `noindex` on every page and
   `Disallow: /` in `robots.txt`, so a staging copy is never indexed. `robots.txt` on the real site never Disallows a
   path (a blocked crawler never reads the `noindex`).
-- The canonical spelling has no trailing slash and no repeated slash, a lowercase language prefix and lowercase static
+- The canonical spelling follows `ADDRESS` (this site: no prefix for English, a trailing slash); with the foundation's
+  defaults it has no trailing slash and no repeated slash, a lowercase language prefix and lowercase static
   page segments (`PAGE_SEGMENTS`, from `NAV`), uppercase hex in percent-escapes, and a slug in its stored spelling.
   `canonicalRedirectIfExists` (`src/shared/server/canonical-redirect.ts`, fed by `src/config/canonical-site.ts`, called
   from `src/start.ts`) answers 301 (GET and HEAD only, one hop) **only when the canonical page exists**; a URL that
@@ -57,3 +58,12 @@ paths:
   level that differs per request (the router, the i18n instance and the nonce are made per request in `getRouter`).
 - Internal links use `<Link to="/$locale/..." params={{ locale }}>`; the language switch is a plain `<a>`
   (`LanguageSwitcher`).
+- Share images live in `public/share/` (one static-file rule, `'/share/**'` in `vite.config.ts`, covers them), 1200x630 PNG or JPEG.
+  A page passes its own to `seo({ image })`: one path, or one per language (`{ ar: '/share/about-ar.png', en: ... }`; a missing
+  language falls back to `SITE.ogImage`). A plain page sets `shareImage` on its `NAV` entry and `pageHead` passes it.
+- Address scheme: `ADDRESS` in `languages.ts` (`prefixDefault`, `trailingSlash`). The route tree always matches the internal form
+  `/<language>/...`; `src/shared/lib/i18n/address.ts` translates to the public form, the router's `rewrite` uses it, and
+  canonical, hreflang, the sitemap, the language switcher and the server 301 all print the public form. Keep the
+  defaults for a new site. To keep an existing site's addresses (default language at `/`, a slash at the end), change
+  them before launch. With no default prefix, "/" is the default language's home and no longer redirects by cookie or
+  browser language; the e2e specs build every URL through `toPublicPath`, so they hold for any style.

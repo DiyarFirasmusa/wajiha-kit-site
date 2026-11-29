@@ -140,3 +140,42 @@ On a slow phone (4x CPU, slow network), this build against the live Astro site: 
 252 to 402 ms, and an idle page costs 1 to 63 ms of main thread a second against 61 to 323. Every one of the
 foundation's checks and its 263 browser tests caught real problems during the rebuild (a page wider than a phone, a
 layout shift of 0.33 on the home page, a contrast failure in a hidden card) before they shipped.
+
+## Found while moving this site to plugin 1.18.0
+
+The update was applied as a patch of the foundation's changes (`git apply --3way`), then the site switched on the
+new options it needs: `ADDRESS = { prefixDefault: false, trailingSlash: true }` (the live addresses) and
+`defaultTheme: 'dark'`. Page text now loads with its route: the entry script went from 112.5 KB to 93.8 KB gzip.
+
+41. **The new oxlint setting for `no-noninteractive-tabindex` drops `tabpanel`.** `roles: ['region']` replaces
+    the rule's default list, so a correct tab panel (`role="tabpanel" tabIndex={0}`) fails lint. The site removed
+    `tabIndex` from its panel (allowed by the tabs pattern when the panel holds focusable content); the plugin
+    should list `roles: ['tabpanel', 'region']`.
+42. **The tests of the new options assume their defaults.** With a non-default `ADDRESS`, 21 unit tests (canonical
+    redirect, site, seo, jsonld, sitemap, page head, header) and 65 e2e tests failed though the code was right: they
+    wrote `/en/about` literally. They now build every URL through `toPublicPath`. Same for `defaultTheme`: the theme
+    test expected no theme for an invalid saved value.
+43. **The jsdom stubs in `src/test/setup.ts` were not `configurable`**, so a test that stubs `IntersectionObserver`
+    itself (`vi.stubGlobal`) failed with "Cannot redefine property".
+44. **`check:bundle` still lists the demo's pages** (`/ar`, `/ar/news`, `/ar/contact`) in their internal spelling:
+    with the old addresses switched on, `/ar` answers 301. The list should come from `PAGES`/`NAV` in the public
+    spelling.
+45. **The wider `check:css` flags deliberate, mirrored rules** (a gradient with its `[dir=rtl]` twin, a symmetric
+    grid, a light sweep). `physical-css-ok` works, but the formatter wraps a long line and moves the comment off
+    it, so the opt-out has to stay short.
+46. **The token-contrast test found a real problem**: the light orange (`#d97757`) is 2.3 to 2.8:1 as text on the
+    light surfaces. The light primary is now `#9a4424` with white text (6.5:1); dark is unchanged.
+47. **A real bug in 1.18.0's address rewrite: the router redirected on its own.** TanStack Start answers 307 when
+    the request path differs from the router's output rewrite, and `toPublicPath(toInternalPath(p))` changes any
+    path not already in public form. So `/zz`, `/xx/docs` or `/en/Nothing` got a 307 to another URL that then
+    answered 404, a lowercase escape (`%d9`) redirected to itself in a loop, and a POST to `/AR/docs` was
+    redirected. The site's `routerPublicPath` writes the asked path back exactly as asked; only the server's 301
+    redirects, once, and a URL that names nothing is a direct 404. Unit tests cover every style.
+48. **With every language prefixed and trailing slashes, "/" redirected twice** (`/en`, then a 301 to `/en/`):
+    `redirectToLocale` now writes its target with `toPublicPath`.
+49. **1.18.0's deeper slug routes take one depth per parent, but the live rule addresses have two**
+    (`/rules/website/performance/` and `/rules/dashboard/next/routing/`). The site widened `SlugRoute.segments`
+    to `number | readonly number[]` (`rules: { segments: [2, 3], resolve }`), with one route file per depth
+    (`rules/$group/$name.tsx`, `rules/$group/$variant/$name.tsx`); a segment holding an escaped slash (`%2F`) is not
+    redirected and the loader answers it 404, so a slug is never served from an address of the wrong depth.
+    `routing-head.test.ts` checks the route depth against the listed depths. The plugin should ship the same.

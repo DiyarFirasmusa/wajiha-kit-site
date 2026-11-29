@@ -10,21 +10,30 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { HEADROOM, suggestBudget } from './budget.ts';
 
 /**
  * Largest allowed gzip size in bytes: all JS and CSS a page loads (total) and the entry chunk alone.
  * Measured on the starter (home 151,006 B total with an entry of 94,318 B; news 150,662 B; contact 188,352 B,
  * which adds the form libraries). The entry has about 4% headroom: each added language costs 0.3 to 1.3 KB of it
- * (all languages are bundled into the entry, see "Performance" in STRUCTURE.md).
+ * (the shared text of every language is in the entry; page text loads with its route, see "Performance" in
+ * STRUCTURE.md). After page text moved out of the entry: home 147,846 B total, entry 90,875 B.
  */
+// The site's pages, in their public spelling (ADDRESS: Arabic under /ar/, a slash at the end): the home page,
+// the guide hub and one skill page. The site has no form, so every page is a no-form page.
+// Set from a measurement (2026-11-29, plugin 1.18.0, measured + 4%), as this file asks when a real feature
+// grows a page: the entry stays within the foundation's 98,000 B (96,052 B measured: shared text only). The
+// totals are over the foundation's 169,000 B because of the site's own content: the home page's consoles and
+// their words (two route chunks, about 29 KB gzip), the identity CSS (12.8 KB) and the guide search index.
+// React, react-dom and i18next (43 KB) are the same as in the starter.
 const BUDGETS = {
-  '/ar': { total: 169_000, entry: 98_000 },
-  '/ar/news': { total: 169_000, entry: 98_000 },
-  '/ar/contact': { total: 208_000, entry: 98_000 },
+  '/ar/': { total: 199_000, entry: 100_000 },
+  '/ar/docs/': { total: 186_000, entry: 100_000 },
+  '/ar/skills/review/': { total: 190_000, entry: 100_000 },
 };
 
 /** Pages that have no form: the form libraries must not be in anything they load. */
-const NO_FORM_PAGES = new Set(['/ar', '/ar/news']);
+const NO_FORM_PAGES = new Set(Object.keys(BUDGETS));
 /**
  * Text that only the form libraries contain (the string constants of react-hook-form, the names of zod's
  * error classes). Found in a file a form-less page loads = the contact form leaked into every page.
@@ -66,6 +75,11 @@ process.on('exit', stop);
 
 async function fetchHtml(path) {
   const response = await fetch(`http://127.0.0.1:${port}${path}`, { redirect: 'manual' });
+  if (response.status === 404) {
+    throw new Error(
+      `${path} answered 404: the page is gone, so remove it from BUDGETS in scripts/check-bundle-size.mjs`,
+    );
+  }
   if (response.status !== 200) {
     throw new Error(`${path} answered ${response.status}`);
   }
@@ -79,7 +93,9 @@ async function waitForServer() {
       throw new Error(`the built server stopped (exit code ${server.exitCode})`);
     }
     try {
-      return await fetchHtml('/ar');
+      // "/" answers a redirect once the server is up; any answer means it is ready.
+      await fetch(`http://127.0.0.1:${port}/`, { redirect: 'manual' });
+      return undefined;
     } catch {
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
@@ -109,9 +125,9 @@ const problems = [];
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 
 try {
-  const first = await waitForServer();
+  await waitForServer();
   for (const [path, budget] of Object.entries(BUDGETS)) {
-    const html = path === '/ar' ? first : await fetchHtml(path);
+    const html = await fetchHtml(path);
     let total = 0;
     let entry = 0;
     for (const url of assetsOf(html)) {
@@ -142,6 +158,9 @@ try {
     }
     console.log(
       `check:bundle ${path.padEnd(12)} total ${total} B = ${kb(total)} (budget ${budget.total}), entry ${entry} B = ${kb(entry)} (budget ${budget.entry})`,
+    );
+    console.log(
+      `             measured + ${HEADROOM * 100}% would be { total: ${suggestBudget(total)}, entry: ${suggestBudget(entry)} }: set a budget from this, in the commit that changes the size, with the reason`,
     );
     if (total > budget.total) {
       problems.push(`${path}: ${kb(total)} gzip is over the budget of ${kb(budget.total)}`);

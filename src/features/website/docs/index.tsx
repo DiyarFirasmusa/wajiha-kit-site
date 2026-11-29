@@ -8,42 +8,35 @@ import { GuideMark, type MarkBlock } from '@/shared/components/guide/guide-mark'
 import { LinkIndex } from '@/shared/components/guide/link-index';
 import { TermRows } from '@/shared/components/guide/term-rows';
 import type { Locale } from '@/shared/lib/i18n/languages';
-import { cx } from '@/shared/utils/cx';
 
 const route = getRouteApi('/$locale/docs');
 
 /** The four kinds laid out as the mark: rules the top bar, skills the orange block, specialists the column, checks the bottom bar. */
-const KIND_CARD: Record<DocsHub['kinds'][number]['kind'], { lit: MarkBlock; place: string }> = {
-  rules: { lit: 0, place: 'sm:col-span-3 border-border' },
-  skills: { lit: 1, place: 'sm:col-span-2 border-primary' },
-  agents: { lit: 2, place: 'sm:row-span-2 border-accent' },
-  checks: { lit: 3, place: 'sm:col-span-2 border-border' },
+const KIND_CARD: Record<DocsHub['kinds'][number]['kind'], { lit: MarkBlock; kind: string }> = {
+  rules: { lit: 0, kind: 'rule' },
+  skills: { lit: 1, kind: 'skill' },
+  agents: { lit: 2, kind: 'agent' },
+  checks: { lit: 3, kind: 'hook' },
 };
 
 function KindCards({ locale, hub }: { locale: Locale; hub: DocsHub }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-3">
+    <ul className="hub-kinds">
       {hub.kinds.map(({ kind, count, name, about, target }) => (
-        <li key={kind} className={cx('bg-surface rounded-lg border', KIND_CARD[kind].place)}>
-          <GuideLink
-            locale={locale}
-            target={target}
-            className="group/card flex h-full flex-col gap-2 p-5"
-          >
-            <span className="flex items-center justify-between">
-              <GuideMark lit={KIND_CARD[kind].lit} className="size-6" />
-              <b dir="ltr" className="text-text text-2xl">
-                {count}
-              </b>
+        <li key={kind} data-kind={KIND_CARD[kind].kind}>
+          <GuideLink locale={locale} target={target}>
+            <span className="hub-kind-top">
+              <GuideMark lit={KIND_CARD[kind].lit} size={24} />
+              <b dir="ltr">{count}</b>
             </span>
-            <strong className="text-text group-hover/card:underline">{name}</strong>
-            <span className="text-muted text-sm">{about}</span>
+            <strong>{name}</strong>
+            <span className="hub-kind-about">{about}</span>
             {kind === 'agents' ? (
-              <span aria-hidden="true" className="mt-2 flex flex-col gap-2">
+              <span className="hub-kind-rows" aria-hidden="true">
                 {hub.agentNames.map((agent) => (
-                  <bdi key={agent} className="text-text font-mono text-sm">
-                    {agent}
-                  </bdi>
+                  <span key={agent}>
+                    <bdi>{agent}</bdi>
+                  </span>
                 ))}
               </span>
             ) : null}
@@ -80,20 +73,13 @@ export function DocsPage() {
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="start" tone="act" title={t('docs.start')}>
-        <ol data-tone="act" className="guide-numbered guide-numbered-rows">
+        <ol className="hub-path">
           {hub.start.map(({ target, name, about }) => (
-            <li
-              key={name}
-              className="border-border grid items-baseline gap-x-6 border-t py-3 sm:grid-cols-3"
-            >
-              <GuideLink
-                locale={locale}
-                target={target}
-                className="text-text flex min-h-11 items-center font-semibold underline-offset-4 hover:underline"
-              >
+            <li key={name}>
+              <GuideLink locale={locale} target={target}>
                 {name}
               </GuideLink>
-              <p className="text-muted text-sm sm:col-span-2">{about}</p>
+              <p>{about}</p>
             </li>
           ))}
         </ol>
@@ -106,6 +92,7 @@ export function DocsPage() {
       </Block>
       <Block id="words" title={t('docs.glossaryTitle')}>
         <TermRows
+          variant="about"
           rows={GLOSSARY.map(([term, text]) => ({ key: term, term: t(term), text: t(text) }))}
         />
       </Block>

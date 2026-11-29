@@ -20,13 +20,9 @@ export function AgentsPage() {
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="difference" title={t('agents.difference')}>
-        <div className="grid gap-4 md:grid-cols-2">
-          <p className="border-border text-text rounded-md border p-6 text-lg">
-            {t('agents.skillIs')}
-          </p>
-          <p className="border-border text-text rounded-md border p-6 text-lg">
-            {t('agents.agentIs')}
-          </p>
+        <div className="pair">
+          <p>{t('agents.skillIs')}</p>
+          <p>{t('agents.agentIs')}</p>
         </div>
       </Block>
       <Block id="start" title={t('agents.startTitle')}>

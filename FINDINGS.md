@@ -191,3 +191,22 @@ new options it needs: `ADDRESS = { prefixDefault: false, trailingSlash: true }` 
     floating header jumps into place, underline lines appear instead of growing.
 53. **The 400-line limit split one stylesheet into five** (`chrome-header.css`, `chrome-nav.css`,
     `chrome-footer.css`, `chrome-board.css`), with no recipe for where area stylesheets live.
+54. **One flat `@layer components` cannot reproduce a site that used several cascade layers.** The guide's copied
+    CSS needed nested sublayers (`components.guide-shared`, `guide-page`, `guide-skin`, ...), which the rules do not
+    mention.
+55. **Tailwind's preflight silently removes the link underline** the old CSS relied on; a faithful copy must put it
+    back.
+56. **The rules disagree on loading an area stylesheet**: `styles-tokens.md` says the component imports it, and
+    `import/no-unassigned-import` rejects a bare CSS import. The way that works is a `?url` link in a route's
+    `head()`, which the rules do not show.
+57. **Per-area CSS matters for size**: with all area CSS in the entry stylesheet every page paid for the home
+    page's 174 KB of rules; splitting it (a link per area from the language layout) cut the home page by 16 KB
+    gzip and the guide pages by 29 KB.
+58. **A bundle budget that rises with the design needs a rule.** Copying the old design added 14 KB (home) and
+    12 KB (guide) of gzip; the budget was set from the measurement plus 4% with the reason written beside it, as
+    the recipe asks, and the entry did not grow.
+59. **`oxlint-disable` comments creep in from copied markup**: three appeared (`role=status` holding paragraphs,
+    `role=region` on a `<pre>`, a click handler on a `<div>`) and were replaced by `<output>`, a named `<section>`
+    and a handler on the links. The lint is right every time; copied markup needs reshaping, not disabling.
+60. **A timing test is flaky under load**: `selection-copy.test.tsx` failed once in a full run and passed three
+    times alone and twice in full runs.

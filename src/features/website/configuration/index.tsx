@@ -1,21 +1,22 @@
 import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Block } from '@/shared/components/guide/block';
-import { Fold } from '@/shared/components/guide/fold';
+import { Fold, Folds } from '@/shared/components/guide/fold';
 import { GuideFrame } from '@/shared/components/guide/guide-frame';
 import { TermRows } from '@/shared/components/guide/term-rows';
 
 const route = getRouteApi('/$locale/configuration');
 
-/** A JSON file as written: left to right, its long lines wrapped so nothing scrolls sideways. */
-function JsonFile({ json }: { json: string }) {
+/** A JSON file as written, left to right: a region that scrolls sideways (keyboard too), as on the live site. */
+function JsonFile({ json, name }: { json: string; name: string }) {
   return (
-    <pre
-      dir="ltr"
-      className="border-border bg-surface text-text rounded-md border p-5 text-start font-mono text-sm break-words whitespace-pre-wrap"
-    >
-      <code>{json}</code>
-    </pre>
+    // A named <section> is a region: the keyboard reaches it to scroll, and its name is read. The <pre> inside
+    // keeps the file's spacing.
+    <section className="json-file" tabIndex={0} aria-label={name}>
+      <pre dir="ltr">
+        <code>{json}</code>
+      </pre>
+    </section>
   );
 }
 
@@ -34,31 +35,27 @@ export function ConfigurationPage() {
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       <Block id="intro" title={t('configuration.intro')} lead={t('configuration.introText')} />
       <Block id="example" title={t('configuration.sample')} lead={t('configuration.sampleLead')}>
-        <JsonFile json={topic.sample} />
+        <JsonFile json={topic.sample} name=".claude/wajiha-kit.json" />
       </Block>
       {topic.groups.map(({ id, title, keys }) => (
         <Block key={id} id={id} title={title}>
           <TermRows
             rows={keys.map(({ key, text }) => ({
               key,
-              term: (
-                <code dir="ltr" className="font-mono text-sm break-all">
-                  {key}
-                </code>
-              ),
+              term: <code dir="ltr">{key}</code>,
               text,
             }))}
           />
         </Block>
       ))}
       <Block id="shipped" title={t('configuration.shipped')} lead={t('configuration.shippedLead')}>
-        <div className="border-border border-t">
+        <Folds>
           {topic.shipped.map(({ key, type, file, json }) => (
-            <Fold key={key} label={type} name={file}>
-              <JsonFile json={json} />
+            <Fold key={key} label={<span>{type}</span>} name={file}>
+              <JsonFile json={json} name={`${type}: ${file}`} />
             </Fold>
           ))}
-        </div>
+        </Folds>
       </Block>
     </GuideFrame>
   );

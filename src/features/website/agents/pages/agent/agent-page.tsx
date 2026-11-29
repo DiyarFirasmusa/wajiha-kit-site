@@ -50,8 +50,8 @@ export function AgentPage() {
       </Block>
       <Block id="does" tone="get" title={t('guideUi.whatItChecks')}>
         <MarkedList kind="numbered" items={agent.checks} />
-        <h3 className="text-text mt-6 mb-2 text-lg font-semibold">{t('guideUi.reports')}</h3>
-        <p className="text-muted max-w-prose">{agent.returns}</p>
+        <h3 className="sub">{t('guideUi.reports')}</h3>
+        <p>{agent.returns}</p>
       </Block>
       {agent.skills.length === 0 ? null : (
         <Block id="skills-used" title={t('guideUi.skillsRead')}>
@@ -59,21 +59,18 @@ export function AgentPage() {
         </Block>
       )}
       <SourceBlock href={agent.githubUrl}>
-        <Fold label={t('guideUi.matches')}>
-          <p className="text-muted">{t('guideUi.matchesHe')}</p>
-          <p lang={KIT_LANGUAGE} dir="ltr" className="text-muted mt-3 max-w-prose break-words">
+        <Fold label={<span>{t('guideUi.matches')}</span>}>
+          <p>{t('guideUi.matchesHe')}</p>
+          <p className="quoted" lang={KIT_LANGUAGE} dir="ltr">
             {agent.matches}
           </p>
         </Fold>
-        <Fold label={t('guideUi.tools')}>
-          <p className="text-muted">{t('guideUi.toolsLead')}</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
+        <Fold label={<span>{t('guideUi.tools')}</span>}>
+          <p>{t('guideUi.toolsLead')}</p>
+          <ul className="tags">
             {agent.tools.map((tool) => (
               <li key={tool}>
-                <code
-                  dir="ltr"
-                  className="border-border text-text rounded-sm border px-2 py-1 font-mono text-xs break-all"
-                >
+                <code className="breaks" dir="ltr">
                   {tool}
                 </code>
               </li>

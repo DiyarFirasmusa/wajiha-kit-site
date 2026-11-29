@@ -2,19 +2,19 @@ import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { QuestionAnswer } from '@/content/topics/questions';
 import { Block } from '@/shared/components/guide/block';
-import { Fold } from '@/shared/components/guide/fold';
 import { GuideFrame } from '@/shared/components/guide/guide-frame';
 
 const route = getRouteApi('/$locale/questions');
 
-/** Questions that open on a click, each with its answer. */
+/** Questions that open on a click, each with its answer (the live site's .questions). */
 function QuestionList({ items }: { items: readonly QuestionAnswer[] }) {
   return (
-    <div className="border-border border-t">
+    <div className="questions">
       {items.map(({ question, answer }) => (
-        <Fold key={question} label={question}>
-          <p className="text-muted max-w-prose">{answer}</p>
-        </Fold>
+        <details key={question}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
       ))}
     </div>
   );
@@ -40,13 +40,12 @@ export function QuestionsPage() {
       </Block>
       <Block id="problems" title={t('questions.trouble')}>
         <QuestionList items={topic.problems} />
-        <p className="text-text mt-6 max-w-prose">{t('questions.stuck')}</p>
-        <a
-          href={topic.issuesUrl}
-          className="text-text mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
-        >
-          {t('questions.report')}
-        </a>
+        <p>{t('questions.stuck')}</p>
+        <p className="links">
+          <a className="source" href={topic.issuesUrl}>
+            {t('questions.report')}
+          </a>
+        </p>
       </Block>
     </GuideFrame>
   );

@@ -6,34 +6,25 @@ import { CommandBox } from '@/shared/components/guide/command-box';
 import { GuideFrame } from '@/shared/components/guide/guide-frame';
 import { GuideLink } from '@/shared/components/guide/guide-link';
 import { TermRows } from '@/shared/components/guide/term-rows';
-import { cx } from '@/shared/utils/cx';
 import { PointList } from './components/point-list';
 import { RichText } from './components/rich-text';
 
 const route = getRouteApi('/$locale/developers');
 
-const LINK =
-  'text-text mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4';
-const TEXT = 'text-muted max-w-prose';
-
 const keyOf = (text: Rich): string => text.map((run) => run.text).join('');
 
 /** Paragraphs of one block: each a short one, its code runs in the code font. */
 function Paragraphs({ items }: { items: readonly Rich[] }) {
-  return (
-    <div className="space-y-4">
-      {items.map((text) => (
-        <p key={keyOf(text)} className={TEXT}>
-          <RichText text={text} />
-        </p>
-      ))}
-    </div>
-  );
+  return items.map((text) => (
+    <p key={keyOf(text)}>
+      <RichText text={text} />
+    </p>
+  ));
 }
 
-function Commands({ commands, tone }: { commands: readonly string[]; tone?: 'act' }) {
+function Commands({ commands }: { commands: readonly string[] }) {
   return (
-    <ol data-tone={tone} className="guide-numbered my-6 space-y-4">
+    <ol className="explained">
       {commands.map((command) => (
         <li key={command}>
           <CommandBox command={command} />
@@ -62,20 +53,15 @@ export function DevelopersPage() {
   ];
   return (
     <GuideFrame locale={locale} frame={frame} toc={toc}>
-      <div className="mt-6 grid gap-1">
+      <div className="dev-quick">
         <CommandBox command={topic.quick} />
-        <a
-          href="#install"
-          className="text-text inline-flex min-h-11 items-center underline underline-offset-4"
-        >
-          {t('developers.jump')}
-        </a>
+        <a href="#install">{t('developers.jump')}</a>
       </div>
       <Block id="who" title={who.title} lead={who.lead}>
-        <ul className="text-muted space-y-3">
+        <ul className="plain">
           {who.items.map(({ name, text }) => (
-            <li key={keyOf(name)} className="max-w-prose">
-              <strong className="text-text font-semibold">
+            <li key={keyOf(name)}>
+              <strong>
                 <RichText text={name} />.
               </strong>{' '}
               <RichText text={text} />
@@ -85,15 +71,15 @@ export function DevelopersPage() {
       </Block>
       <Block id="tidy" title={tidy.title}>
         <PointList items={tidy.items} />
-        <p className={cx(TEXT, 'mt-4')}>
+        <p>
           <RichText text={tidy.limits} />
         </p>
-        <p className="text-muted flex flex-wrap items-baseline gap-x-8">
-          <span className="mt-4">
+        <p className="links">
+          <span>
             <RichText text={tidy.see} />
           </span>
           {tidy.rules.map(({ name, target }) => (
-            <GuideLink key={name} locale={locale} target={target} className={LINK}>
+            <GuideLink key={name} locale={locale} target={target} className="source">
               <bdi>{name}</bdi>
             </GuideLink>
           ))}
@@ -101,19 +87,15 @@ export function DevelopersPage() {
       </Block>
       <Block id="existing" title={existing.title}>
         <Paragraphs items={[existing.text]} />
-        <p className={cx(TEXT, 'mt-4')}>
+        <p>
           <RichText text={existing.messy} />{' '}
-          <GuideLink
-            locale={locale}
-            target={existing.refactor}
-            className="text-text underline underline-offset-4"
-          >
+          <GuideLink locale={locale} target={existing.refactor}>
             {existing.messyLink}
           </GuideLink>
         </p>
       </Block>
       <Block id="install" tone="act" title={terminal.title} lead={terminal.lead}>
-        <Commands commands={terminal.commands} tone="act" />
+        <Commands commands={terminal.commands} />
         <Paragraphs items={[terminal.needs, terminal.note]} />
       </Block>
       <Block id="safe" title={safe.title}>
@@ -121,27 +103,21 @@ export function DevelopersPage() {
         <Commands commands={safe.commands} />
       </Block>
       <Block id="setup" title={setup.title} lead={setup.lead}>
-        <ul className="guide-dots text-muted mb-6">
+        <ul className="plain">
           {setup.kinds.map((kind) => (
-            <li key={keyOf(kind)} className="max-w-prose py-1.5">
+            <li key={keyOf(kind)}>
               <RichText text={kind} />
             </li>
           ))}
         </ul>
         <Paragraphs items={[setup.scope, setup.keep, setup.detects]} />
-        <div className="my-6">
-          <TermRows
-            rows={setup.writes.map(({ path, text }) => ({
-              key: path,
-              term: (
-                <code dir="ltr" className="font-mono text-sm">
-                  {path}
-                </code>
-              ),
-              text: <RichText text={text} />,
-            }))}
-          />
-        </div>
+        <TermRows
+          rows={setup.writes.map(({ path, text }) => ({
+            key: path,
+            term: <code dir="ltr">{path}</code>,
+            text: <RichText text={text} />,
+          }))}
+        />
         <Paragraphs items={[...setup.approval, setup.own]} />
       </Block>
       <Block id="backend" title={backend.title}>
@@ -149,29 +125,31 @@ export function DevelopersPage() {
       </Block>
       <Block id="checks" title={checks.title} lead={checks.lead}>
         <PointList items={checks.items} />
-        <p className={cx(TEXT, 'mt-4')}>
+        <p>
           <RichText text={checks.limits} />
         </p>
-        <GuideLink locale={locale} target={checks.page} className={LINK}>
-          {t('developers.checks')}
-        </GuideLink>
+        <p className="links">
+          <GuideLink locale={locale} target={checks.page} className="source">
+            {t('developers.checks')}
+          </GuideLink>
+        </p>
       </Block>
       <Block id="more" title={more.title}>
         <Paragraphs items={more.paragraphs} />
-        <p className="flex flex-wrap gap-x-8">
-          <GuideLink locale={locale} target={more.modes} className={LINK}>
+        <p className="links">
+          <GuideLink locale={locale} target={more.modes} className="source">
             {t('developers.modes')}
           </GuideLink>
-          <GuideLink locale={locale} target={more.settings} className={LINK}>
+          <GuideLink locale={locale} target={more.settings} className="source">
             {t('developers.settings')}
           </GuideLink>
-          <GuideLink locale={locale} target={more.changelog} className={LINK}>
+          <GuideLink locale={locale} target={more.changelog} className="source">
             {t('developers.changelog')}
           </GuideLink>
-          <a href={more.readmeUrl} className={LINK}>
+          <a className="source" href={more.readmeUrl}>
             {t('developers.readme')}
           </a>
-          <a href={more.examplesUrl} className={LINK}>
+          <a className="source" href={more.examplesUrl}>
             {t('developers.examples')}
           </a>
         </p>

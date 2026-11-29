@@ -60,7 +60,7 @@ export function SkillPage() {
         {skill.ask.map((sentence) => (
           <Prompt key={sentence} text={sentence} />
         ))}
-        <p className="text-muted mt-6 mb-2">{t('guideUi.byName')}</p>
+        <p className="by-name">{t('guideUi.byName')}</p>
         <CommandBox command={`/wajiha-kit:${skill.slug}`} />
       </Block>
       <Block id="steps" tone="get" title={t('guideUi.whatHappens')}>
@@ -68,14 +68,14 @@ export function SkillPage() {
       </Block>
       <Block id="result" tone="get" title={t('guideUi.youGet')}>
         <MarkedList kind="ticks" items={skill.result} />
-        <h3 className="text-text mt-6 mb-2 text-lg font-semibold">{t('guideUi.wont')}</h3>
+        <h3 className="sub">{t('guideUi.wont')}</h3>
         <MarkedList kind="crosses" items={skill.limits} />
       </Block>
       <Block id="related" title={t('guideUi.related')}>
         <LinkIndex locale={locale} items={skill.related} areNames />
         {skill.mentionedBy.length === 0 ? null : (
           <>
-            <h3 className="text-text mt-6 mb-2 text-lg font-semibold">{t('nav.agents')}</h3>
+            <h3 className="sub">{t('nav.agents')}</h3>
             <LinkIndex locale={locale} items={skill.mentionedBy} areNames />
           </>
         )}
@@ -84,17 +84,14 @@ export function SkillPage() {
         href={skill.githubUrl}
         lead={skill.borrowed === undefined ? undefined : t('guideUi.borrowed')}
       >
-        <Fold label={t('guideUi.matches')}>
-          <p className="text-muted">{t('guideUi.matchesLead')}</p>
-          <p lang={KIT_LANGUAGE} dir="ltr" className="text-muted mt-3 max-w-prose break-words">
+        <Fold label={<span>{t('guideUi.matches')}</span>}>
+          <p>{t('guideUi.matchesLead')}</p>
+          <p className="quoted" lang={KIT_LANGUAGE} dir="ltr">
             {skill.matches}
           </p>
           {skill.argument === undefined ? null : (
-            <p className="text-muted mt-3">
-              {t('guideUi.argument')}{' '}
-              <code dir="ltr" className="text-text font-mono text-sm">
-                {skill.argument}
-              </code>
+            <p className="muted">
+              {t('guideUi.argument')} <code dir="ltr">{skill.argument}</code>
             </p>
           )}
         </Fold>
@@ -104,12 +101,14 @@ export function SkillPage() {
               {
                 key: 'origin',
                 term: t('guideUi.origin'),
-                text: <bdi>{skill.borrowed.origin}</bdi>,
+                text: skill.borrowed.origin,
+                textDir: 'ltr',
               },
               {
                 key: 'licence',
                 term: t('guideUi.licence'),
-                text: <bdi>{skill.borrowed.licence}</bdi>,
+                text: skill.borrowed.licence,
+                textDir: 'ltr',
               },
             ]}
           />

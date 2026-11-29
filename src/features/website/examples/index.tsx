@@ -23,21 +23,16 @@ export function ExamplesPage() {
     <GuideFrame locale={locale} frame={frame} toc={toc}>
       {topic.recipes.map(({ id, title, items }) => (
         <Block key={id} id={id} tone="act" title={title}>
-          <ul className="grid gap-8 sm:grid-cols-2">
+          <ul className="recipes">
             {items.map(({ want, say, skills }) => (
-              <li key={want} className="min-w-0">
-                <h3 className="text-text mb-2 text-lg font-semibold">{want}</h3>
+              <li key={want}>
+                <h3>{want}</h3>
                 <Prompt text={say} />
                 {skills.length > 0 ? (
-                  <p className="text-muted flex flex-wrap items-center gap-x-3 text-sm">
+                  <p>
                     <span>{t('examples.uses')}</span>
                     {skills.map((name) => (
-                      <GuideLink
-                        key={name}
-                        locale={locale}
-                        target={{ kind: 'skills', slug: name }}
-                        className="text-text inline-flex min-h-11 items-center underline underline-offset-4"
-                      >
+                      <GuideLink key={name} locale={locale} target={{ kind: 'skills', slug: name }}>
                         <bdi>{name}</bdi>
                       </GuideLink>
                     ))}
@@ -56,10 +51,7 @@ export function ExamplesPage() {
           rows={topic.projects.map(({ name, text, href }) => ({
             key: name,
             term: (
-              <a
-                href={href}
-                className="inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline"
-              >
+              <a href={href}>
                 <bdi>{name}</bdi>
               </a>
             ),

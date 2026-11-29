@@ -4,5 +4,10 @@ import { homeHead } from '@/features/website/home/home-head';
 
 export const Route = createFileRoute('/$locale/')({
   head: ({ params }) => homeHead(params.locale),
-  component: HomePage,
+  component: HomeRoute,
 });
+
+function HomeRoute() {
+  const { locale } = Route.useParams();
+  return <HomePage locale={locale} />;
+}

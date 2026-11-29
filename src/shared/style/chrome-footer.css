@@ -12,8 +12,7 @@
   .foot {
     display: block;
     max-width: none;
-    padding: clamp(3.5rem, 7vw, 6rem)
-      max(var(--edge), calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter))) 2rem;
+    padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 2rem;
     background: var(--void);
     color: var(--muted);
     font-size: var(--small);

@@ -6,7 +6,6 @@ import { version } from '@/content/kit/plugin';
 import { GuideSearch } from '@/shared/components/guide-search';
 import { HOME_PART_IDS, HeaderNav } from '@/shared/components/header-nav';
 import { LanguageSwitcher } from '@/shared/components/language-switcher';
-import { ThemeToggle } from '@/shared/components/theme-toggle';
 import { useHeaderScroll } from '@/shared/components/use-header-scroll';
 import type { Locale } from '@/shared/lib/i18n/languages';
 import { cx } from '@/shared/utils/cx';
@@ -16,7 +15,7 @@ const NO_PARTS: readonly string[] = [];
 /**
  * The header of every page, drawn as the live site drew it (chrome.css, its class names): fixed over the page,
  * the brand with its version, the guide search on guide pages, the parts of the home page or the guide's own
- * links, the language, the theme, Start, and the phone menu. On the home page it lifts into a floating console
+ * links, the language, Start, and the phone menu. On the home page it lifts into a floating console
  * bar once the page moves (wide screens).
  */
 export function SiteHeader({ locale }: { locale: Locale }) {
@@ -82,7 +81,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {t('nav.docs')}
       </Link>
       <LanguageSwitcher locale={locale} />
-      <ThemeToggle />
       {isHome ? (
         <a href="#install" aria-label={t('nav.startLabel')} className="top-install">
           {t('nav.start')}

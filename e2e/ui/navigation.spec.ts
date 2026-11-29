@@ -1,4 +1,3 @@
-import { SITE } from '../../src/config/site.config';
 import {
   ADDRESS,
   DEFAULT_LOCALE,
@@ -191,38 +190,18 @@ test.describe('language switch', () => {
 });
 
 test.describe('theme', () => {
-  test('the toggle switches the theme, survives a reload and is applied before first paint', async ({
+  test('the site is dark only: fixed in the server HTML, whatever the device prefers', async ({
     page,
     open,
-    t,
-    colorScheme,
   }) => {
-    await open('');
+    await page.emulateMedia({ colorScheme: 'light' });
+    const response = await open('');
+    expect(await response?.text()).toContain('data-theme="dark"');
     const root = page.locator('html');
-    // With no saved choice the site's default theme applies; 'system' follows the device (the project's scheme).
-    const start =
-      SITE.defaultTheme === 'system'
-        ? colorScheme === 'dark'
-          ? 'dark'
-          : 'light'
-        : SITE.defaultTheme;
-    if (SITE.defaultTheme !== 'system') {
-      await expect(root).toHaveAttribute('data-theme', start);
-    }
-    const next = start === 'dark' ? 'light' : 'dark';
-    const background = () =>
-      page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-    const startBackground = await background();
-
-    await page.getByRole('button', { name: t('common.switchTheme') }).click();
-    await expect(root).toHaveAttribute('data-theme', next);
-    expect(await background()).not.toBe(startBackground);
-
-    await page.reload();
-    await expect(root).toHaveAttribute('data-theme', next);
-
-    // The saved choice is on <html> before the first paint: the inline script ran, not React.
-    const html = await (await page.request.get(page.url())).text();
-    expect(html).toContain("localStorage.getItem('theme')");
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(
+      'dark',
+    );
+    await expect(page.getByRole('button', { name: /theme/i })).toHaveCount(0);
   });
 });

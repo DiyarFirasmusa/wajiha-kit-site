@@ -1,0 +1,6 @@
+{
+  "configuration": {
+    "metaTitle": "Settings",
+    "metaDescription": "Setup writes .claude/wajiha-kit.json. Change a value there and the skills, specialists and safety checks follow."
+  }
+}

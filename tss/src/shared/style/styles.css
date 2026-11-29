@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cairo/wght.css';
+@import './tokens.css';
+
+/* Never look for class names in build output or reports. .gitignore lists these folders, but when the
+   project is not its own git repository Tailwind can still scan them: the server build then picks up
+   class names from the last browser build, and the page links a CSS file that does not exist. */
+@source not '../../../.output';
+@source not '../../../.nitro';
+@source not '../../../.tanstack';
+@source not '../../../coverage';
+@source not '../../../playwright-report';
+@source not '../../../test-results';
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-block-start: 5rem;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* An offset ring: it is drawn on the surface around the control, not on the control itself, so it shows
+     on every button style. --focus is read here directly (not through --color-focus) so a surface can
+     change it for its children: see surface-primary below. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Headings and <main> only receive focus from code (after a page change or a sent form), so a screen
+     reader starts there. They are not controls, so they draw no ring. */
+  main:focus-visible,
+  [tabindex='-1']:is(h1, h2):focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The theme button holds both icons; the theme decides which one shows. No JavaScript, no hydration mismatch. */
+.theme-icon-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-icon-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-icon-dark {
+  display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-icon-light {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .theme-icon-dark {
+    display: inline;
+  }
+}
+
+/* A block in the primary colour. Its children get a focus ring in the on-primary colour, because a ring in
+   the primary colour would vanish on it. Use this class (not bg-primary) for any coloured block that holds
+   links or buttons. */
+@utility surface-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  --focus: var(--on-primary);
+}
+
+/* Directional icons mirror in RTL (arrows, chevrons). */
+[dir='rtl'] .icon-directional {
+  transform: scaleX(-1);
+}

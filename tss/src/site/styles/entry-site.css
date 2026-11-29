@@ -1,0 +1,9 @@
+/* Every page of the site: the fonts, the shared layers (site.css), the selection pill and the header/footer console
+   look. Linked by src/routes/__root.tsx. */
+@import '@fontsource-variable/familjen-grotesk/index.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import './site.css';
+@import './selection.css';
+@import './chrome-console.css';

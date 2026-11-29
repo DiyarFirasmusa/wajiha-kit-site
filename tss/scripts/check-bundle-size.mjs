@@ -57,7 +57,6 @@ const server = spawn(process.execPath, [join(OUTPUT, 'server', 'index.mjs')], {
     NODE_ENV: 'production',
     PORT: String(port),
     // A site built with indexing on refuses to start without a webhook; this one is never called.
-    CONTACT_WEBHOOK_URL: process.env.CONTACT_WEBHOOK_URL ?? 'http://127.0.0.1:9/unused',
   },
 });
 const stop = () => {

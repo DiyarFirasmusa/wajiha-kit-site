@@ -122,8 +122,9 @@ and what the plugin could do.
 36. No prefetch of the likely next pages while the browser is idle (only `defaultPreload: 'intent'`).
 37. The kit's rules load only when Claude Code runs inside the project folder. Work started from another folder (here,
     the plugin's repository) never sees them, and nothing says so.
-38. Preloading the fonts (`PRELOAD_FONTS`) made the first paint slower on a slow phone in the port's measurement
-    (1.5 s to 2.7 s). To be measured again on this build.
+38. Preloading the fonts (`PRELOAD_FONTS`) made the first paint slower in the straight port (1.5 s to 2.7 s). On this
+    build, with the foundation's preloads (one font in English, two in Arabic), the first paint on a slow phone is
+    1.0 to 1.3 s: no longer a problem here.
 
 ## Share images
 
@@ -132,3 +133,10 @@ and what the plugin could do.
     specs, which named `/og-default.png`). The live site had one per guide page and an Arabic one; this build has one
     `og.png`.
 40. **The e2e link check refuses `/en#install`**: its pattern for a language-prefixed link did not allow a hash.
+
+## What the foundation got right (measured)
+
+On a slow phone (4x CPU, slow network), this build against the live Astro site: blocking time 47 to 69 ms against
+252 to 402 ms, and an idle page costs 1 to 63 ms of main thread a second against 61 to 323. Every one of the
+foundation's checks and its 263 browser tests caught real problems during the rebuild (a page wider than a phone, a
+layout shift of 0.33 on the home page, a contrast failure in a hidden card) before they shipped.

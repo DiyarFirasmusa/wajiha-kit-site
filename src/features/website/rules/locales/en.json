@@ -1,0 +1,6 @@
+{
+  "rules": {
+    "metaTitle": "Rules",
+    "metaDescription": "A rule is a short written standard saved in your project. The assistant reads it when it works on the matching files."
+  }
+}

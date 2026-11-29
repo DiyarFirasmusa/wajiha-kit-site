@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "metaTitle": "Skills",
+    "metaDescription": "A skill is a ready set of instructions for one job, such as building a table. When your request matches, the assistant follows those instructions.",
+    "count_zero": "{{count}} skills",
+    "count_one": "{{count}} skill",
+    "count_two": "{{count}} skills",
+    "count_few": "{{count}} skills",
+    "count_many": "{{count}} skills",
+    "count_other": "{{count}} skills"
+  }
+}

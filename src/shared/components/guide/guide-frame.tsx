@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import type { GuideFrameData, PageId } from '@/content/guide-types';
 import type { Locale } from '@/shared/lib/i18n/languages';
 import { DocsTree } from './docs-tree';
@@ -31,34 +31,41 @@ interface GuideFrameProps {
   children: ReactNode;
 }
 
+/** The part being read gets .is-reading, so its title lights (guide-live.css). */
+function useReadingMark(current: string | undefined, first: string | undefined) {
+  useEffect(() => {
+    const id = current ?? first;
+    const part = id === undefined ? null : document.getElementById(id);
+    part?.classList.add('is-reading');
+    return () => part?.classList.remove('is-reading');
+  }, [current, first]);
+}
+
 /**
- * The frame of every guide page: the docs tree, the head (trail, mark, the one h1, the summary), "On this page",
- * the body, and previous / next. It sits inside the layout's <main>.
+ * The frame of every guide page, as the live site drew it (.doc): the page list, the head (the mark, the trail, the
+ * one h1, the summary), "On this page", the body and previous / next. It sits inside the layout's <main>.
  */
 export function GuideFrame({ locale, frame, toc, children }: GuideFrameProps) {
   const current = useActiveSection(toc.map(({ id }) => id));
+  useReadingMark(current, toc[0]?.id);
   const tone: HeadTone = ORANGE.has(frame.section) ? 'orange' : 'ink';
   return (
-    <div className="lg:flex">
+    <div className="doc" data-section={frame.section}>
       <DocsTree key={frame.here} locale={locale} groups={frame.tree} />
-      <div className="px-gutter pb-section min-w-0 flex-1 pt-8 lg:px-12 lg:pt-12">
-        <div className="mx-auto max-w-5xl">
-          <GuideHead locale={locale} frame={frame} lit={LIT[frame.section]} tone={tone} />
-          <div className="mt-4">
-            <OnThisPage items={toc} current={current} variant="fold" />
-          </div>
-          <article>{children}</article>
+      <div className="column">
+        <GuideHead locale={locale} frame={frame} lit={LIT[frame.section]} tone={tone} />
+        <OnThisPage items={toc} current={current} variant="fold" />
+        <article className="doc-article">
+          {children}
           <GuidePager
             locale={locale}
             previous={frame.previous}
             next={frame.next}
             sectionName={frame.sectionName}
           />
-        </div>
+        </article>
       </div>
-      <div className="hidden pe-6 xl:block">
-        <OnThisPage items={toc} current={current} variant="rail" />
-      </div>
+      <OnThisPage items={toc} current={current} variant="rail" />
     </div>
   );
 }

@@ -1,25 +1,24 @@
 import type { ReactNode } from 'react';
 
+interface TermRowsProps {
+  rows: readonly { term: ReactNode; text: ReactNode; key: string; textDir?: 'ltr' }[];
+  /** The live site's row lists: "rows" (a term and its words), "about" (In short, the guide's words), "inventory". */
+  variant?: 'rows' | 'about' | 'inventory';
+}
+
 /**
  * Rows of a term and what it means, a line between each: "In short", a glossary, a script's facts. Rows whose
  * text is empty are left out.
  */
-export function TermRows({
-  rows,
-}: {
-  rows: readonly { term: ReactNode; text: ReactNode; key: string }[];
-}) {
+export function TermRows({ rows, variant = 'rows' }: TermRowsProps) {
   return (
-    <dl>
+    <dl className={variant}>
       {rows
         .filter(({ text }) => text !== undefined && text !== '')
-        .map(({ term, text, key }) => (
-          <div
-            key={key}
-            className="border-border grid gap-x-8 gap-y-1 border-t py-3.5 sm:grid-cols-3"
-          >
-            <dt className="text-text font-semibold">{term}</dt>
-            <dd className="text-muted sm:col-span-2">{text}</dd>
+        .map(({ term, text, key, textDir }) => (
+          <div key={key}>
+            <dt>{term}</dt>
+            <dd dir={textDir}>{text}</dd>
           </div>
         ))}
     </dl>

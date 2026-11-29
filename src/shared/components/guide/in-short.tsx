@@ -18,7 +18,10 @@ export function InShort({ rows, lead, children }: InShortProps) {
   const { t } = useTranslation();
   return (
     <Block id={IN_SHORT_ID} title={t('guideUi.inShort')} lead={lead}>
-      <TermRows rows={rows.map(({ label, text }) => ({ key: label, term: label, text }))} />
+      <TermRows
+        variant="about"
+        rows={rows.map(({ label, text }) => ({ key: label, term: label, text }))}
+      />
       {children}
     </Block>
   );

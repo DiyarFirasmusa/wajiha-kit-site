@@ -13,7 +13,10 @@ interface CommandBoxProps {
   message?: boolean;
 }
 
-/** A command (or a message) to copy, with its copy button. Where copying is refused, the text is selected instead. */
+/**
+ * A command (or a message) to copy, with its copy button: the live site's .command window. Where copying is refused,
+ * the text is selected instead.
+ */
 export function CommandBox({ command, message = false }: CommandBoxProps) {
   const { t } = useTranslation();
   const { state, copy } = useCopy(command);
@@ -32,16 +35,14 @@ export function CommandBox({ command, message = false }: CommandBoxProps) {
   }
 
   return (
-    <div
-      dir={message ? 'auto' : 'ltr'}
-      className={cx(
-        'border-border bg-surface flex gap-3 rounded-md border py-1.5 ps-4 pe-2',
-        message ? 'items-end' : 'items-center',
-      )}
-    >
+    <div className={cx('command', message && 'is-message')} dir={message ? 'auto' : 'ltr'}>
+      {/* On a phone a one-line command scrolls sideways (as on the live site), so the keyboard can reach it and its
+          region is named. */}
       <code
         ref={code}
-        className={cx('text-text min-w-0 flex-1 text-sm break-all', !message && 'font-mono')}
+        tabIndex={message ? undefined : 0}
+        role={message ? undefined : 'region'}
+        aria-label={message ? undefined : command}
       >
         {message
           ? command.split('\n').map((line, index) => {
@@ -51,7 +52,7 @@ export function CommandBox({ command, message = false }: CommandBoxProps) {
                   // Lines of a message can repeat (an empty line): their place is their identity.
                   key={`${String(index)}-${line}`}
                   dir={isCommand ? 'ltr' : undefined}
-                  className={cx('block min-h-6 py-0.5', isCommand && 'font-mono')}
+                  className={isCommand ? 'msg-command' : 'msg-line'}
                 >
                   {isCommand ? clipboardText(line) : line}
                 </span>
@@ -59,12 +60,7 @@ export function CommandBox({ command, message = false }: CommandBoxProps) {
             })
           : command}
       </code>
-      <button
-        type="button"
-        onClick={handleCopy}
-        aria-label={`${t('guideUi.copy')}: ${short}`}
-        className="bg-primary text-on-primary hover:bg-primary-hover min-h-11 shrink-0 rounded-sm px-4 text-sm font-semibold"
-      >
+      <button type="button" onClick={handleCopy} aria-label={`${t('guideUi.copy')}: ${short}`}>
         <span aria-hidden="true">{labels[state]}</span>
       </button>
       <output className="sr-only">{state === 'idle' ? '' : labels[state]}</output>

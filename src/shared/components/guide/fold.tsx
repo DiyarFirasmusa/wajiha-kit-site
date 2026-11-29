@@ -1,33 +1,28 @@
 import type { ReactNode } from 'react';
 
 interface FoldProps {
-  label: string;
+  /** The line you click: plain words, or (as the live site's file folds) a <span> beside a file name. */
+  label: ReactNode;
   /** A file name shown at the end of the line (SKILL.md). */
   name?: string;
   open?: boolean;
   children: ReactNode;
 }
 
-/** A folded part of a page: one line that opens on a click, with a plus that turns into a cross. */
+/** A folded part of a page (.fold): one line that opens on a click, with a plus that turns into a minus. */
 export function Fold({ label, name, open, children }: FoldProps) {
   return (
-    <details open={open} className="guide-fold group/fold border-border border-b">
-      <summary className="flex min-h-13 cursor-pointer list-none items-center gap-3 py-3 font-semibold">
-        <span className="flex-1">{label}</span>
-        {name === undefined ? null : (
-          <code dir="ltr" className="text-faint font-mono text-xs font-normal break-all">
-            {name}
-          </code>
-        )}
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          className="stroke-accent size-4 shrink-0 transition-transform group-open/fold:rotate-45"
-        >
-          <path d="M8 2v12M2 8h12" strokeWidth="1.75" fill="none" />
-        </svg>
+    <details open={open} className="fold">
+      <summary>
+        {label}
+        {name === undefined ? null : <code dir="ltr">{name}</code>}
       </summary>
-      <div className="pb-5">{children}</div>
+      {children}
     </details>
   );
+}
+
+/** The folds of a block, one under the other (.folds). */
+export function Folds({ children }: { children: ReactNode }) {
+  return <div className="folds">{children}</div>;
 }

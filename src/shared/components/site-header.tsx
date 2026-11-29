@@ -67,7 +67,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <span aria-hidden="true" className="chrome-rest" />
       <span aria-hidden="true" className="chrome-float" />
       <span ref={progressRef} aria-hidden="true" className="chrome-progress" />
-      <div className="px-gutter relative flex h-full items-center gap-1.5 sm:gap-3 xl:gap-5 xl:px-10">
+      <div className="px-gutter max-w-page relative mx-auto flex h-full items-center gap-1.5 sm:gap-3 xl:gap-5">
         <Link
           to="/$locale"
           params={{ locale }}

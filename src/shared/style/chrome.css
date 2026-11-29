@@ -54,7 +54,10 @@
 /* The reading line: how far down the page is read (--progress, 0 to 1, set from a ref), orange to turquoise. */
 .chrome-progress {
   position: absolute;
-  inset-inline: var(--spacing-gutter);
+  inset-inline: max(
+    var(--spacing-gutter),
+    calc((100% - var(--container-page)) / 2 + var(--spacing-gutter))
+  );
   inset-block-end: 0;
   block-size: 2px;
   border-radius: 2px;
@@ -84,7 +87,8 @@
     display: block;
     position: absolute;
     inset-block: 0.6rem;
-    inset-inline: 1rem;
+    /* As wide as the page column (max-w-page), centred; never closer than 1rem to the screen's edge. */
+    inset-inline: max(1rem, calc((100% - var(--container-page)) / 2));
     border: 1px solid var(--line);
     border-radius: 1rem;
     background: color-mix(in oklab, var(--console) 90%, transparent);
@@ -107,7 +111,7 @@
   }
 
   .chrome-header[data-scrolled] .chrome-progress {
-    inset-inline: 2rem;
+    inset-inline: calc(max(1rem, (100% - var(--container-page)) / 2) + 1rem);
     transform: translateY(-0.6rem) scaleX(var(--progress, 0));
   }
 }

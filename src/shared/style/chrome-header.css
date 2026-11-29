@@ -14,7 +14,11 @@
     align-items: center;
     gap: clamp(0.5rem, 1.2vw, 1.25rem);
     height: var(--bar);
-    padding-inline: var(--edge);
+    /* The old site ran edge to edge; the owner asked for the page width (max-w-page), so the row is capped. */
+    padding-inline: max(
+      var(--edge),
+      calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter))
+    );
   }
 
   .brand {
@@ -186,7 +190,8 @@
   /* The reading line: the live site hides it (identity.css), so it stays hidden here too. */
   .progress {
     position: absolute;
-    inset: auto var(--edge) 0;
+    inset: auto max(var(--edge), calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter)))
+      0;
     display: none;
     height: 2px;
     pointer-events: none;
@@ -358,7 +363,13 @@
   @media (width >= 80rem) {
     .top-home.is-scrolled {
       inset-block-start: 0.6rem;
-      inset-inline: max(1rem, calc(var(--edge) - 1.25rem));
+      inset-inline: max(
+        1rem,
+        calc(
+          max(var(--edge), calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter))) -
+            1.25rem
+        )
+      );
       height: calc(var(--bar) - 0.9rem);
       padding-inline: 1.1rem 0.5rem;
       background: none;

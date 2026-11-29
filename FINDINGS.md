@@ -179,3 +179,15 @@ new options it needs: `ADDRESS = { prefixDefault: false, trailingSlash: true }` 
     (`rules/$group/$name.tsx`, `rules/$group/$variant/$name.tsx`); a segment holding an escaped slash (`%2F`) is not
     redirected and the loader answers it 404, so a slug is never served from an address of the wrong depth.
     `routing-head.test.ts` checks the route depth against the listed depths. The plugin should ship the same.
+
+## Found while copying the old design the foundation's way
+
+50. **`light-dark()` takes colours only**, so the old `rgb(var(--ink-rgb) / a)` triplets cannot live in the one
+    palette; they became `color-mix()` or separate tokens.
+51. **The role token `--accent` collides with a brand's own `--accent`.** Here the brand's orange is `--accent` and
+    the foundation's accent role (turquoise) had to be pointed at `--turq`; every raw `var(--accent)` written before
+    changed colour.
+52. **Inset, height and background-size transitions cannot be copied** under "transform and opacity only": the
+    floating header jumps into place, underline lines appear instead of growing.
+53. **The 400-line limit split one stylesheet into five** (`chrome-header.css`, `chrome-nav.css`,
+    `chrome-footer.css`, `chrome-board.css`), with no recipe for where area stylesheets live.

@@ -10,8 +10,6 @@
 @import './chrome-nav.css';
 @import './chrome-footer.css';
 @import './chrome-board.css';
-@import './home.css';
-@import './guide.css';
 
 /* Never look for class names in build output or reports. .gitignore lists these folders, but when the
    project is not its own git repository Tailwind can still scan them: the server build then picks up

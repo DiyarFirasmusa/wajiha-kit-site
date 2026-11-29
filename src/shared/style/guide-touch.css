@@ -1,0 +1,129 @@
+/* guide, copied from the live site (layer touch); see guide.css. */
+@layer components {
+  @layer guide-touch {
+    /* TOUCH. Everything that can be pressed, hovered or scrolled to answers the hand: a press sinks, a hover lifts or slides
+   toward where it leads, and the parts of a page arrive as they are reached. It sits in its own last layer, so it only adds
+   to what the earlier files set (the colours of hover stay where they are; this file makes them move).
+   All of it waits for the visitor's own motion setting. Nothing here changes a colour, a size or a position at rest. */
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* One timing for every control that had none. */
+      :where(.doc)
+        :is(
+          .theme-toggle,
+          .menu > summary,
+          .chat-pause,
+          .start-copy,
+          .card,
+          .foot a,
+          .crumbs a,
+          .heading-link,
+          .doc-article p a,
+          .doc-article li a,
+          .doc-article dd a,
+          .home .hero-audience a,
+          .start-more > summary,
+          details > summary
+        ) {
+        transition:
+          color 0.25s,
+          background-color 0.25s,
+          border-color 0.25s,
+          opacity 0.25s,
+          translate 0.45s var(--spring),
+          scale 0.3s var(--spring),
+          rotate 0.5s var(--spring),
+          text-underline-offset 0.3s var(--glide);
+      }
+
+      /* A place to go slides toward where it leads; the pressed one sinks. */
+      :where(.doc) .card:hover {
+        translate: var(--push) 0;
+      }
+
+      :where(.doc) .card:active {
+        scale: 0.985;
+      }
+
+      :where(.doc) .crumbs a:hover {
+        translate: calc(var(--push) / 2) 0;
+      }
+
+      /* A disclosure answers a press too. */
+      :where(.doc) details > summary:active {
+        scale: 0.985;
+      }
+
+      :where(.doc) details > summary:hover {
+        translate: calc(var(--push) / 3) 0;
+      }
+
+      /* A link inside the words: the line under it leaves a little room when you reach for it. */
+      :where(.doc) :is(.doc-article p, .doc-article li, .doc-article dd) a:hover {
+        text-underline-offset: 0.3em;
+      }
+
+      /* Motion tied to the scroll (reveal.ts sets --p from 0 to 1 as a part comes up the screen, and --q as the opening screen
+     is scrolled away). Things move, they never fade out or in. Without the script, or for less motion, nothing moves. */
+      :where(.doc) [data-scroll='rise'] {
+        transform: translateY(calc((1 - var(--p, 1)) * 4rem)) scale(calc(0.94 + var(--p, 1) * 0.06));
+      }
+    }
+
+    @media print {
+      :where(.doc) [data-scroll] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* LIFE IN EVERY CORNER. Small motions that answer the hand and the scroll everywhere on the site:
+   - the mark (header, footer, board bars) rearranges its blocks a little when you point at it;
+   - the header links grow an orange-to-turquoise line from their start when you point at them;
+   - every section title and guide heading draws a short line under itself as it comes up the screen
+     (reveal.ts sets --p on the part that holds it);
+   - the footer column titles do the same, and the "start" arrow nudges forward. Nothing here fades. */
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(.doc) :is(.brand, .foot-logo, .board-top) svg rect {
+        transition:
+          translate 0.45s var(--spring),
+          scale 0.45s var(--spring);
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      :where(.doc) .board-top:hover svg rect:nth-of-type(1) {
+        translate: 0 -2px;
+      }
+
+      :where(.doc) .board-top:hover svg rect:nth-of-type(3) {
+        translate: 2px 0;
+        scale: 1 1.08;
+      }
+
+      :where(.doc) .board-top:hover svg rect:nth-of-type(2) {
+        scale: 1.08 1;
+      }
+
+      :where(.doc) :is(.section-head h2, .doc-article section.block > h2, .foot-title) {
+        background: var(--guide-thread) no-repeat 0 100% / calc(var(--p, 1) * 3.5rem) 3px;
+        --guide-thread: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--turq)
+        ); /* physical-css-ok: mirrored below */
+        padding-block-end: 0.35rem;
+      }
+
+      [dir='rtl'] :where(.doc) :is(.section-head h2, .doc-article section.block > h2, .foot-title) {
+        background-image: linear-gradient(
+          270deg,
+          var(--accent),
+          var(--turq)
+        ); /* physical-css-ok: the RTL mirror */
+        background-position: 100% 100%;
+      }
+    }
+  }
+}

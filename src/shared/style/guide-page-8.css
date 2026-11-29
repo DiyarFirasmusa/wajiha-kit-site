@@ -1,0 +1,335 @@
+/* guide, copied from the live site (layer page); see guide.css. */
+@layer components {
+  @layer guide-page {
+    :where(.doc) .doc-head.board-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      direction: inherit;
+      margin-block-end: 1.5rem;
+    }
+
+    :where(.doc) .doc-head.board-head .board-top {
+      margin: 0;
+      gap: 0.75rem;
+      color: var(--dark-ivory);
+      font-family: var(--code);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    :lang(ar) :where(.doc) .doc-head.board-head .board-top {
+      font-family: var(--type);
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+    }
+
+    :where(.doc) .doc-head.board-head .board-main {
+      grid-column: 1;
+      grid-row: 2;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head.board-head.tone-orange .board-main,
+    :root[data-theme='light'] :where(.doc) .doc-head.board-head.tone-orange .board-main h1,
+    :root[data-theme='light']
+      :where(.doc)
+      .doc-head.board-head.tone-orange
+      .board-main
+      .doc-summary,
+    :root[data-theme='light'] :where(.doc) .doc-head.board-head.tone-orange .board-main .crumbs a,
+    :root[data-theme='light']
+      :where(.doc)
+      .doc-head.board-head.tone-orange
+      .board-main
+      .crumbs
+      span {
+      color: var(--paper-ink);
+      -webkit-text-fill-color: var(--paper-ink);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head.board-head.tone-orange .board-main h1 em {
+      background: none;
+      color: var(--paper-ink);
+      -webkit-text-fill-color: var(--paper-ink);
+    }
+
+    :where(.doc) .doc-head.board-head .board-main h1 {
+      margin-block: 0 0.75rem;
+    }
+
+    :where(.doc) .doc-head.board-head .board-main .doc-summary {
+      margin: 0;
+    }
+
+    :where(.doc) .doc-head.board-head.tone-orange .board-main h1 em {
+      color: var(--accent);
+    }
+
+    /* The head of a dark page is a "look" head: the title stays ivory. */
+
+    :where(.doc) .doc-head.board-head.tone-ink .board-main h1 em {
+      color: var(--dark-ivory);
+      -webkit-text-fill-color: var(--dark-ivory);
+    }
+
+    /* Guide: the page list's arrows point the right way in Arabic. */
+
+    [dir='rtl'] :where(.doc) .tree nav details[open] > summary::after {
+      rotate: -45deg;
+    }
+
+    /* Previous and next are two equal boxes. */
+
+    .doc .pager-next {
+      margin-inline-start: 0;
+      justify-self: stretch;
+      align-items: flex-end;
+    }
+
+    .doc .card-say q {
+      color: var(--muted);
+      font: 500 0.875rem/1.5 var(--code);
+    }
+
+    /* The two kinds of helper on the specialists page are not boxes: they are two lines of colour. */
+
+    .doc .pair {
+      gap: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .doc .pair p {
+      margin: 0;
+      padding: 0.75rem 0 0;
+      border: 0;
+      border-block-start: 2px solid var(--accent);
+      border-radius: 0;
+      font-size: 1rem;
+    }
+
+    .doc .pair p + p {
+      border-block-start-color: var(--turq);
+    }
+
+    /* Rules, settings and modes: the name column is as wide as it needs to be, and names line up with their first line. */
+
+    :where(.doc) .rows > div {
+      grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+    }
+
+    :where(.doc) .rows dt a {
+      padding-block: 0;
+    }
+
+    /* Commands, files and settings read as code anywhere in the words of a page. */
+
+    :where(.doc) .doc-article :is(p, li, dd) > code {
+      padding: 0.12em 0.35em;
+      border-radius: 0.3rem;
+      background: color-mix(in srgb, var(--ivory) 7%, transparent);
+      color: var(--turq);
+      font: 500 0.875em/1 var(--code);
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Below the width where the rail fits, "On this page" opens from one line under the title. */
+
+    :where(.doc) .toc-mini {
+      margin-block: 0 1.5rem;
+      border-block: 1px solid var(--line);
+    }
+
+    :where(.doc) .toc-mini summary {
+      min-height: 2.75rem;
+      padding-block: 0.75rem;
+      color: var(--ivory);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    :where(.doc) .toc-mini ol {
+      display: grid;
+      gap: 0.1rem;
+      margin: 0 0 0.75rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    :where(.doc) .toc-mini a {
+      display: block;
+      padding-block: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    :where(.doc) .toc-mini a:hover {
+      color: var(--turq);
+    }
+
+    @media (width >= 80rem) {
+      :where(.doc) .toc-mini {
+        display: none;
+      }
+    }
+
+    /* A "+" that opens something is "you go / you get": turquoise everywhere. The small labels of a page are quiet, not orange. */
+
+    :where(.doc) .questions summary::after,
+    :where(.doc) .questions [open] summary::after {
+      color: var(--turq);
+    }
+
+    /* In the file table the names are code, not links: ivory. */
+
+    :where(.doc) .rows dt code,
+    :where(.doc) .rows dt {
+      color: var(--ivory);
+    }
+
+    :where(.doc) .command.is-message .msg-command {
+      display: block;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Long points read in two layers: the sentence that matters, then the detail in a quieter tone. */
+
+    :where(.doc) .ticks li .rest {
+      color: var(--muted);
+    }
+
+    :where(.doc) .doc-article ul.ticks {
+      padding-inline-start: 1.25rem;
+      border-inline-start: 2px solid color-mix(in srgb, var(--turq) 60%, transparent);
+    }
+
+    /* Every page ends in the board's note bar: the words of where to go next at the start, the one action at the end. */
+
+    .doc .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-start: 3rem;
+      padding: 0.65rem 1.1rem;
+      border: 1px solid color-mix(in srgb, var(--dark-ivory) 16%, transparent);
+      border-radius: 0.7rem;
+      background: var(--console-strip);
+    }
+
+    .doc .pager a {
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+    }
+
+    .doc .pager a span {
+      color: var(--dark-faint);
+    }
+
+    :lang(ar) .doc .pager a span {
+      font-family: var(--type);
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .doc .pager a:hover bdi {
+      color: var(--turq);
+    }
+
+    /* The steps of a page keep the home page's meaning: orange squares are steps you take, turquoise are steps the kit takes. */
+
+    .doc ol.explained li::before {
+      border-color: color-mix(in srgb, var(--turq) 55%, transparent);
+      background: color-mix(in srgb, var(--turq) 10%, transparent);
+      color: var(--turq);
+    }
+
+    .doc[data-section='get-started'] .doc-article ol.numbered li::before,
+    .doc[data-section='get-started'] ol.explained li::before {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+
+    /* A prompt is the clearest thing you do: a flat row with an orange edge. */
+
+    :where(.doc) .prompt {
+      border: 0;
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 0 0.5rem 0.5rem 0;
+      background: color-mix(in srgb, var(--ivory) 5%, transparent);
+    }
+
+    [dir='rtl'] :where(.doc) .prompt {
+      border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    :where(.doc) .prompt > span {
+      color: var(--accent);
+    }
+
+    :where(.doc) .doc-article ol.numbered > li::before {
+      border-color: color-mix(in srgb, var(--turq) 55%, transparent);
+      background: color-mix(in srgb, var(--turq) 10%, transparent);
+      color: var(--turq);
+    }
+
+    .doc[data-section='get-started'] .doc-article ol.numbered > li::before {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+
+    /* A script you read is one quiet window: no colour edge, text left to right, no stray indent. */
+
+    :where(.doc) .script-about {
+      padding: 0.9rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      background: color-mix(in srgb, var(--ivory) 5%, transparent);
+    }
+
+    /* Headings, strong words, current items and titles that were hard-coded white are ink on ivory (as theme-light.css
+   does for every page; repeated here, in the page layer, because the guide's own colours sit in this layer too). */
+
+    :root[data-theme='light']
+      :where(.doc)
+      :is(h1, h2, h3, h4, strong, th):not(.board *):not(.chat *):not(.browser *):not(.ba *) {
+      color: var(--ivory);
+      -webkit-text-fill-color: currentColor;
+    }
+
+    :root[data-theme='light'] :is(.tree a[aria-current], .doc .pager a bdi, .toc a[aria-current]) {
+      color: var(--ivory);
+    }
+
+    :root[data-theme='light'] :where(.doc) .tree,
+    :root[data-theme='light'] .doc .tree,
+    :root[data-theme='light'] :where(.doc) .toc:not([hidden]) {
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+    }
+
+    :root[data-theme='light'] :where(.doc) .toc a::before {
+      background: var(--void);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head h1 em {
+      color: var(--accent);
+      -webkit-text-fill-color: var(--accent);
+    }
+
+    :root[data-theme='light'] :where(.doc) .doc-head.board-head .board-top {
+      color: var(--paper-ink);
+    }
+  }
+}

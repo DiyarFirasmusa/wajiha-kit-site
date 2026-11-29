@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { SITE } from '../../src/config/site.config';
 import { alternates, canonical, metaContent, pngSize } from '../fixtures/html';
 
 test.describe('robots.txt', () => {
@@ -60,7 +61,7 @@ test.describe('sitemap.xml', () => {
 
 test.describe('static files', () => {
   test('share image is a real 1200x630 PNG', async ({ request }) => {
-    const response = await request.get('/og-default.png');
+    const response = await request.get(SITE.ogImage.path);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('image/png');
     expect(pngSize(await response.body())).toEqual({ width: 1200, height: 630 });

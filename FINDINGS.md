@@ -59,13 +59,76 @@ and what the plugin could do.
     check plugin, `vite.config.ts`, `.env.example`, the e2e specs, the bundle check. _Plugin:_ a recipe "a site with
     no form", like "Add a page".
 
+## Size
+
+12. **Every page's text is in the entry script of every page.** The foundation bundles all locale files, in every
+    language, into the entry chunk (so server-rendered text is never a raw key). With this site's ~630 keys the entry
+    is 112.5 KB gzip against the foundation's budget of 95.7 KB, and the home page 204 KB against 165 KB
+    (`npm run check:bundle`). Arabic text alone is ~13,700 characters of the entry. The budget was **not** raised.
+    _Plugin:_ load a page's own bundle with its route (the route chunk), keep only shared text in the entry.
+13. **`check:bundle` measures pages the site does not have.** Its page list is the demo's (`/ar/news`,
+    `/ar/contact`), so it fails on a 404 once the demo is gone; the recipe "Add a page" does not mention it.
+
+## Styles and motion
+
+14. **No pattern for a per-item value under `style-src 'self'`.** A stagger index or a bar height cannot be a `style`
+    attribute; the pages use `:nth-child` classes, fixed fraction classes, or set CSS variables from a ref.
+15. **"Transform and opacity only" removes two effects of the live site**: the title's colour drift
+    (`background-position`) and bars filled by height.
+16. **A resting loop restarts instead of pausing where it stood**: pausing needs `animation-play-state: paused
+    !important` over every animation, and the kit's styles rule bans `!important`.
+17. **Area stylesheets need `@layer components`**, or they beat utilities on the same element. Not documented.
+18. **Shared components have no stylesheet of their own.** The console (used by the home and the guide) keeps its
+    keyframes in `home.css`.
+19. **Tokens lack what an identity needs**: an always-dark console surface, small fixed sizes (markers, dots), the
+    sticky header height. Added to `tokens.css` where possible, otherwise the nearest utility.
+20. **Nothing checks token contrast.** The first palette shipped a turquoise at 3.1:1 and `text-primary` (orange) is
+    2.3:1 on light; axe only sees colours a page happens to use. _Plugin:_ a unit test over every text/background
+    pair in `tokens.css`.
+21. **`check:css` checks left/right only**: `translateX`, `transform-origin` and `linear-gradient(90deg)` pass and
+    had to be mirrored by hand.
+
+## Lint and rules that disagree
+
+22. `jsx-a11y/prefer-tag-over-role` forbids `role="status"` and `role="search"`, but `accessibility.md` recommends
+    `role="status"`, `<output>` takes phrasing content only, and Testing Library cannot find `<search>` by role.
+23. `jsx-a11y/no-noninteractive-tabindex` forbids the `tabIndex={0}` that axe's `scrollable-region-focusable` asks
+    for on a scrolling code block, so code and JSON blocks wrap instead of scrolling.
+24. `jsx-a11y/anchor-has-content` flags the `<a/>` placeholder that `<Trans components>` needs (`i18n.md` recommends
+    `<Trans>`).
+25. The oxlint React rules (`set-state-in-effect`, `exhaustive-effect-dependencies`) are stricter than `react.md`
+    says; `react.md` does not mention them.
+26. `validate-i18n` flags any template literal inside any function called `t(`, also the content layer's own
+    bilingual `t(en, ar)` helper that is not i18n.
+27. "One feature never imports another" leaves the three legal pages with three copies of one small frame, and six
+    copies of a "related links" row, because the shared guide blocks lack them.
+
+## Tests and parallel work
+
+28. The 404 heading must equal the 404 title (`routing.test.ts` hard-codes the words, `smoke.spec.ts` ties them), and
+    `failedMeta` gives a failed page a title without the site name.
+29. jsdom has no `matchMedia`, `ResizeObserver`, `IntersectionObserver` or `scrollTo`; `src/test/setup.ts` provides
+    none and the testing rule does not say so.
+30. While `vite dev` runs, the router plugin replaces a route file it sees empty with its scaffold ("Hello"), and
+    rewrites route files (`EPERM rename .tanstack/tmp`). A route file must be written in one step.
+31. `CLAUDE.md` and the rules still say "Arabic is the default" after the setup made English first.
+32. There is no `src/shared/hooks/`, so shared hooks sit in `src/shared/components/`.
+
 ## Found in the first attempt (a straight port), still open
 
-12. No check stops an internal `<a href>` where a `<Link>` belongs.
-13. No check for an animation that loops forever on a page nobody is touching.
-14. The bundle budget accepts any number: nothing says how to set it from a measurement.
-15. No prefetch of the likely next pages while the browser is idle (only `defaultPreload: 'intent'`).
-16. The kit's rules load only when Claude Code runs inside the project folder. Work started from another folder (here,
+33. No check stops an internal `<a href>` where a `<Link>` belongs.
+34. No check for an animation that loops forever on a page nobody is touching.
+35. The bundle budget accepts any number: nothing says how to set it from a measurement.
+36. No prefetch of the likely next pages while the browser is idle (only `defaultPreload: 'intent'`).
+37. The kit's rules load only when Claude Code runs inside the project folder. Work started from another folder (here,
     the plugin's repository) never sees them, and nothing says so.
-17. Preloading the fonts (`PRELOAD_FONTS`) made the first paint slower on a slow phone in the port's measurement
+38. Preloading the fonts (`PRELOAD_FONTS`) made the first paint slower on a slow phone in the port's measurement
     (1.5 s to 2.7 s). To be measured again on this build.
+
+## Share images
+
+39. **One share image for every page and language.** `pageHead()` never passes an image to `seo()`, and the share
+    image must be a PNG named in three places (`SITE.ogImage`, the static-file headers in `vite.config.ts`, two e2e
+    specs, which named `/og-default.png`). The live site had one per guide page and an Arabic one; this build has one
+    `og.png`.
+40. **The e2e link check refuses `/en#install`**: its pattern for a language-prefixed link did not allow a hash.

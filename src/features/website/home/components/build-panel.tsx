@@ -71,7 +71,7 @@ export function BuildPanel({ kind, hidden, alive }: BuildPanelProps) {
       aria-labelledby={`tab-${kind}`}
       tabIndex={0}
       hidden={hidden}
-      className="grid items-stretch gap-10 lg:grid-cols-2"
+      className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2"
     >
       <div className="flex flex-col">
         <h3 className="text-text text-2xl font-bold">{t(words.title)}</h3>

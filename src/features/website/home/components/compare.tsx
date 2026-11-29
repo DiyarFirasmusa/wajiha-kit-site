@@ -63,7 +63,7 @@ export function Compare() {
               </em>
             </figcaption>
             <FloatCard
-              className="-inset-s-24 top-40"
+              className="-inset-s-16 top-40"
               icon="✕"
               title={t('home.aloneHead')}
               tone="broken"
@@ -118,7 +118,7 @@ export function Compare() {
                 ✓
               </em>
             </figcaption>
-            <FloatCard className="-inset-e-24 top-52" icon="✓" title={t('home.kitHead')}>
+            <FloatCard className="-inset-e-16 top-52" icon="✓" title={t('home.kitHead')}>
               <CheckRows values={[t('home.noErrors'), '38/38', '✓']} />
             </FloatCard>
             <ConsoleWindow

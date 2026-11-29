@@ -26,7 +26,7 @@ export function FloatCard({
       className={cx(
         'absolute z-20 hidden w-48 rounded-md border bg-surface p-3 text-xs shadow-card transition duration-500 lg:block',
         tone === 'broken' ? 'border-danger/60' : 'border-border',
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
+        shown ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
         className,
       )}
       aria-hidden="true"

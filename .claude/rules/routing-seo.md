@@ -23,7 +23,7 @@ paths:
   returns false for an unknown language (the route does not match, so `params.locale` is a `Locale` everywhere
   below it), which sets the request's i18n language and draws the header and footer (`LocaleLayout`).
   `src/routes/index.tsx` ("/") only redirects (302, `Vary`, `no-store`) to the saved `lang` cookie, then the browser
-  language, then Arabic.
+  language, then the default language (`DEFAULT_LOCALE`).
 - Everything renders on the server. Title, description, canonical, hreflang, Open Graph and JSON-LD come from `head()`
   through `seo()` (a plain page: `pageHead(params.locale, '/$locale/<page>')` in `src/shared/lib/seo/page-head.ts`,
   fed by its `NAV` entry; home and the article have their own `*-head.ts`); no component writes `<title>` or `<meta>`

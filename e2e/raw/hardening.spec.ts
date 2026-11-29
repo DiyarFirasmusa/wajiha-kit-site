@@ -13,7 +13,7 @@ test.describe('hardening', () => {
   });
 
   test('static files carry nosniff, and images a CSP that blocks scripts', async ({ request }) => {
-    for (const path of ['/favicon.svg', '/og.jpg']) {
+    for (const path of ['/favicon.svg', '/og.png']) {
       const headers = (await request.get(path)).headers();
       expect(headers['x-content-type-options'], path).toBe('nosniff');
       expect(headers['content-security-policy'], path).toContain("default-src 'none'");

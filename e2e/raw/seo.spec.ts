@@ -72,7 +72,7 @@ test.describe('server HTML of every public page', () => {
       expect(metaContent(html, 'property', 'og:title')).toBe(titles(html)[0]);
       expect(metaContent(html, 'property', 'og:url')).toBe(`${baseURL}${item.path}`);
       expect(metaContent(html, 'property', 'og:locale')).toBe(item.ogLocale);
-      expect(metaContent(html, 'property', 'og:image')).toBe(`${baseURL}/og-default.png`);
+      expect(metaContent(html, 'property', 'og:image')).toBe(`${baseURL}${SITE.ogImage.path}`);
       expect(metaContent(html, 'property', 'og:image:width')).toBe('1200');
       expect(metaContent(html, 'property', 'og:image:height')).toBe('630');
       expect(metaContent(html, 'name', 'twitter:card')).toBe('summary_large_image');
@@ -149,9 +149,9 @@ test.describe('across pages', () => {
     expect(links.size).toBeGreaterThan(5);
     for (const href of links) {
       expect(href, 'internal links are language-prefixed').toMatch(
-        new RegExp(`^/(${LOCALES.join('|')})(/|$)`),
+        new RegExp(`^/(${LOCALES.join('|')})(/|#|$)`),
       );
-      const response = await request.get(href, { maxRedirects: 0 });
+      const response = await request.get(href.split('#')[0] ?? href, { maxRedirects: 0 });
       expect(response.status(), href).toBe(200);
     }
   });

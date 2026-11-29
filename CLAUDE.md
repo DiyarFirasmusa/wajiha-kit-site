@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-A public company website, server-rendered, no admin and no database. Arabic (RTL) is the default language, English
-(LTR) is equal; the language is the first URL segment (`/ar/...`, `/en/...`). The only write path is the contact
-form, a server function that posts to a webhook. The long guide for people is `STRUCTURE.md` (Arabic). This file is
-the short version for you. The demo company is fictional: replace it, never invent a real name.
+The public website of the Wajiha Kit plugin, server-rendered, no admin, no database and no form. English (LTR) is the
+default language, Arabic (RTL) is equal; the language is the first URL segment (`/en/...`, `/ar/...`). The guide's
+content comes from the kit itself: `npm run kit` reads it into `.kit-data/` and pages read it only through
+`src/content/guide.ts` and `src/content/topics/`. The long guide for people is `STRUCTURE.md` (Arabic); the contact
+form and the demo company it describes were removed from this site. This file is the short version for you.
 
 Stack: React 19, TanStack Start + Router (file routes, Nitro server), TypeScript strict, Tailwind v4 with one token
 file, i18next (one instance per request, in the router context, typed keys), react-hook-form + zod 4 (contact form

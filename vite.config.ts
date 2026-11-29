@@ -58,7 +58,7 @@ export default defineConfig(({ command, mode }) => {
           '/site.webmanifest': { headers: STATIC_FILE_HEADERS },
           '/images/**': { headers: STATIC_IMAGE_HEADERS },
           '/favicon.svg': { headers: STATIC_IMAGE_HEADERS },
-          '/og-default.png': { headers: STATIC_IMAGE_HEADERS },
+          '/og.png': { headers: STATIC_IMAGE_HEADERS },
         },
       }),
       viteReact(),

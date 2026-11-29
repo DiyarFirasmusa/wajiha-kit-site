@@ -10,7 +10,7 @@ export const SITE = {
   /** The year in the footer's copyright line: a fixed year, so the server and the browser print the same text. */
   copyrightYear: 2026,
   /** Share image: 1200x630 in /public. Chat apps do not read SVG. */
-  ogImage: { path: '/og.jpg', width: 1200, height: 630 },
+  ogImage: { path: '/og.png', width: 1200, height: 630 },
   /** Browser toolbar colour per scheme: --primary (light) and --bg (dark) in tokens.css; site.config.test.ts checks it. */
   themeColor: { light: '#d97757', dark: '#050607' },
 } as const;

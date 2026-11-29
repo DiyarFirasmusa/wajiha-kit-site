@@ -41,7 +41,7 @@ export function GetIt() {
       className="home-part py-section"
       data-alive={alive ? '' : undefined}
     >
-      <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+      <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="home-rise">
           <SectionMark label={t('home.startMark')} part={3} count={{ n: 5, of: 5 }} />
           <h2 className="text-text text-3xl font-bold">{t('home.startTitle')}</h2>

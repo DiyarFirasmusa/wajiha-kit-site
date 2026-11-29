@@ -69,7 +69,11 @@ test.describe('navigation', () => {
     open,
   }) => {
     await open('/skills');
-    await page.getByRole('main').locator(`a[href$="/skills/${ENTRY.slug}"]`).first().click();
+    await page
+      .getByRole('main')
+      .locator(`a[href$="/skills/${ENTRY.slug}"]:visible`)
+      .first()
+      .click();
     await expect(page).toHaveURL(new RegExp(`/skills/${ENTRY.slug}$`));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goBack();

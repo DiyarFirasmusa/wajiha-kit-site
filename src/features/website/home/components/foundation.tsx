@@ -35,7 +35,7 @@ export function Foundation() {
           lead={t('home.foundationLead')}
         />
         <div
-          className="home-rise grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+          className="home-rise grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
           onPointerLeave={cards.release}
         >
           {CARDS.map(({ n, name, text, place }) => {
@@ -44,7 +44,7 @@ export function Foundation() {
               <article
                 key={n}
                 className={cx(
-                  'flex flex-col rounded-lg border bg-surface p-5 transition-colors duration-300',
+                  'flex min-w-0 flex-col rounded-lg border bg-surface p-5 transition-colors duration-300',
                   lit ? 'border-accent' : 'border-border',
                   place,
                 )}
@@ -76,7 +76,7 @@ export function Foundation() {
                 </p>
                 <p className="text-muted mt-3 text-sm">{t(text)}</p>
                 {n === 4 ? (
-                  <div className="grid flex-1 gap-4 md:grid-cols-2">
+                  <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
                     <ul className="mt-4 flex flex-col gap-2 text-sm">
                       <li className="border-border flex flex-col rounded-sm border p-3">
                         <span className="text-text flex items-center gap-2">

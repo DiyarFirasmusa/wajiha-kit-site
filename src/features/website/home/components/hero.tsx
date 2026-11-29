@@ -41,7 +41,7 @@ export function Hero({ locale }: { locale: Locale }) {
       className="home-part py-section overflow-x-clip"
       data-alive={alive && !paused ? '' : undefined}
     >
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionMark label={t('home.heroMark')} />
           <h1 className="home-title text-4xl font-bold">
@@ -112,7 +112,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <HeroProof kind="tree" />
           </FloatCard>
           <FloatCard
-            className="-inset-e-10 -bottom-6"
+            className="-inset-e-4 -bottom-6"
             shown={seenAt('ready')}
             icon="✓"
             title={t('home.proofChecked')}

@@ -46,8 +46,8 @@ describe('localizedPath and canonicalUrl', () => {
   });
 
   it('absoluteUrl joins the origin and a path', () => {
-    expect(absoluteUrl(SITE, '/og.jpg')).toBe('https://example.test/og.jpg');
-    expect(absoluteUrl(SITE, 'og.jpg')).toBe('https://example.test/og.jpg');
+    expect(absoluteUrl(SITE, '/og.png')).toBe('https://example.test/og.png');
+    expect(absoluteUrl(SITE, 'og.png')).toBe('https://example.test/og.png');
   });
 });
 

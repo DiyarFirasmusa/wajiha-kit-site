@@ -1,30 +1,34 @@
 import { expect, test } from '@playwright/test';
+import { DEFAULT_LOCALE, otherLocales } from '../../src/shared/lib/i18n/languages';
 import { ENTRY } from '../fixtures/app';
+
+/** A language that is not the default: the browser and cookie tests must move "/" away from the default. */
+const OTHER = otherLocales(DEFAULT_LOCALE)[0] ?? DEFAULT_LOCALE;
 import { metaContent, titles } from '../fixtures/html';
 
 // A missing thing is a real 404, a moved thing is a 301, and "/" is a temporary redirect.
 test.describe('redirects', () => {
-  test('"/" goes to Arabic by default, and keeps the query', async ({ request }) => {
+  test('"/" goes to the default language, and keeps the query', async ({ request }) => {
     const response = await request.get('/?utm_source=x', { maxRedirects: 0 });
     expect(response.status()).toBe(302);
-    expect(response.headers()['location']).toBe('/ar?utm_source=x');
+    expect(response.headers()['location']).toBe(`/${DEFAULT_LOCALE}?utm_source=x`);
     expect(response.headers()['vary']).toContain('Accept-Language');
   });
 
   test('"/" follows the browser language', async ({ request }) => {
     const response = await request.get('/', {
       maxRedirects: 0,
-      headers: { 'accept-language': 'en-US,en;q=0.9' },
+      headers: { 'accept-language': `${OTHER};q=0.9` },
     });
-    expect(response.headers()['location']).toBe('/en');
+    expect(response.headers()['location']).toBe(`/${OTHER}`);
   });
 
   test('"/" prefers the saved language cookie', async ({ request }) => {
     const response = await request.get('/', {
       maxRedirects: 0,
-      headers: { cookie: 'lang=en', 'accept-language': 'ar' },
+      headers: { cookie: `lang=${OTHER}`, 'accept-language': DEFAULT_LOCALE },
     });
-    expect(response.headers()['location']).toBe('/en');
+    expect(response.headers()['location']).toBe(`/${OTHER}`);
   });
 
   test('uppercase and trailing slashes get a permanent redirect to the one spelling', async ({

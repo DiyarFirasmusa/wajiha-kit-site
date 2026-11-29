@@ -47,7 +47,7 @@ export function Example() {
         <ol
           ref={road.holder}
           data-road={road.road ? '' : undefined}
-          className="home-road relative grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-20"
+          className="home-road relative grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-20"
         >
           {road.road && (
             <li

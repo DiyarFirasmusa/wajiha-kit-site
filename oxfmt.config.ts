@@ -18,11 +18,5 @@ export default defineConfig({
     // Written as a documented config with comments that a formatter would reflow.
     'deploy/**',
     'STRUCTURE.md',
-    // The brand files (logo, identity guide, design system) and the share-image page keep their own hand layout.
-    'brand/**',
-    'design/**',
-    // The kit, fetched before dev and build, and the facts read from it.
-    '.kit/**',
-    'src/site/generated/**',
   ],
 });

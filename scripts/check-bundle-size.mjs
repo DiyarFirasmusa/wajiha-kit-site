@@ -18,16 +18,13 @@ import { gzipSync } from 'node:zlib';
  * (all languages are bundled into the entry, see "Performance" in STRUCTURE.md).
  */
 const BUDGETS = {
-  // Measured on the site (2026-11-29): home 244,812 B with an entry of 133,762 B; a guide page 321,939 B. A little
-  // room on top, so a real change shows here and a stray import does not slip through.
-  '/ar/': { total: 258_000, entry: 141_000 },
-  '/ar/docs/': { total: 338_000, entry: 141_000 },
-  '/ar/skills/review/': { total: 338_000, entry: 141_000 },
+  '/ar': { total: 169_000, entry: 98_000 },
+  '/ar/news': { total: 169_000, entry: 98_000 },
+  '/ar/contact': { total: 208_000, entry: 98_000 },
 };
 
 /** Pages that have no form: the form libraries must not be in anything they load. */
-// The site has no form: the form libraries must reach no page.
-const NO_FORM_PAGES = new Set(['/ar/', '/ar/docs/', '/ar/skills/review/']);
+const NO_FORM_PAGES = new Set(['/ar', '/ar/news']);
 /**
  * Text that only the form libraries contain (the string constants of react-hook-form, the names of zod's
  * error classes). Found in a file a form-less page loads = the contact form leaked into every page.
@@ -57,6 +54,7 @@ const server = spawn(process.execPath, [join(OUTPUT, 'server', 'index.mjs')], {
     NODE_ENV: 'production',
     PORT: String(port),
     // A site built with indexing on refuses to start without a webhook; this one is never called.
+    CONTACT_WEBHOOK_URL: process.env.CONTACT_WEBHOOK_URL ?? 'http://127.0.0.1:9/unused',
   },
 });
 const stop = () => {
@@ -81,7 +79,7 @@ async function waitForServer() {
       throw new Error(`the built server stopped (exit code ${server.exitCode})`);
     }
     try {
-      return await fetchHtml('/ar/');
+      return await fetchHtml('/ar');
     } catch {
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
@@ -113,7 +111,7 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 try {
   const first = await waitForServer();
   for (const [path, budget] of Object.entries(BUDGETS)) {
-    const html = path === '/ar/' ? first : await fetchHtml(path);
+    const html = path === '/ar' ? first : await fetchHtml(path);
     let total = 0;
     let entry = 0;
     for (const url of assetsOf(html)) {
@@ -167,4 +165,4 @@ if (problems.length > 0) {
   console.error(`\ncheck:bundle failed with ${new Set(problems).size} problem(s)`);
   process.exit(1);
 }
-console.log('check:bundle ok: pages are within budget and no page loads the form libraries');
+console.log('check:bundle ok: pages are within budget and the form libraries stay on /contact');

@@ -1,6 +1,7 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
+import { NotFound } from '@/features/fallback/not-found';
+import { LocaleLayout } from '@/shared/components/locale-layout';
 import { isLocale, type Locale } from '@/shared/lib/i18n/languages';
-import { NotFound } from '@/site/components/NotFound';
 
 // The language is the first part of every public URL: /ar/... and /en/... (LOCALES). `params.parse` returns
 // false for any other first segment, so the route does not match: the root splat (`$.tsx`) answers a real 404,
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/$locale')({
   notFoundComponent: NotFound,
 });
 
-// Each page draws its own header and footer (src/site/components), as on the Astro site.
 function LocaleRoute() {
-  return <Outlet />;
+  const { locale } = Route.useParams();
+  return <LocaleLayout locale={locale} />;
 }

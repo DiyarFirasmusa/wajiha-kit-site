@@ -5,8 +5,7 @@ export const LOCALES = ['ar', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export type Direction = 'rtl' | 'ltr';
 
-// English lives at "/" with no prefix (as on the Astro site), so a path without a language is English.
-export const DEFAULT_LOCALE: Locale = 'en';
+export const DEFAULT_LOCALE: Locale = 'ar';
 
 export type LanguageInfo = {
   /** The language's own name: what the switcher shows, whatever the page language is. */

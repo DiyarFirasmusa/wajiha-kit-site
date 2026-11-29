@@ -4,16 +4,16 @@ This is the one place that says how the site looks and why. Change the site by c
 
 ## 1. What the identity is
 
-The mark is four rounded blocks: an ivory bar on top, an orange block, a tall column, an ivory bar below. **The mark is the layout.** Every part of the home page is a *board*: the mark made big. A visitor who has seen one part knows what the next one will look like.
+The mark is four rounded blocks: an ivory bar on top, an orange block, a tall column, an ivory bar below. **The mark is the layout.** Every part of the home page is a _board_: the mark made big. A visitor who has seen one part knows what the next one will look like.
 
 Two colours carry all the meaning:
 
-| Colour | Hex (dark / light) | Means |
-|---|---|---|
-| Orange | `#d97757` / `#c4623a` | You act (the request, the button, the step you take) |
+| Colour    | Hex (dark / light)    | Means                                                |
+| --------- | --------------------- | ---------------------------------------------------- |
+| Orange    | `#d97757` / `#c4623a` | You act (the request, the button, the step you take) |
 | Turquoise | `#19abab` / `#0c8a8a` | You get, or you go there (result, link, focus, tick) |
-| Ivory | `#f1ede7` | Words on dark, the page on light |
-| Black | `#050607` | The page on dark |
+| Ivory     | `#f1ede7`             | Words on dark, the page on light                     |
+| Black     | `#050607`             | The page on dark                                     |
 
 No other brand colour. Red is only for a deliberate error in an example. No glows, no gradients behind titles, no decorative 3D: colour lives in the blocks.
 
@@ -71,17 +71,16 @@ Plain words for someone who does not code; each technical word is explained wher
 
 ## 7. Where it lives in the code
 
-
-| What | File |
-|---|---|
-| Tokens (colours, ink) | `src/styles/tokens.css` |
-| The board component | `src/components/home/Board.astro` |
-| The board styles | `src/styles/docs-space.css` (end of file) |
-| Light mode | `src/styles/theme-light.css`, `src/client/theme.ts` |
-| Page heads | `src/components/DocPage.astro` |
-| The documentation law (rows, disclosure, code, section blocks, hub) | `src/styles/docs-law.css` (loaded last) |
-| Share images | `design/og/og.html` |
-| The mark | `brand/logo/` |
+| What                                                                | File                                                |
+| ------------------------------------------------------------------- | --------------------------------------------------- |
+| Tokens (colours, ink)                                               | `src/styles/tokens.css`                             |
+| The board component                                                 | `src/components/home/Board.astro`                   |
+| The board styles                                                    | `src/styles/docs-space.css` (end of file)           |
+| Light mode                                                          | `src/styles/theme-light.css`, `src/client/theme.ts` |
+| Page heads                                                          | `src/components/DocPage.astro`                      |
+| The documentation law (rows, disclosure, code, section blocks, hub) | `src/styles/docs-law.css` (loaded last)             |
+| Share images                                                        | `design/og/og.html`                                 |
+| The mark                                                            | `brand/logo/`                                       |
 
 ## 8. Review log
 
@@ -90,7 +89,7 @@ Designer critic rounds with the scores they gave are in the repository history (
 ## 9. The law in the words of a page (added after the whole-site audit)
 
 - Every guide and legal page **ends in a note bar**: where to go next at the start, one pill at the end (a ghost pill for previous/next).
-- **Steps keep their meaning everywhere:** orange squares and an orange edge are steps *you* take (get started); turquoise are steps *the kit* takes (what the assistant then does). Ticks and "what you get" lists have a turquoise edge.
+- **Steps keep their meaning everywhere:** orange squares and an orange edge are steps _you_ take (get started); turquoise are steps _the kit_ takes (what the assistant then does). Ticks and "what you get" lists have a turquoise edge.
 - A small block before each section title says which kind of section it is: orange where you act, turquoise where you get, plain where you look.
 - A **prompt** (what you can say) is a flat row with an orange edge. **Code you copy** is one dark window with an orange edge and an orange copy pill.
 - One disclosure: a turquoise plus, no native triangle.

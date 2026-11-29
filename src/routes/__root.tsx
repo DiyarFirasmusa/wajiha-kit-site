@@ -13,7 +13,8 @@ import { getFixedT } from '@/shared/lib/i18n/create-i18n';
 import { DEFAULT_LOCALE, directionOf, localeFromPath, toLocale } from '@/shared/lib/i18n/languages';
 import { failedMeta, failureOf } from '@/shared/lib/seo/failed-page';
 import { PRELOAD_FONTS } from '@/shared/style/fonts';
-import siteCss from '@/site/styles/entry-site.css?url';
+import { THEME_INIT_SCRIPT } from '@/shared/utils/theme';
+import appCss from '@/shared/style/styles.css?url';
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: ({ matches }) => {
@@ -23,14 +24,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     return {
       meta: [
         { charSet: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         // theme-color is not here: head() keeps one meta per name (see ThemeColorMeta).
         // Real pages set their own title and robots through seo(); a failed page (404, error) is never indexed.
         ...failedMeta(failureOf(matches), (key) => t(key)),
       ],
       links: [
-        { rel: 'stylesheet', href: siteCss },
+        { rel: 'stylesheet', href: appCss },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'manifest', href: '/site.webmanifest' },
         // The language's own font files, fetched early so the text does not shift when they arrive.
         ...PRELOAD_FONTS[locale].map((href) => ({
           rel: 'preload',
@@ -40,8 +42,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
           crossOrigin: 'anonymous' as const,
         })),
       ],
-      // .js turns on what needs scripts (the tabs hide their other panels), before the first paint.
-      scripts: [{ children: "document.documentElement.classList.add('js')" }],
+      scripts: [{ children: THEME_INIT_SCRIPT }],
     };
   },
   shellComponent: RootDocument,

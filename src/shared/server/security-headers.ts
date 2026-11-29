@@ -42,11 +42,8 @@ export function contentSecurityPolicy(options: CspOptions): string {
       ...(isDev ? ["'unsafe-eval'"] : []),
       ...THIRD_PARTY.script,
     ],
-    // The pages pass values to their CSS through style attributes (--i, --h...), as the Astro site did, so inline
-    // styles are allowed, as they are on the live site. Scripts stay nonce-only.
-    'style-src': [SELF, "'unsafe-inline'", ...THIRD_PARTY.style],
-    // The styles draw small SVG pictures as data: URLs (the kit's mark), as on the live site.
-    'img-src': [SELF, 'data:', ...THIRD_PARTY.img],
+    'style-src': [SELF, ...(isDev ? ["'unsafe-inline'"] : []), ...THIRD_PARTY.style],
+    'img-src': [SELF, ...THIRD_PARTY.img],
     'font-src': [SELF, ...THIRD_PARTY.font],
     'connect-src': [SELF, ...(isDev ? ['ws:', 'wss:'] : []), ...THIRD_PARTY.connect],
     'frame-src': THIRD_PARTY.frame.length > 0 ? THIRD_PARTY.frame : [NONE],
@@ -124,9 +121,8 @@ export function canonicalPath(pathname: string, staticSegments: ReadonlySet<stri
   // Collapse repeated slashes, the leading ones above all: a Location of "//evil.example" would be read as
   // another host.
   let target = pathname.replace(/\/{2,}/g, '/');
-  // Every page ends with one slash (/ar/, /ar/docs/), as on the Astro site, so no address changes.
-  if (!target.endsWith('/')) {
-    target = `${target}/`;
+  if (target.length > 1) {
+    target = target.replace(/\/+$/, '');
   }
   return target
     .split('/')

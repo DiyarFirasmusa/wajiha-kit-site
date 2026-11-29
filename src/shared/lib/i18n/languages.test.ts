@@ -18,8 +18,8 @@ import {
 const UNSUPPORTED = 'zz';
 
 describe('languages', () => {
-  it('English is the default (no prefix, as on the Astro site); Arabic is right-to-left, English left-to-right', () => {
-    expect(DEFAULT_LOCALE).toBe('en');
+  it('Arabic is the default and right-to-left; English is left-to-right', () => {
+    expect(DEFAULT_LOCALE).toBe('ar');
     expect(directionOf('ar')).toBe('rtl');
     expect(directionOf('en')).toBe('ltr');
   });

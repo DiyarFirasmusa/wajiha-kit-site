@@ -30,17 +30,10 @@
     "check:full": "npm run check && npm run build && npm run check:bundle && npm run test:e2e",
     "audit": "npm audit --audit-level=high",
     "setup:env": "node scripts/setup-env.mjs",
-    "prepare": "node scripts/prepare.mjs",
-    "kit": "node scripts/fetch-kit.mjs && node scripts/kit-data.ts",
-    "predev": "npm run kit",
-    "prebuild": "npm run kit",
-    "og": "node scripts/make-og.mjs"
+    "prepare": "node scripts/prepare.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cairo": "^5.3.0",
-    "@fontsource-variable/familjen-grotesk": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@hookform/resolvers": "^7.0.9",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "^1.170.46",
@@ -72,10 +65,8 @@
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.2",
-    "marked": "^16.4.2",
     "oxfmt": "~0.80.0",
     "oxlint": "^1.95.0",
-    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.2"

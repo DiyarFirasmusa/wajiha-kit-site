@@ -23,7 +23,7 @@
     "address": "Baghdad, Iraq (sample address)"
   },
   "error": {
-    "notFoundTitle": "Page not found | Wajiha Kit",
+    "notFoundTitle": "Page not found",
     "notFoundText": "The link you opened is wrong or the page has moved. Try the home page.",
     "errorTitle": "Something went wrong",
     "errorText": "This page could not be shown. Please try again in a moment.",

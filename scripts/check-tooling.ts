@@ -1,8 +1,7 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
 // Fails when a tool is configured but not wired (the "dead config" trap), or when a secret file could be
 // committed. Run: npm run check:tooling. Node strips the types: keep this file erasable-syntax only.
-import { sep } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const problems: string[] = [];
 const need = (condition: boolean, message: string): void => {
@@ -124,11 +123,7 @@ for (const dir of documented) {
   }
 }
 for (const file of filesToScan) {
-  // The kit's own docs, rendered into the site (src/site/generated), name the kit's commands, not this project's.
-  if (
-    file.endsWith('scripts/check-tooling.ts') ||
-    file.split(sep).join('/').includes('src/site/generated/')
-  ) {
+  if (file.endsWith('scripts/check-tooling.ts')) {
     continue;
   }
   for (const match of readFileSync(file, 'utf8').matchAll(NPM_RUN)) {

@@ -1,4 +1,0 @@
-/* The guide's own styles, as DocPage.astro loaded them: the layered guide parts, then live.css unlayered on top (the
-   guide's answers to the reader). Linked by the guide routes only. */
-@import './docs/index.css';
-@import './docs/live.css';

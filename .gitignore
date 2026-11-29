@@ -16,10 +16,7 @@ blob-report/
 
 .DS_Store
 Thumbs.db
-
-# The kit, fetched before dev and build, and the facts read from it.
-.kit/
-src/site/generated/
-
-# Vercel's build output (made when the build runs with VERCEL=1).
+.claude/state/
+.claude/settings.local.json
 .vercel/
+.kit/

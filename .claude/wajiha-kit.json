@@ -1,0 +1,42 @@
+{
+  "projectName": "wajiha-kit-site",
+  "projectDescription": "The public website of the Wajiha Kit plugin: what it is, how to install it, and a guide to every skill, agent, rule and check.",
+  "profile": "website",
+  "mode": "new",
+  "liveHosts": [],
+  "uatHost": "",
+  "githubRepo": "DiyarFirasmusa/wajiha-kit-site",
+  "defaultBranch": "main",
+  "protectedBranches": ["main", "master"],
+  "devPort": "5190",
+  "e2ePort": "5191",
+  "apiBaseEnv": "",
+  "protectedPaths": [".env", ".env.*", ".github/**", "deploy/**", "package-lock.json"],
+  "generatedPaths": ["src/routeTree.gen.ts"],
+  "srcDirs": ["src"],
+  "srcDir": "src",
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "lint": "npm run lint:check",
+    "test": "npm run test",
+    "build": "npm run build",
+    "dev": "npm run dev",
+    "relatedTests": "npx vitest related --run --passWithNoTests",
+    "i18nValidate": "npm run i18n:validate"
+  },
+  "stack": {
+    "packageManager": "npm",
+    "framework": "TanStack Start",
+    "router": "TanStack Router",
+    "data": "none",
+    "state": "none",
+    "styling": "Tailwind",
+    "tests": "vitest",
+    "e2e": "playwright",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "i18n": "i18next",
+    "forms": "react-hook-form",
+    "typescript": true
+  }
+}

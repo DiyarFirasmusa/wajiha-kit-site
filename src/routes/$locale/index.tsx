@@ -1,28 +1,10 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
-import { HomePage } from '@/site/components/HomePage';
-import { content } from '@/site/content/index';
-import { pageHead } from '@/site/head';
-import homeCss from '@/site/styles/entry-home.css?url';
+import { createFileRoute } from '@tanstack/react-router';
+import { listArticles } from '@/content/articles';
+import { HomePage } from '@/features/website/home';
+import { homeHead } from '@/features/website/home/home-head';
 
-// "/ar/" is the Arabic home page; English lives at "/", so "/en/" goes there.
 export const Route = createFileRoute('/$locale/')({
-  beforeLoad: ({ params }) => {
-    if (params.locale === 'en') {
-      throw redirect({ to: '/', statusCode: 301 });
-    }
-  },
-  head: () => {
-    const head = pageHead(
-      'ar',
-      { kind: 'home' },
-      content.ar.meta.title,
-      content.ar.meta.description,
-    );
-    return { ...head, links: [{ rel: 'stylesheet', href: homeCss }, ...head.links] };
-  },
-  component: ArabicHome,
+  loader: async ({ params }) => ({ latest: (await listArticles(params.locale)).slice(0, 2) }),
+  head: ({ params }) => homeHead(params.locale),
+  component: HomePage,
 });
-
-function ArabicHome() {
-  return <HomePage locale="ar" path="/ar/" />;
-}

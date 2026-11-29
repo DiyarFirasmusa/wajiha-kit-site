@@ -1,21 +1,12 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
-import { GuideView } from '@/site/components/GuideView';
-import { NotFound } from '@/site/components/NotFound';
-import { guideHead, loadGuide } from '@/site/guide-load';
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { NotFound } from '@/features/fallback/not-found';
 
-// Every Arabic guide page (/ar/docs/, /ar/skills/review/, ...). English lives without a prefix, so /en/... goes there.
+// Any URL under a valid language that no page matches (/en/nothing). It throws notFound() like a missing
+// article does and draws the 404 itself, so the page stays inside the header and footer, and the match carries
+// the public `status: 'notFound'` that __root.tsx reads for the title and the robots meta.
 export const Route = createFileRoute('/$locale/$')({
-  beforeLoad: ({ params }) => {
-    if (params.locale === 'en') {
-      throw redirect({ href: `/${params._splat ?? ''}`, statusCode: 301 });
-    }
+  loader: () => {
+    throw notFound();
   },
-  loader: ({ params }) => loadGuide('ar', params._splat ?? ''),
-  head: ({ loaderData }) => guideHead('ar', loaderData),
-  component: ArabicGuide,
   notFoundComponent: NotFound,
 });
-
-function ArabicGuide() {
-  return <GuideView locale="ar" data={Route.useLoaderData()} />;
-}

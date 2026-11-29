@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ENV_KEYS, validateEnv, validateProductionEnv, validateServerEnv } from './schema';
+import {
+  ENV_KEYS,
+  validateEnv,
+  validateProductionEnv,
+  validateServerEnv,
+  WEBHOOK_REQUIRED,
+} from './schema';
 
 describe('validateEnv', () => {
   it('accepts an empty environment and fills safe defaults', () => {
@@ -9,11 +15,12 @@ describe('validateEnv', () => {
       expect(result.value.VITE_SITE_URL).toBe('http://localhost:5190');
       expect(result.value.VITE_ALLOW_INDEXING).toBe(false);
       expect(result.value.CSP_MODE).toBe('enforce');
+      expect(result.value.CONTACT_WEBHOOK_URL).toBeUndefined();
     }
   });
 
   it('treats empty strings (as written in .env.example) as unset', () => {
-    const result = validateEnv({ CSP_MODE: '', VITE_SITE_URL: '' });
+    const result = validateEnv({ CONTACT_WEBHOOK_URL: '', VITE_SITE_URL: '' });
     expect(result.ok).toBe(true);
   });
 
@@ -56,23 +63,42 @@ describe('validateProductionEnv', () => {
 });
 
 describe('validateServerEnv', () => {
-  it('accepts the defaults and reports a bad value instead of quietly replacing it', () => {
-    expect(validateServerEnv({})).toEqual([]);
-    const problems = validateServerEnv({ CSP_MODE: 'Enforce' });
+  const staging = { productionSite: false };
+  const real = { productionSite: true };
+
+  it('allows demo mode (no webhook) only on a site that is not the real one', () => {
+    expect(validateServerEnv({}, staging)).toEqual([]);
+    expect(validateServerEnv({ CONTACT_WEBHOOK_URL: '' }, real)).toEqual([WEBHOOK_REQUIRED]);
+    expect(
+      validateServerEnv({ CONTACT_WEBHOOK_URL: 'https://hooks.example.test/x' }, real),
+    ).toEqual([]);
+  });
+
+  it('reports a bad value instead of quietly replacing it', () => {
+    const problems = validateServerEnv(
+      { CSP_MODE: 'Enforce', CONTACT_WEBHOOK_URL: 'https://hooks.example.test/x' },
+      real,
+    );
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatch(/^CSP_MODE:/);
+    expect(validateServerEnv({ CONTACT_WEBHOOK_URL: 'not a url' }, staging)).toHaveLength(1);
   });
 });
 
 describe('ENV_KEYS', () => {
   it('lists every public and server key', () => {
     expect(ENV_KEYS).toEqual(
-      expect.arrayContaining(['VITE_SITE_URL', 'VITE_ALLOW_INDEXING', 'CSP_MODE']),
+      expect.arrayContaining([
+        'VITE_SITE_URL',
+        'VITE_ALLOW_INDEXING',
+        'CSP_MODE',
+        'CONTACT_WEBHOOK_URL',
+      ]),
     );
   });
 
   it('keeps secrets out of the browser: server keys never start with VITE_', () => {
     const serverKeys = ENV_KEYS.filter((key) => !key.startsWith('VITE_'));
-    expect(serverKeys).toEqual(['CSP_MODE']);
+    expect(serverKeys).toEqual(['CSP_MODE', 'CONTACT_WEBHOOK_URL']);
   });
 });

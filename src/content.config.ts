@@ -1,9 +1,10 @@
+import { KIT_ROOT } from '../kit-root.mjs'
 import { defineCollection } from 'astro:content'
 import { globSync, readFileSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
 
 const PLUGIN = 'plugins/wajiha-kit'
-const ROOT = resolve(process.cwd(), '..')
+const ROOT = KIT_ROOT
 const BLOB = 'https://github.com/DiyarFirasmusa/wajiha-kit/blob/main/'
 
 /** Placeholders such as <name> are words, not tags. Code keeps its own, also when a span of it wraps a line. */

@@ -1,5 +1,5 @@
-// Builds the share images from site/design/og/og.html with the Chrome that is already on this machine.
-// Run it from site/ after `npm run build` (the page images read each page's title from dist/):
+// Builds the share images from design/og/og.html with the Chrome that is already on this machine.
+// Run it from the repository root after `npm run build` (the page images read each page's title from dist/):
 //   node scripts/make-og.mjs
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
+import { KIT_CLONE, KIT_ROOT } from '../kit-root.mjs'
 
 const CHROME = [
   process.env.CHROME,
@@ -72,10 +73,15 @@ for (const id of PAGES) {
 }
 rmSync(dir, { recursive: true, force: true })
 
-// The visual identity keeps the covers too (brand/wajiha-identity.html shows them).
-const covers = resolve('../brand/cover')
-mkdirSync(covers, { recursive: true })
-for (const [from, to] of [['og.jpg', 'cover.jpg'], ['og-ar.jpg', 'cover-ar.jpg'], ['og/skills.jpg', 'cover-page.jpg'], ['og/questions-ar.jpg', 'cover-page-ar.jpg']]) {
-  copyFileSync(resolve('public', from), join(covers, to))
-  console.log(`brand/cover/${to}`)
+// The visual identity in the kit's repository keeps the covers too (brand/wajiha-identity.html shows them). Only into a
+// real checkout of it (WAJIHA_KIT_DIR): .kit/ is a throwaway clone.
+if (KIT_ROOT === KIT_CLONE) {
+  console.log('covers: set WAJIHA_KIT_DIR to a checkout of the kit to update its brand/cover/ too')
+} else {
+  const covers = resolve(KIT_ROOT, 'brand/cover')
+  mkdirSync(covers, { recursive: true })
+  for (const [from, to] of [['og.jpg', 'cover.jpg'], ['og-ar.jpg', 'cover-ar.jpg'], ['og/skills.jpg', 'cover-page.jpg'], ['og/questions-ar.jpg', 'cover-page-ar.jpg']]) {
+    copyFileSync(resolve('public', from), join(covers, to))
+    console.log(`brand/cover/${to}`)
+  }
 }

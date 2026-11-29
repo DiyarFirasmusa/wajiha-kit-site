@@ -1,16 +1,20 @@
 # Wajiha Kit website
 
 The public site of the plugin: Astro (static), English at `/` and Arabic at `/ar/`. Live at https://www.wajihakit.com.
-It is not part of the plugin and is not installed into projects.
+It is not part of the plugin and is not installed into projects. The plugin lives in
+[DiyarFirasmusa/wajiha-kit](https://github.com/DiyarFirasmusa/wajiha-kit).
 
 ```bash
-cd site
 npm ci
 npm run dev        # http://localhost:4321/
 npm run check      # types (must stay at 0 errors)
-npm run build      # site/dist
+npm run build      # dist/
 npm run og         # share images, after a build (needs Chrome)
 ```
+
+`dev`, `check` and `build` first fetch the kit into `.kit/` (`scripts/fetch-kit.mjs`: one commit of `main`, or of
+`WAJIHA_KIT_REF`). To preview a local checkout instead, set `WAJIHA_KIT_DIR`, for example
+`WAJIHA_KIT_DIR=../frontend-kit npm run dev`.
 
 Building needs `bash`, `git` and `jq`: the safety-check demo runs the plugin's real `guard-bash.sh` and prints what it
 answers.
@@ -19,13 +23,13 @@ answers.
 
 Vercel project `wajiha-kit`, connected to `main`: a push publishes. `wajihakit.com` redirects to `www.wajihakit.com`.
 
-Import the repository with **Root Directory** set to `site`, and keep "Include source files outside of the Root Directory"
-on: the build reads `../plugins` and `../examples`. `vercel.json` holds the rest. Canonical links use
+Import the repository with the default Root Directory (the repository root). `vercel.json` holds the rest. Canonical links use
 `https://www.wajihakit.com` (or `SITE_URL` when it is set); only `npm run dev` uses `http://localhost:4321`.
 
 ## How it stays true to the plugin
 
-- Counts, version, rule files and hook events are read from `../plugins/wajiha-kit` at build time.
+- Counts, version, rule files and hook events are read from the kit (`.kit/plugins/wajiha-kit`) at build time. A new kit
+  release shows on the site at the next deploy: redeploy after a release.
 - The build fails when the plugin has a skill, agent, rule file, hook event or example project with no copy here (or the
   reverse). What to add, in both languages:
 
@@ -130,4 +134,4 @@ when an inline script changes, `npm run csp` writes the new policy.
 
 `npm run og` (after `npm run build`) runs Chrome on `design/og/og.html` and writes the share images: `public/og.jpg`,
 `public/og-ar.jpg` and one `public/og/<page>[-ar].jpg` per guide page (title, words and section colour read from the built
-page), plus copies in `../brand/cover/`. Set `CHROME` to the browser's path if it is not found.
+page), plus copies in the kit's `brand/cover/` when `WAJIHA_KIT_DIR` points at a checkout of it. Set `CHROME` to the browser's path if it is not found.

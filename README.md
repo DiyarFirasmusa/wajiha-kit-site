@@ -134,4 +134,4 @@ when an inline script changes, `npm run csp` writes the new policy.
 
 `npm run og` (after `npm run build`) runs Chrome on `design/og/og.html` and writes the share images: `public/og.jpg`,
 `public/og-ar.jpg` and one `public/og/<page>[-ar].jpg` per guide page (title, words and section colour read from the built
-page), plus copies in the kit's `brand/cover/` when `WAJIHA_KIT_DIR` points at a checkout of it. Set `CHROME` to the browser's path if it is not found.
+page), plus copies in `brand/cover/`. Set `CHROME` to the browser's path if it is not found.

@@ -71,7 +71,6 @@ Plain words for someone who does not code; each technical word is explained wher
 
 ## 7. Where it lives in the code
 
-In the site repository, [DiyarFirasmusa/wajiha-kit-site](https://github.com/DiyarFirasmusa/wajiha-kit-site).
 
 | What | File |
 |---|---|

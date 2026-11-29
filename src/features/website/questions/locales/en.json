@@ -1,6 +1,11 @@
 {
   "questions": {
     "metaTitle": "Questions",
-    "metaDescription": "Honest answers about cost, safety and limits, and what to do when something does not work."
+    "metaDescription": "Honest answers about cost, safety and limits, and what to do when something does not work.",
+    "before": "Before you start",
+    "beforeLead": "The questions most people ask first, answered plainly.",
+    "trouble": "When something does not work",
+    "stuck": "Still stuck? First ask Claude in the same chat: “Explain this error in plain words and fix it.” If that does not work, open a report on GitHub (a free account is needed) with the error text and what you did.",
+    "report": "Report a problem"
   }
 }

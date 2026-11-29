@@ -115,8 +115,8 @@ function AuthorLink({ children }: { children?: ReactNode }) {
 export function SiteFooter({ locale }: { locale: Locale }) {
   const { t } = useTranslation();
   return (
-    <footer className="px-gutter relative pt-24 pb-8 xl:px-15">
-      <div className="border-line bg-console shadow-console overflow-hidden rounded-lg border">
+    <footer className="px-gutter relative pt-24 pb-8">
+      <div className="border-line bg-console shadow-console max-w-page mx-auto overflow-hidden rounded-lg border">
         <div
           aria-hidden="true"
           className="border-line bg-console-bar flex items-center gap-3.5 border-b px-4.5 py-3"

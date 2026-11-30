@@ -200,22 +200,6 @@
     display: block;
   }
 
-  @media (min-width: 1100px) {
-    :where(.home) .foundation .fd-card.is-4 {
-      grid-template-rows: auto 1fr;
-      align-items: start;
-    }
-
-    :where(.home) .foundation .fd-card.is-4 > .fd-card-text {
-      align-self: start;
-      margin-block-start: 0.5rem;
-    }
-
-    :where(.home) .foundation .fd-card:not(.is-4) > .fd-card-text {
-      display: none;
-    }
-  }
-
   :where(.home) .fd-json li,
   :where(.home) .fd-files li,
   :where(.home) .fd-run li,
@@ -265,34 +249,6 @@
     color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
     font-size: 0.75rem;
     line-height: 1;
-  }
-
-  @media (min-width: 1100px) {
-    :where(.home) .foundation .fd-card:not(.is-4) {
-      flex-direction: column;
-      display: flex;
-    }
-
-    :where(.home) .foundation .fd-card:not(.is-4) > .fd-pane {
-      flex-direction: column;
-      flex: 1;
-      display: flex;
-    }
-
-    :where(.home) .foundation .fd-card:not(.is-4) > .fd-pane > :is(ol, ul) {
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-evenly;
-      display: flex;
-    }
-
-    :where(.home) .foundation .fd-card.is-1 .fd-json li {
-      font-size: 0.8rem;
-    }
-
-    :where(.home) .foundation .fd-card.is-1 .fd-json small {
-      font-size: 0.75rem;
-    }
   }
 
   :where(.home) .fd-mini {

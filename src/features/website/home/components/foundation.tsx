@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { KIT_BLOCKS } from '@/shared/components/console/kit-mark';
 import { useAlive } from '../hooks/use-alive';
 import { useCycle } from '../hooks/use-cycle';
+import { useFoundationLines } from '../hooks/use-foundation-lines';
 import { FoundationPane } from './foundation-panes';
+import { FoundationTree } from './foundation-tree';
 import { PartHead } from './part-head';
 
 const PANES = [
@@ -13,14 +14,16 @@ const PANES = [
 ] as const;
 
 /**
- * "A foundation you can keep building on" (the live site's Foundation): four developer panes around the kit's mark.
- * One card is lit at a time with its line and its block of the mark (data-on on the hub, as the live hub.ts did):
- * it walks while the part is alive, and pointing at or focusing a card holds it.
+ * "A foundation you can keep building on": the project tree in the middle, four cards around it, each joined by a
+ * dashed line to the row of the tree it is about (tools: package.json, structure: STRUCTURE.md, checks: the new
+ * returns/ feature, security: .env). One card is lit at a time with its line and its row (data-on on the hub): it
+ * walks while the part is alive, and pointing at or focusing a card holds it.
  */
 export function Foundation() {
   const { t } = useTranslation();
   const { ref, alive } = useAlive<HTMLDivElement>();
   const cards = useCycle(PANES.length, alive, 2600);
+  const { lines, size } = useFoundationLines(ref);
 
   return (
     <section id="foundation" className="foundation">
@@ -40,6 +43,17 @@ export function Foundation() {
           data-on={alive || cards.holding ? String(cards.on) : undefined}
           onPointerLeave={cards.release}
         >
+          <svg
+            className="ft-lines"
+            aria-hidden="true"
+            width={size.width}
+            height={size.height}
+            viewBox={`0 0 ${String(size.width)} ${String(size.height)}`}
+          >
+            {lines.map((line) => (
+              <path key={line.n} data-n={line.n} d={line.d} />
+            ))}
+          </svg>
           {PANES.map(({ name, text }, index) => (
             <article
               key={name}
@@ -48,7 +62,6 @@ export function Foundation() {
               data-tilt=""
               onPointerEnter={() => cards.hold(index + 1)}
             >
-              <span className="fd-line" aria-hidden="true" />
               <p className="fd-card-head">
                 <b dir="ltr">{index + 1}</b>
                 <strong>{t(name)}</strong>
@@ -76,42 +89,7 @@ export function Foundation() {
               )}
             </article>
           ))}
-
-          <div className="fd-core" aria-hidden="true">
-            <div className="float-card is-next">
-              <p className="fc-head">
-                <i>+</i>
-                {t('home.nextHead')}
-              </p>
-              <code dir="ltr">features/returns/</code>
-              <ul>
-                <li>
-                  <span>{t('home.nextSame')}</span>
-                  <b>✓</b>
-                </li>
-                <li>
-                  <span>{t('home.nextChecks')}</span>
-                  <b>✓</b>
-                </li>
-              </ul>
-            </div>
-            <svg className="fd-mark" viewBox="0 0 64 64">
-              {KIT_BLOCKS.map((block, index) => (
-                <rect
-                  key={`${String(block.x)}-${String(block.y)}`}
-                  className={`b${String(index + 1)}`}
-                  x={block.x}
-                  y={block.y}
-                  width={block.w}
-                  height={block.h}
-                  rx="4"
-                />
-              ))}
-            </svg>
-            <p dir="ltr">
-              npm run check <span>✓</span>
-            </p>
-          </div>
+          <FoundationTree />
         </div>
       </div>
     </section>

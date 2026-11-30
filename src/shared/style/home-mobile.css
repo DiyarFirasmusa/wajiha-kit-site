@@ -1,8 +1,30 @@
 /* The home page on a phone. Last in the home order, so it settles what the older rules drew for narrow screens:
-   the commands of the install message wrap inside their box instead of running out of it. */
+   the commands of the install message wrap inside their box instead of running out of it; the words inside the
+   foundation's drawings are no smaller than 12px; the small round buttons (the chat's pause, the thread's nodes)
+   get a finger-sized touch area without changing how they look; the space between parts is a little tighter. */
 
 @layer components {
   @media (max-width: 620px) {
+    .home {
+      --part-pad: 3rem;
+    }
+
+    .home .fd-pane :is(small, .k, .p, .h, code) {
+      font-size: 0.78125rem;
+    }
+
+    .home .chat-pause,
+    .home .zz-node {
+      position: relative;
+    }
+
+    .home .chat-pause::before,
+    .home .zz-node::before {
+      content: '';
+      position: absolute;
+      inset: -0.5rem;
+    }
+
     .home .msg-command,
     .home .start-text .msg-command {
       min-inline-size: 0;

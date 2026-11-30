@@ -35,13 +35,12 @@
       line-height: 1.6;
     }
 
-    /* On a phone a long command scrolls sideways instead of breaking. */
+    /* On a phone a long command wraps inside its box: nothing is cut off, so no one has to guess it scrolls. */
 
     @media (width < 48rem) {
       :where(.doc) .command code {
-        white-space: pre;
-        overflow-wrap: normal;
-        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
     }
 

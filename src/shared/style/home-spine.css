@@ -228,12 +228,30 @@
     position: absolute;
     z-index: 0;
     inset-block-start: var(--st, 4rem);
-    inset-inline-start: calc(50% - 1.5px);
-    inline-size: 3px;
+    inset-inline-start: calc(50% - 2px);
+    inline-size: 4px;
     block-size: var(--sh, 20rem);
     border-radius: 2px;
-    background: color-mix(in srgb, var(--ivory) 14%, transparent);
+    background: color-mix(in srgb, var(--ivory) 22%, transparent);
     overflow: hidden;
+  }
+
+  /* The head of the fill: a lit dot that walks down the thread as the page scrolls. */
+  .home .zz-head {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: var(--st, 4rem);
+    inset-inline-start: calc(50% - 0.4375rem);
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border-radius: 50%;
+    background: var(--ivory);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--turq) 35%, transparent),
+      0 0 18px color-mix(in srgb, var(--turq) 70%, transparent);
+    transform: translateY(calc(var(--p, 0) * var(--sh, 20rem) - 0.4375rem));
+    pointer-events: none;
+    will-change: transform;
   }
 
   .home .zz-fill {
@@ -446,7 +464,11 @@
     }
 
     .home .zz-spine {
-      inset-inline-start: calc(1.05rem - 1.5px);
+      inset-inline-start: calc(1.05rem - 2px);
+    }
+
+    .home .zz-head {
+      inset-inline-start: calc(1.05rem - 0.4375rem);
     }
 
     .home .zz {

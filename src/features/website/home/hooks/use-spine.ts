@@ -3,7 +3,7 @@ import { prefersLessMotion } from './use-alive';
 
 const NARROW = '(max-width: 56.25rem)';
 /** The reading line: a step counts as reached once its node is above this share of the screen. */
-const LINE = 0.5;
+const LINE = 0.6;
 
 function clamp(value: number): number {
   return Math.min(1, Math.max(0, value));
@@ -19,15 +19,13 @@ function clamp(value: number): number {
  */
 export function useSpine(root: RefObject<HTMLElement | null>) {
   const spine = useRef<HTMLDivElement>(null);
-  const fill = useRef<HTMLElement>(null);
   const [lit, setLit] = useState(0);
   const [pairs, setPairs] = useState(true);
 
   useEffect(() => {
     const zone = root.current;
     const line = spine.current;
-    const ink = fill.current;
-    if (zone === null || line === null || ink === null) {
+    if (zone === null || line === null) {
       return undefined;
     }
     const all = [...zone.querySelectorAll<HTMLElement>('.zz-node')];
@@ -58,8 +56,8 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
       const from = narrow.matches || top === undefined ? first.top + first.height / 2 : top;
       const end =
         narrow.matches || bottom === undefined ? lastNode.top + lastNode.height / 2 : bottom;
-      line.style.setProperty('--st', `${String(from - area.top)}px`);
-      line.style.setProperty('--sh', `${String(end - from)}px`);
+      zone.style.setProperty('--st', `${String(from - area.top)}px`);
+      zone.style.setProperty('--sh', `${String(end - from)}px`);
     };
 
     const update = () => {
@@ -71,7 +69,7 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
       const box = line.getBoundingClientRect();
       const share = clamp(box.height > 0 ? (y - box.top) / box.height : 0);
       if (share !== last) {
-        ink.style.setProperty('--p', share.toFixed(4));
+        zone.style.setProperty('--p', share.toFixed(4));
         last = share;
       }
       setLit(
@@ -140,5 +138,5 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     [root],
   );
 
-  return { spine, fill, lit, pairs, go };
+  return { spine, lit, pairs, go };
 }

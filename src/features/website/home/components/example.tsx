@@ -48,7 +48,7 @@ export function Example() {
   const { t } = useTranslation();
   const labels = useConsoleLabels();
   const { ref, alive } = useAlive<HTMLDivElement>();
-  const { spine, fill, lit, pairs, go } = useSpine(ref);
+  const { spine, lit, pairs, go } = useSpine(ref);
   const reading = Math.max(0, lit - 1);
   // Wide: two steps share a level and one node in the middle (1/2) stands for both. A phone: a node per step.
   const unit = (step: number) => (pairs ? Math.floor(step / 2) : step);
@@ -76,8 +76,9 @@ export function Example() {
       />
       <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
         <div ref={spine} className="zz-spine" aria-hidden="true">
-          <i ref={fill} className="zz-fill" />
+          <i className="zz-fill" />
         </div>
+        <i className="zz-head" aria-hidden="true" />
         <ol className="zz-rows">
           {STOPS.map(({ name, text, yours }, index) => (
             <li

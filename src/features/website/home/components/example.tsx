@@ -50,9 +50,9 @@ export function Example() {
   const { ref, alive } = useAlive<HTMLDivElement>();
   const { spine, fill, lit, pairs, go } = useSpine(ref);
   const reading = Math.max(0, lit - 1);
-  // Wide: two steps share a level, so both are the one being read. A phone: one at a time.
-  const isReading = (step: number) =>
-    pairs ? Math.floor(step / 2) === Math.floor(reading / 2) : step === reading;
+  // Wide: two steps share a level and one node in the middle (1/2) stands for both. A phone: a node per step.
+  const unit = (step: number) => (pairs ? Math.floor(step / 2) : step);
+  const isReading = (step: number) => unit(step) === reading;
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
     const target = stepAfterKey(event.key, step);
@@ -82,14 +82,28 @@ export function Example() {
           {STOPS.map(({ name, text, yours }, index) => (
             <li
               key={name}
-              className={cx('zz-row', index < lit && 'is-lit', isReading(index) && 'is-on')}
+              className={cx('zz-row', unit(index) < lit && 'is-lit', isReading(index) && 'is-on')}
               data-side={index % 2 === 0 ? 'a' : 'b'}
               data-n={index + 1}
               aria-current={isReading(index) ? 'step' : undefined}
             >
+              {index % 2 === 0 && (
+                <button
+                  type="button"
+                  className="zz-node is-pair"
+                  aria-label={`${String(index + 1)}/${String(index + 2)} ${t(name)}, ${t(STOPS[index + 1]?.name ?? name)}`}
+                  onClick={() => go(index)}
+                  onKeyDown={(event) => onKey(event, index)}
+                >
+                  <span dir="ltr">
+                    <i className={yours ? 'is-you' : 'is-ai'}>{index + 1}</i>/
+                    <i className={STOPS[index + 1]?.yours ? 'is-you' : 'is-ai'}>{index + 2}</i>
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
-                className={cx('zz-node', yours ? 'is-you' : 'is-ai')}
+                className={cx('zz-node is-step', yours ? 'is-you' : 'is-ai')}
                 aria-label={`${String(index + 1)} ${t(name)}`}
                 onClick={() => go(index)}
                 onKeyDown={(event) => onKey(event, index)}

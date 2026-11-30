@@ -95,10 +95,13 @@ describe('HomePage', () => {
     const heading = await screen.findByText(t('home.exampleTitle'));
     const part = heading.closest('section');
     expect(part).not.toBeNull();
-    const nodes = within(part as HTMLElement).getAllByRole('button', { name: /^[1-6] / });
-    expect(nodes).toHaveLength(6);
-    expect(nodes[0]).toHaveAccessibleName(`1 ${t('home.stop1')}`);
-    expect(nodes[5]).toHaveAccessibleName(`6 ${t('home.stop6')}`);
+    const steps = within(part as HTMLElement).getAllByRole('button', { name: /^[1-6] / });
+    expect(steps).toHaveLength(6);
+    expect(steps[0]).toHaveAccessibleName(`1 ${t('home.stop1')}`);
+    expect(steps[5]).toHaveAccessibleName(`6 ${t('home.stop6')}`);
+    const levels = within(part as HTMLElement).getAllByRole('button', { name: /^[1-6]\/[2-6] / });
+    expect(levels).toHaveLength(3);
+    expect(levels[0]).toHaveAccessibleName(`1/2 ${t('home.stop1')}, ${t('home.stop2')}`);
     expect(part?.querySelectorAll('.zz-row')).toHaveLength(6);
   });
 

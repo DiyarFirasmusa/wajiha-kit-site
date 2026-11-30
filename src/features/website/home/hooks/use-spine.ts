@@ -30,10 +30,12 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     if (zone === null || line === null || ink === null) {
       return undefined;
     }
-    const nodes = [...zone.querySelectorAll<HTMLElement>('.zz-node')];
-    if (nodes.length === 0) {
+    const all = [...zone.querySelectorAll<HTMLElement>('.zz-node')];
+    if (all.length === 0) {
       return undefined;
     }
+    // The nodes that are drawn now: one per level on a wide screen, one per step on a phone.
+    const shown = () => all.filter((node) => node.getClientRects().length > 0);
     const narrow = window.matchMedia(NARROW);
     const syncPairs = () => setPairs(!narrow.matches);
     syncPairs();
@@ -44,14 +46,16 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
 
     const measure = () => {
       const area = zone.getBoundingClientRect();
+      const nodes = shown();
       const first = nodes[0]?.getBoundingClientRect();
       const lastNode = nodes.at(-1)?.getBoundingClientRect();
-      const items = zone.querySelectorAll('.zz-item');
-      const bottom = items.item(items.length - 1)?.getBoundingClientRect().bottom;
+      const words = zone.querySelectorAll('.zz-words');
+      const bottom = words.item(words.length - 1)?.getBoundingClientRect().bottom;
       if (first === undefined || lastNode === undefined) {
         return;
       }
-      const from = first.top + first.height / 2;
+      const top = zone.querySelector('.zz-cw')?.getBoundingClientRect().top;
+      const from = narrow.matches || top === undefined ? first.top + first.height / 2 : top;
       const end =
         narrow.matches || bottom === undefined ? lastNode.top + lastNode.height / 2 : bottom;
       line.style.setProperty('--st', `${String(from - area.top)}px`);
@@ -71,7 +75,7 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
         last = share;
       }
       setLit(
-        nodes.filter((node) => {
+        shown().filter((node) => {
           const r = node.getBoundingClientRect();
           return r.top + r.height / 2 <= y + 2;
         }).length,
@@ -123,7 +127,7 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
         return;
       }
       const narrow = window.matchMedia(NARROW).matches;
-      const target = narrow ? row.querySelector('.zz-node') : row.querySelector('.zz-item');
+      const target = narrow ? row.querySelector('.zz-node.is-step') : row.querySelector('.zz-cw');
       if (target === null) {
         return;
       }

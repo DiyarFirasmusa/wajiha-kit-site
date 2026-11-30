@@ -21,6 +21,9 @@ const SETTLED = () =>
 test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   for (const target of TARGETS) {
     test(`${target.name}`, async ({ page, open }) => {
+      // The loops of the page (a console that types, a bar that fills) are measured at rest: a frame in the
+      // middle of one is not what a person reads, and it made this test pass or fail by the second.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await open(target.path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       // axe reads the colours on screen: a text that is still fading in would be measured half transparent.
@@ -45,6 +48,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
 
   test('the phone menu is accessible when open', async ({ page, open, isMobile, t }) => {
     test.skip(!isMobile, 'phone only');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await open('');
     await page.getByRole('button', { name: t('nav.openMenu') }).click();
     await page.waitForFunction(SETTLED);

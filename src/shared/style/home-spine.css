@@ -7,7 +7,7 @@
   .home .zz {
     --ph: auto;
     --z: 1.7;
-    --gap: 4.5rem;
+    --gap: 4rem;
     position: relative;
     padding-block-start: 0.2rem;
   }
@@ -15,64 +15,71 @@
   .home .zz-rows {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
-    row-gap: var(--gap);
+    row-gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .home .zz-row {
+  .home .zz-row,
+  .home .zz-item {
     display: contents;
   }
 
-  .home .zz-item {
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-    min-inline-size: 0;
+  .home .zz-row[data-n='1'],
+  .home .zz-row[data-n='2'] {
+    --r: 1;
+    --lead: 0rem;
   }
 
-  .home .zz-row[data-side='a'] > .zz-item {
+  .home .zz-row[data-n='3'],
+  .home .zz-row[data-n='4'] {
+    --r: 2;
+    --lead: var(--gap);
+  }
+
+  .home .zz-row[data-n='5'],
+  .home .zz-row[data-n='6'] {
+    --r: 3;
+    --lead: var(--gap);
+  }
+
+  .home .zz-row[data-side='a'] :is(.zz-cw, .zz-words) {
     grid-column: 1;
   }
 
-  .home .zz-row[data-side='b'] > .zz-item {
+  .home .zz-row[data-side='b'] :is(.zz-cw, .zz-words) {
     grid-column: 3;
   }
 
+  /* Both consoles of a level are as tall as the taller one: they share a grid row and fill it. */
   .home .zz-cw {
-    order: 1;
-    inline-size: 100%;
+    display: flex;
+    grid-row: calc(var(--r) * 2 - 1);
+    min-inline-size: 0;
+    margin-block-start: var(--lead, 0);
   }
 
   .home .zz-words {
-    order: 2;
+    grid-row: calc(var(--r) * 2);
+    min-inline-size: 0;
   }
 
-  .home .zz-row > .zz-node {
+  .home .zz-cw > .path-picture {
+    flex: 1;
+  }
+
+  /* The node of a level sits in the middle of the thread and reads 1/2; the per-step nodes are for a phone. */
+  .home .zz-node.is-pair {
     grid-column: 2;
-    align-self: start;
-    margin-block-start: 0.3rem;
+    grid-row: calc(var(--r) * 2 - 1);
+    align-self: center;
+    justify-self: center;
+    margin-block-start: var(--lead, 0);
   }
 
-  .home .zz-row[data-side='a'] > .zz-node {
-    justify-self: start;
-  }
-
-  .home .zz-row[data-side='b'] > .zz-node {
-    justify-self: end;
-  }
-
-  .home .zz-row:is([data-n='1'], [data-n='2']) > :is(.zz-node, .zz-item) {
-    grid-row: 1;
-  }
-
-  .home .zz-row:is([data-n='3'], [data-n='4']) > :is(.zz-node, .zz-item) {
-    grid-row: 2;
-  }
-
-  .home .zz-row:is([data-n='5'], [data-n='6']) > :is(.zz-node, .zz-item) {
-    grid-row: 3;
+  .home .zz-node.is-step {
+    display: none;
   }
 
   .home .zz-words {
@@ -178,6 +185,37 @@
     border-radius: 0.9rem;
     opacity: 0;
     pointer-events: none;
+  }
+
+  .home .zz-node.is-pair {
+    --nt: var(--turq);
+    inline-size: auto;
+    min-inline-size: 4.5rem;
+    padding-inline: 0.6rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+  }
+
+  .home .zz-node.is-pair i {
+    font-style: normal;
+  }
+
+  .home .zz-row.is-lit .zz-node.is-pair {
+    border-color: color-mix(in srgb, var(--ivory) 60%, transparent);
+    background: var(--board-main);
+    color: var(--faint);
+  }
+
+  .home .zz-row.is-lit .zz-node.is-pair .is-you {
+    color: var(--accent);
+  }
+
+  .home .zz-row.is-lit .zz-node.is-pair .is-ai {
+    color: var(--turq-lit);
+  }
+
+  .home .zz-row.is-on .zz-node.is-pair {
+    transform: none;
   }
 
   .home .zz-node:focus-visible {
@@ -369,6 +407,34 @@
       grid-row: auto;
       grid-template-columns: minmax(0, 1fr);
       row-gap: 0.9rem;
+    }
+
+    .home .zz-row,
+    .home .zz-item {
+      display: grid;
+    }
+
+    .home .zz-row {
+      display: contents;
+    }
+
+    .home .zz-rows .zz-cw,
+    .home .zz-rows .zz-words {
+      grid-column: auto;
+      grid-row: auto;
+      margin-block-start: 0;
+    }
+
+    .home .zz-rows .zz-cw {
+      display: block;
+    }
+
+    .home .zz-rows .zz-node.is-pair {
+      display: none;
+    }
+
+    .home .zz-rows .zz-node.is-step {
+      display: grid;
     }
 
     .home .zz-row[data-side] > .zz-node {

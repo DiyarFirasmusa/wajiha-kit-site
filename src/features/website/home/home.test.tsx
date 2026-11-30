@@ -87,7 +87,7 @@ describe('HomePage', () => {
     const rows = [...(hub?.querySelectorAll('.ft-row[data-n]') ?? [])];
     expect(rows.map((row) => row.getAttribute('data-n'))).toEqual(['1', '3', '2', '4']);
     expect(hub?.querySelectorAll('.fd-card')).toHaveLength(4);
-    expect(within(hub as HTMLElement).getByText('returns/')).toBeInTheDocument();
+    expect(within(hub as HTMLElement).getAllByText('returns/').length).toBeGreaterThan(1);
   });
 
   it('copies the install message without its direction marks and says so', async () => {

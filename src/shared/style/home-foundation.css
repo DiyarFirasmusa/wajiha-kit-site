@@ -190,10 +190,121 @@
   }
 }
 
+/* Equal heights: both rows of cards are as tall as the tallest card, every card fills its row, its drawing takes
+   the spare height, and the tree spreads its rows over the same height. */
 @layer components {
   @media (min-width: 56.25rem) {
-    .home .ft-tree {
-      align-self: start;
+    .home .fd-hub {
+      grid-template-rows: repeat(2, 1fr);
+      align-items: stretch;
     }
+
+    .home .fd-hub .fd-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home .fd-hub .fd-card > .fd-pane {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .home .fd-hub .fd-card > .fd-pane > :is(ol, ul) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .home .fd-hub .fd-card.is-4 > .fd-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .home .ft-tree {
+      align-self: stretch;
+      align-content: stretch;
+      grid-template-rows: auto 1fr;
+    }
+
+    .home .ft-rows {
+      align-content: space-evenly;
+      gap: 0;
+    }
+
+    .home .ft-row {
+      min-block-size: 2.6rem;
+    }
+  }
+}
+
+/* The structure card's map: one tile per feature folder, the shared parts under all of them, and the map file. */
+@layer components {
+  .home .fd-map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home .fd-map-grid li {
+    position: relative;
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--ivory) 16%, transparent);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--ivory) 4%, transparent);
+    font: 0.8125rem / 1.35 var(--code);
+  }
+
+  .home .fd-map-grid li::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: -0.7rem;
+    block-size: 0.7rem;
+    border-inline-start: 1px dashed color-mix(in srgb, var(--ivory) 30%, transparent);
+  }
+
+  .home .fd-map-grid li.is-new {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .home .fd-map-grid small {
+    color: var(--faint);
+    font-size: 0.6875rem;
+  }
+
+  .home .fd-map-grid em {
+    justify-self: start;
+    padding: 0.05rem 0.45rem;
+    border-radius: 1rem;
+    background: var(--turq-soft);
+    color: var(--turq-lit);
+    font: 600 0.6875rem / 1.4 var(--latin);
+  }
+
+  .home .fd-map-shared {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.7rem 0 0;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--turq) 55%, transparent);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--turq) 8%, transparent);
+    font: 0.8125rem / 1.4 var(--code);
+  }
+
+  .home .fd-map-shared small {
+    color: var(--faint);
   }
 }

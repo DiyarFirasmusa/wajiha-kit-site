@@ -72,7 +72,7 @@ export function Foundation() {
                 </span>
               </p>
               <p className="fd-card-text">{t(text)}</p>
-              {index === 1 ? null : <FoundationPane index={index} />}
+              <FoundationPane index={index} />
               {index === 3 && (
                 <ul className="fd-mini">
                   <li>

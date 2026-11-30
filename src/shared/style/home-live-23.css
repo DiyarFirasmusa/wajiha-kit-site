@@ -122,56 +122,6 @@
     grid-area: 2/3;
   }
 
-  :where(.home) .fd-core {
-    grid-area: 1/2/3/3;
-    align-self: center;
-    justify-items: center;
-    gap: 1rem;
-    display: grid;
-  }
-
-  :where(.home) .fd-mark {
-    background: var(--paper-ink);
-    border: 1px solid color-mix(in srgb, var(--dark-accent) 40%, transparent);
-    border-radius: 2.25rem;
-    block-size: 13rem;
-    inline-size: 13rem;
-    padding: 2.5rem;
-    box-shadow: 0 0 0 1rem color-mix(in srgb, var(--dark-accent) 5.1%, transparent);
-  }
-
-  :where(.home) .fd-mark rect {
-    transition:
-      opacity 0.4s,
-      filter 0.4s;
-  }
-
-  :where(.home) .fd-mark .b1,
-  :where(.home) .fd-mark .b4 {
-    fill: var(--dark-ivory);
-  }
-
-  :where(.home) .fd-mark .b2 {
-    fill: var(--dark-accent);
-  }
-
-  :where(.home) .fd-mark .b3 {
-    fill: var(--dark-turq);
-  }
-
-  :where(.home) .fd-core p {
-    color: var(--faint);
-    font: 0.8125rem var(--code);
-    background: color-mix(in srgb, var(--dark-faint) 10%, var(--board-main));
-    border-radius: 0.5rem;
-    margin: 0;
-    padding: 0.3rem 0.8rem;
-  }
-
-  :where(.home) .fd-core p span {
-    color: color-mix(in srgb, var(--paper) 5%, var(--k-agent));
-  }
-
   :where(.home) .fd-card {
     --tone: var(--dark-ivory);
     --tone-soft: color-mix(in srgb, var(--dark-ivory) 5.9%, transparent);
@@ -241,24 +191,6 @@
     list-style: none;
   }
 
-  :where(.home) .fd-line {
-    inline-size: var(--gap);
-    border-block-start: 1px dashed color-mix(in srgb, var(--dark-ivory) 22%, transparent);
-    transition: border-color 0.35s;
-    position: absolute;
-    inset-block-start: 50%;
-  }
-
-  :where(.home) .fd-card.is-1 .fd-line,
-  :where(.home) .fd-card.is-3 .fd-line {
-    inset-inline-end: calc(var(--gap) * -1 - 1px);
-  }
-
-  :where(.home) .fd-card.is-2 .fd-line,
-  :where(.home) .fd-card.is-4 .fd-line {
-    inset-inline-start: calc(var(--gap) * -1 - 1px);
-  }
-
   :where(.home) .fd-hub:is([data-on='1'], [data-on='2'], [data-on='3'], [data-on='4']) .fd-card {
     opacity: 0.7;
   }
@@ -282,12 +214,6 @@
     translate: 0 -3px;
   }
 
-  :where(.home) .fd-hub[data-on='1'] .is-1 .fd-line,
-  :where(.home) .fd-hub[data-on='2'] .is-2 .fd-line {
-    border-block-start-style: solid;
-    border-block-start-color: var(--tone);
-  }
-
   :where(.home) .fd-hub[data-on='1'] .is-1 .fd-card-head b,
   :where(.home) .fd-hub[data-on='2'] .is-2 .fd-card-head b {
     background: var(--tone);
@@ -297,18 +223,5 @@
   :where(.home) .fd-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :where(.home) .fd-hub[data-on] .fd-mark rect {
-      transform-box: fill-box;
-      transform-origin: 50%;
-    }
-
-    :where(.home) .fd-hub[data-on='1'] .fd-mark .b1,
-    :where(.home) .fd-hub[data-on='2'] .fd-mark .b2 {
-      animation: 2.6s ease-in-out infinite home-fd-breathe;
-      animation-play-state: var(--play, running);
-    }
   }
 }

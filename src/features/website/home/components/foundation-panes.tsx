@@ -19,7 +19,7 @@ const HEADERS = [
   ['Referrer-Policy', 'strict-origin…'],
 ] as const;
 
-/** The four developer panes of the foundation (the live site's .fd-pane), one per card. Drawings, left to right. */
+/** The four developer panes of the foundation (the live site's .fd-pane), one per card. Drawings, left to right. The structure pane is a map: a folder per feature over the shared parts (the whole tree is the centre of the part). */
 export function FoundationPane({ index }: { index: number }) {
   const { t, i18n } = useTranslation();
   const dir = i18n.dir();
@@ -53,52 +53,37 @@ export function FoundationPane({ index }: { index: number }) {
   }
   if (index === 1) {
     return (
-      <div className="fd-pane" dir="ltr">
+      <div className="fd-pane fd-map" dir="ltr">
         <p className="fd-tab">
           <i className="is-dir" />
-          src
+          features/
         </p>
-        <ul className="fd-files">
+        <ul className="fd-map-grid">
           <li>
             <i className="dir" />
-            <b>features/</b>
+            orders/
+            <small>pages · api · hooks</small>
           </li>
-          <li className="d1 is-hot">
-            <i className="dir" />
-            orders/<small>pages · api · hooks</small>
-          </li>
-          <li className="d1">
+          <li>
             <i className="dir" />
             customers/
           </li>
-          <li className="d1 is-new">
+          <li className="is-new">
             <i className="dir" />
             returns/<em>{t('home.paneNew')}</em>
           </li>
-          <li className="d2 is-grow">
-            <span className="file-ico" aria-hidden="true">
-              ▤
-            </span>
-            ReturnsPage.tsx
-          </li>
-          <li className="d2 is-grow">
-            <span className="file-ico" aria-hidden="true">
-              ▤
-            </span>
-            returns.api.ts
-          </li>
-          <li>
-            <i className="dir" />
-            <b>shared/</b>
-            <small>ui · lib · i18n</small>
-          </li>
-          <li className="is-map">
-            <span className="file-ico" aria-hidden="true">
-              ▤
-            </span>
-            STRUCTURE.md
-          </li>
         </ul>
+        <p className="fd-map-shared">
+          <i className="dir" />
+          <b>shared/</b>
+          <small>ui · lib · i18n</small>
+        </p>
+        <p className="fd-foot">
+          <span className="file-ico" aria-hidden="true">
+            ▤
+          </span>{' '}
+          STRUCTURE.md
+        </p>
       </div>
     );
   }

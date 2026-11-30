@@ -293,11 +293,6 @@
     border-color: color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
   }
 
-  .home .fd-mark {
-    box-shadow: none;
-    border-color: color-mix(in srgb, var(--dark-ivory) 16.1%, transparent);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .home .hero h1 span:last-child {
       color: transparent;

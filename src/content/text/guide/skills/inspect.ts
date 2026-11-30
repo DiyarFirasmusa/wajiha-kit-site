@@ -81,6 +81,81 @@ export const inspect: Record<string, SkillGuide> = {
     ],
     related: ['verify', 'performance'],
   },
+  'layout-shift': {
+    plain: t(
+      'The assistant looks for anything on a page that moves when it should not, measures it, and fixes the smallest thing that causes it.',
+      'يبحث المساعد عن أي شيء في الصفحة يتحرك دون سبب، ويقيسه، ويصلح أصغر شيء يسببه.',
+    ),
+    ask: [
+      t('the header changes shape when I scroll', 'الهدر يتغير شكله عندما أسكرول'),
+      t('the page jumps while it loads', 'الصفحة تقفز أثناء التحميل'),
+    ],
+    steps: [
+      t(
+        'Measures the layout shift score and the position of the header, the logo and the footer before and after a scroll.',
+        'يقيس درجة قفز التخطيط، وموضع الهدر والشعار والفوتر قبل السكرول وبعده.',
+      ),
+      t(
+        'Compares the same parts on two different pages and in every language.',
+        'يقارن الأجزاء نفسها في صفحتين مختلفتين وبكل لغة.',
+      ),
+      t(
+        'Names the part that moved and the rule it breaks, then changes the smallest thing.',
+        'يسمي الجزء الذي تحرك والقاعدة التي خالفها، ثم يغير أصغر شيء.',
+      ),
+      t('Adds a test so it cannot come back.', 'يضيف اختبارا حتى لا يعود الخلل.'),
+    ],
+    result: [
+      t(
+        'The score before and after, the part that moved, and the test that guards it',
+        'الدرجة قبل وبعد، والجزء الذي تحرك، والاختبار الذي يحميه',
+      ),
+    ],
+    limits: [
+      t(
+        'Does not hide a jump with a trick on the whole page, and changes only what the measurement points at.',
+        'لا يخفي القفزة بحيلة على الصفحة كلها، ويغير فقط ما يشير إليه القياس.',
+      ),
+    ],
+    related: ['performance', 'one-layout'],
+  },
+  'one-layout': {
+    plain: t(
+      'The assistant keeps the whole site on one layout: the same header, the same side edge and the same maximum width on every page.',
+      'يبقي المساعد الموقع كله على تخطيط واحد: الهدر نفسه والحافة الجانبية نفسها والعرض الأقصى نفسه في كل صفحة.',
+    ),
+    ask: [
+      t('make the whole site one layout', 'اجعل الموقع كله تخطيطا واحدا'),
+      t('the header and the sections do not share the same width', 'الهدر والأقسام ليست بنفس العرض'),
+    ],
+    steps: [
+      t(
+        'Reads the position of the logo, the header and the footer on the home page and two other kinds of page.',
+        'يقرأ موضع الشعار والهدر والفوتر في الصفحة الرئيسية ونوعين آخرين من الصفحات.',
+      ),
+      t(
+        'Moves every width and side padding to one edge token and one maximum width.',
+        'ينقل كل عرض وهامش جانبي إلى متغير حافة واحد وعرض أقصى واحد.',
+      ),
+      t(
+        'Removes any rule that restyles the header or the footer for one page only.',
+        'يزيل أي قاعدة تغير شكل الهدر أو الفوتر لصفحة واحدة فقط.',
+      ),
+    ],
+    result: [
+      t(
+        'The tokens, the pages compared, and a test that keeps them equal',
+        'المتغيرات، والصفحات التي قورنت، واختبار يبقيها متساوية',
+      ),
+    ],
+    limits: [
+      t(
+        'A page type may add or hide a link, never move the logo.',
+        'نوع الصفحة قد يضيف رابطا أو يخفيه، ولا يحرك الشعار أبدا.',
+      ),
+    ],
+    related: ['layout-shift', 'frontend-design'],
+  },
   'live-check': {
     plain: t(
       'The assistant uses your app in a real browser, like a person would, on your own computer or on a test server.',

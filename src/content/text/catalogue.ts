@@ -149,6 +149,14 @@ export const skillGroups: SkillGroup[] = [
         en: 'Makes your app faster on real phones and slow connections, and reviews a React change for speed.',
         ar: 'تسرع تطبيقك على هواتف حقيقية واتصالات بطيئة، وتراجع سرعة أي تغيير في React.',
       },
+      'layout-shift': {
+        en: 'Finds and fixes what jumps on a page: a header that changes shape on scroll, content pushed by late images or fonts, a logo at another edge on another page.',
+        ar: 'تجد ما يقفز في الصفحة وتصلحه: هدر يتغير شكله عند السكرول، أو محتوى يدفعه صور أو خطوط متأخرة، أو شعار على حافة مختلفة في صفحة أخرى.',
+      },
+      'one-layout': {
+        en: 'Keeps the whole site on one layout: one header, one side edge and one maximum width on every page.',
+        ar: 'تبقي الموقع كله على تخطيط واحد: هدر واحد وحافة جانبية واحدة وعرض أقصى واحد في كل صفحة.',
+      },
       'playwright-best-practices': {
         en: 'Writes and fixes automatic browser tests that do not fail at random.',
         ar: 'تكتب اختبارات المتصفح التلقائية وتصلحها، فلا تفشل عشوائيا.',

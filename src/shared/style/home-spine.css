@@ -7,14 +7,14 @@
   .home .zz {
     --ph: auto;
     --z: 1.7;
-    --gap: 3.25rem;
+    --gap: 4.5rem;
     position: relative;
     padding-block-start: 0.2rem;
   }
 
   .home .zz-rows {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
     row-gap: var(--gap);
     margin: 0;
     padding: 0;
@@ -26,61 +26,53 @@
   }
 
   .home .zz-item {
-    display: contents;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    min-inline-size: 0;
   }
 
-  .home .zz-row[data-side='a'] .zz-cw,
-  .home .zz-row[data-side='b'] .zz-words {
+  .home .zz-row[data-side='a'] > .zz-item {
     grid-column: 1;
   }
 
-  .home .zz-row[data-side='a'] .zz-words,
-  .home .zz-row[data-side='b'] .zz-cw {
+  .home .zz-row[data-side='b'] > .zz-item {
     grid-column: 3;
+  }
+
+  .home .zz-cw {
+    order: 1;
+    inline-size: 100%;
+  }
+
+  .home .zz-words {
+    order: 2;
   }
 
   .home .zz-row > .zz-node {
     grid-column: 2;
-    align-self: center;
-    justify-self: center;
+    align-self: start;
+    margin-block-start: 0.3rem;
   }
 
-  .home .zz-cw {
-    inline-size: min(100%, 34rem);
-  }
-
-  .home .zz-row[data-side='a'] .zz-cw,
-  .home .zz-row[data-side='b'] .zz-words {
-    justify-self: end;
-  }
-
-  .home .zz-row[data-side='b'] .zz-cw,
-  .home .zz-row[data-side='a'] .zz-words {
+  .home .zz-row[data-side='a'] > .zz-node {
     justify-self: start;
   }
 
-  .home .zz-row[data-n='1'] :is(.zz-node, .zz-words, .zz-cw) {
+  .home .zz-row[data-side='b'] > .zz-node {
+    justify-self: end;
+  }
+
+  .home .zz-row:is([data-n='1'], [data-n='2']) > :is(.zz-node, .zz-item) {
     grid-row: 1;
   }
 
-  .home .zz-row[data-n='2'] :is(.zz-node, .zz-words, .zz-cw) {
+  .home .zz-row:is([data-n='3'], [data-n='4']) > :is(.zz-node, .zz-item) {
     grid-row: 2;
   }
 
-  .home .zz-row[data-n='3'] :is(.zz-node, .zz-words, .zz-cw) {
+  .home .zz-row:is([data-n='5'], [data-n='6']) > :is(.zz-node, .zz-item) {
     grid-row: 3;
-  }
-
-  .home .zz-row[data-n='4'] :is(.zz-node, .zz-words, .zz-cw) {
-    grid-row: 4;
-  }
-
-  .home .zz-row[data-n='5'] :is(.zz-node, .zz-words, .zz-cw) {
-    grid-row: 5;
-  }
-
-  .home .zz-row[data-n='6'] :is(.zz-node, .zz-words, .zz-cw) {
-    grid-row: 6;
   }
 
   .home .zz-words {
@@ -98,7 +90,7 @@
 
   .home .zz-wh strong {
     color: var(--ivory);
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     font-weight: 600;
     line-height: 1.3;
   }
@@ -106,7 +98,7 @@
   .home .zz-d {
     margin: 0;
     color: var(--faint);
-    max-inline-size: 30rem;
+    max-inline-size: 36rem;
     font-size: 1.0625rem;
     line-height: 1.7;
   }
@@ -132,37 +124,6 @@
   .home .zz-num.is-ai {
     background: var(--turq);
     color: var(--paper-ink);
-  }
-
-  /* The dashed link from a console to its node, solid and turquoise once the thread has passed the step. */
-  .home .zz-cw {
-    position: relative;
-  }
-
-  .home .zz-cw::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 50%;
-    inline-size: 1.6rem;
-    border-block-start: 1.5px dashed color-mix(in srgb, var(--ivory) 30%, transparent);
-    transition: border-color 0.35s;
-  }
-
-  .home .zz-row[data-side='a'] .zz-cw::after {
-    inset-inline-end: -1.6rem;
-  }
-
-  .home .zz-row[data-side='b'] .zz-cw::after {
-    inset-inline-start: -1.6rem;
-  }
-
-  .home .zz-row.is-lit .zz-cw::after {
-    border-block-start-style: solid;
-    border-color: var(--turq);
-  }
-
-  .home .zz-row.is-on .path-picture {
-    border-color: color-mix(in srgb, var(--turq) 55%, transparent);
   }
 
   .home .zz-cw:hover .path-picture {
@@ -410,37 +371,12 @@
       row-gap: 0.9rem;
     }
 
-    .home .zz-row > .zz-node {
+    .home .zz-row[data-side] > .zz-node {
       grid-column: 1;
       grid-row: auto;
       align-self: start;
       justify-self: start;
       margin-block-start: 0.2rem;
-    }
-
-    .home .zz-row[data-n] :is(.zz-words, .zz-cw) {
-      grid-column: auto;
-      grid-row: auto;
-      justify-self: stretch;
-      inline-size: auto;
-    }
-
-    .home .zz-row[data-n] .zz-node {
-      grid-row: auto;
-    }
-
-    .home .zz-row .zz-cw,
-    .home .zz-row[data-side] .zz-cw {
-      order: 1;
-    }
-
-    .home .zz-row .zz-words,
-    .home .zz-row[data-side] .zz-words {
-      order: 2;
-    }
-
-    .home .zz-cw::after {
-      display: none;
     }
 
     .home .zz-spine {

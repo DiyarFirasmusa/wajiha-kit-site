@@ -48,8 +48,11 @@ export function Example() {
   const { t } = useTranslation();
   const labels = useConsoleLabels();
   const { ref, alive } = useAlive<HTMLDivElement>();
-  const { spine, fill, lit, go } = useSpine(ref);
+  const { spine, fill, lit, pairs, go } = useSpine(ref);
   const reading = Math.max(0, lit - 1);
+  // Wide: two steps share a level, so both are the one being read. A phone: one at a time.
+  const isReading = (step: number) =>
+    pairs ? Math.floor(step / 2) === Math.floor(reading / 2) : step === reading;
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
     const target = stepAfterKey(event.key, step);
@@ -79,10 +82,10 @@ export function Example() {
           {STOPS.map(({ name, text, yours }, index) => (
             <li
               key={name}
-              className={cx('zz-row', index < lit && 'is-lit', index === reading && 'is-on')}
+              className={cx('zz-row', index < lit && 'is-lit', isReading(index) && 'is-on')}
               data-side={index % 2 === 0 ? 'a' : 'b'}
               data-n={index + 1}
-              aria-current={index === reading ? 'step' : undefined}
+              aria-current={isReading(index) ? 'step' : undefined}
             >
               <button
                 type="button"
@@ -105,7 +108,7 @@ export function Example() {
                 </div>
                 <div className="zz-cw">
                   <div
-                    className={cx('path-picture pp', index === reading && 'is-on')}
+                    className={cx('path-picture pp', isReading(index) && 'is-on')}
                     aria-hidden="true"
                   >
                     <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />

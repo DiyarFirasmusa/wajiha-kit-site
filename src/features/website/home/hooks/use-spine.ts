@@ -13,13 +13,15 @@ function clamp(value: number): number {
  * The thread of "How it works": a line between the first and the last node that fills as the page scrolls, the nodes
  * it has passed (`lit`, how many), and the step being read (the last lit one). Geometry is measured from the DOM
  * (`.zz-node`), so it follows any width, language direction and font; the fill goes through CSSOM (`--p`, `--st`,
- * `--sh`: the CSP refuses style attributes) and nothing re-renders per frame, only when a node is passed. Nothing runs
+ * `--sh`: the CSP refuses style attributes) and nothing re-renders per frame, only when a node is passed. `pairs` is
+ * true where two steps stand on one level (wide screens: both nodes are passed together). Nothing runs
  * while the part is off screen. `go(k)` scrolls step k to the middle of the screen.
  */
 export function useSpine(root: RefObject<HTMLElement | null>) {
   const spine = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLElement>(null);
   const [lit, setLit] = useState(0);
+  const [pairs, setPairs] = useState(true);
 
   useEffect(() => {
     const zone = root.current;
@@ -32,6 +34,10 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     if (nodes.length === 0) {
       return undefined;
     }
+    const narrow = window.matchMedia(NARROW);
+    const syncPairs = () => setPairs(!narrow.matches);
+    syncPairs();
+    narrow.addEventListener('change', syncPairs);
     let visible = true;
     let frame = 0;
     let last = -1;
@@ -39,13 +45,17 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     const measure = () => {
       const area = zone.getBoundingClientRect();
       const first = nodes[0]?.getBoundingClientRect();
-      const end = nodes.at(-1)?.getBoundingClientRect();
-      if (first === undefined || end === undefined) {
+      const lastNode = nodes.at(-1)?.getBoundingClientRect();
+      const items = zone.querySelectorAll('.zz-item');
+      const bottom = items.item(items.length - 1)?.getBoundingClientRect().bottom;
+      if (first === undefined || lastNode === undefined) {
         return;
       }
       const from = first.top + first.height / 2;
+      const end =
+        narrow.matches || bottom === undefined ? lastNode.top + lastNode.height / 2 : bottom;
       line.style.setProperty('--st', `${String(from - area.top)}px`);
-      line.style.setProperty('--sh', `${String(end.top + end.height / 2 - from)}px`);
+      line.style.setProperty('--sh', `${String(end - from)}px`);
     };
 
     const update = () => {
@@ -102,6 +112,7 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
       window.removeEventListener('scroll', soon);
       window.removeEventListener('resize', remeasure);
       cancelAnimationFrame(frame);
+      narrow.removeEventListener('change', syncPairs);
     };
   }, [root]);
 
@@ -125,5 +136,5 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     [root],
   );
 
-  return { spine, fill, lit, go };
+  return { spine, fill, lit, pairs, go };
 }

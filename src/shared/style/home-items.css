@@ -177,37 +177,21 @@
   :where(.home) .pp-files > li:nth-child(5) {
     --o: 4;
   }
-
   :where(.home) .show-gets > li:nth-child(1),
-  :where(.home) .dash-table > p:nth-child(2),
-  :where(.home) .path > .path-stop:nth-child(3) {
+  :where(.home) .dash-table > p:nth-child(2) {
     --n: 0;
   }
-
   :where(.home) .show-gets > li:nth-child(2),
-  :where(.home) .dash-table > p:nth-child(3),
-  :where(.home) .path > .path-stop:nth-child(4) {
+  :where(.home) .dash-table > p:nth-child(3) {
     --n: 1;
   }
-
   :where(.home) .show-gets > li:nth-child(3),
-  :where(.home) .dash-table > p:nth-child(4),
-  :where(.home) .path > .path-stop:nth-child(5) {
+  :where(.home) .dash-table > p:nth-child(4) {
     --n: 2;
   }
-
   :where(.home) .show-gets > li:nth-child(4),
-  :where(.home) .dash-table > p:nth-child(5),
-  :where(.home) .path > .path-stop:nth-child(6) {
+  :where(.home) .dash-table > p:nth-child(5) {
     --n: 3;
-  }
-
-  :where(.home) .path > .path-stop:nth-child(7) {
-    --n: 4;
-  }
-
-  :where(.home) .path > .path-stop:nth-child(8) {
-    --n: 5;
   }
 
   :where(.home) .fd-json > li.in:nth-child(2),

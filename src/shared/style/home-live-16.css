@@ -5,25 +5,6 @@
       block-size: 17rem;
     }
 
-    .home .path .path-picture.pp.pp:before,
-    .home .path .path-picture.pp.pp:after {
-      content: none;
-      display: none;
-    }
-
-    .home .path .path-picture.pp {
-      place-content: stretch flex-start;
-      padding-block-start: 0;
-    }
-
-    .home .path .path-picture.pp > .pp-body {
-      flex: 1;
-    }
-
-    .home .path .path-stop[data-scroll] {
-      transform: none;
-    }
-
     :where(.home) .path-picture.pp > .wj-head {
       border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
       border-radius: 0;
@@ -34,87 +15,8 @@
       zoom: 1.3;
     }
 
-    :where(.home) .path-wave {
-      z-index: 0;
-    }
-
-    .home .path .path-picture.pp > .wj-head {
-      min-block-size: 0;
-      margin: 0;
-      padding: 0.55rem 0.85rem;
-    }
-
     .home .path .path-picture.pp > .wj-head :is(.wj-clock, .wj-line) {
       display: none;
-    }
-
-    :where(.home) .road-start {
-      fill: var(--dark-accent);
-      stroke: var(--board-main);
-      stroke-width: 3px;
-      transform-box: fill-box;
-      transform-origin: 50%;
-    }
-
-    :where(.home) .path-stop:nth-child(n + 6) {
-      row-gap: 2.5rem;
-    }
-
-    :where(.home) .road-walker {
-      fill: var(--dark-ivory);
-      stroke: var(--board-main);
-      stroke-width: 1.5px;
-      offset-rotate: auto;
-      offset-distance: 0%;
-      opacity: 0;
-    }
-  }
-
-  @media (min-width: 961px) {
-    @media (prefers-reduced-motion: no-preference) {
-      :where(.home) .path[data-alive][data-drawn] .road-walker {
-        animation: 8s cubic-bezier(0.45, 0, 0.55, 1) 2.8s infinite home-road-walk;
-        animation-play-state: var(--play, running);
-      }
-
-      :where(.home) .path[data-alive] .road-start {
-        animation: 6s 2.8s infinite home-road-start;
-        animation-play-state: var(--play, running);
-      }
-    }
-  }
-
-  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
-    :where(.home) .path .road-ink.is-one,
-    :where(.home) .path .road-ink.is-one {
-      stroke-dashoffset: 1px;
-      transition: none;
-    }
-
-    :where(.home) .path .road-head,
-    :where(.home) .path .road-head {
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    :where(.home) .path .road-head[data-reached] {
-      opacity: 1;
-    }
-
-    :where(.home) .path .path-dot {
-      transition:
-        scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
-        opacity 0.3s,
-        box-shadow 0.4s;
-    }
-
-    :where(.home) .path .path-dot:not([data-reached]) {
-      opacity: 0.45;
-      scale: 0.85;
-    }
-
-    :where(.home) .path .path-dot[data-reached] {
-      box-shadow: 0 0 0 6px color-mix(in srgb, var(--dark-ivory) 5.9%, transparent);
     }
   }
 
@@ -215,9 +117,7 @@
   :where(.home) .path-picture {
     border-radius: 1rem;
   }
-
-  :where(.home) .start-line-dot,
-  :where(.home) .path-dot {
+  :where(.home) .start-line-dot {
     border-radius: 0.5rem;
   }
 
@@ -243,27 +143,6 @@
     :where(.home)
       :is(.hero-start, .start-copy, .show-tabs button, .hero-audience a, .top-install):active {
       scale: 0.95;
-    }
-
-    :where(.home) .path-stop .path-picture {
-      transition:
-        translate 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2),
-        border-color 0.3s,
-        box-shadow 0.3s;
-    }
-
-    :where(.home) .path-stop:hover .path-picture {
-      border-color: color-mix(in srgb, var(--dark-accent) 50.2%, transparent);
-      translate: 0 -6px;
-      box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
-    }
-
-    :where(.home) .path-stop:hover .path-dot {
-      scale: 1.12;
-    }
-
-    :where(.home) .path-dot {
-      transition: scale 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.4);
     }
   }
 

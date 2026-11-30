@@ -50,6 +50,7 @@
 @import './home-live-26.css';
 @import './home-live-27.css';
 @import './home-foundation.css';
+@import './home-spine.css';
 @import './home-rhythm.css';
 @import './home-mobile.css';
 @import './home-items.css';
@@ -205,15 +206,6 @@
 
   :root[data-theme='light'] .home svg rect.mk-dim {
     fill: color-mix(in srgb, var(--paper-ink) 14%, transparent);
-  }
-
-  /* The road's two colours: yours (orange) turning into Claude's (turquoise). */
-  .home .road-you {
-    stop-color: var(--dark-accent);
-  }
-
-  .home .road-claude {
-    stop-color: var(--dark-turq);
   }
 
   /* Nothing loops for nobody: a loop runs only inside a part that is on screen, in front and touched lately

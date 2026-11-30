@@ -101,10 +101,7 @@
     @media (prefers-reduced-motion: reduce) {
       :where(.home) .hero-start,
       :where(.home) .ce-spark.is-busy,
-      :where(.home) .chat.is-playing [data-ev].is-in,
-      :where(.home) .path-stop .path-picture,
-      :where(.home) .path-stop .path-label,
-      :where(.home) .path-dot {
+      :where(.home) .chat.is-playing [data-ev].is-in {
         transition: none;
         animation: none;
       }

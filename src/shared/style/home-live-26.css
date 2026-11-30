@@ -1,19 +1,5 @@
 /* The live home page's rules, part 26 of 27: see home.css. */
 @layer components {
-  @media (min-width: 1100px) {
-    :where(.home) .foundation .fd-card.is-4 > .fd-mini {
-      grid-column: 1;
-    }
-
-    :where(.home) .foundation .fd-card.is-4 {
-      grid-template-rows: auto auto 1fr;
-    }
-
-    :where(.home) .foundation .fd-card.is-4 > .fd-pane {
-      grid-row: 1/4;
-    }
-  }
-
   :where(.home) .fd-files .d2 {
     color: var(--dark-faint);
     padding-inline-start: 2.1rem;
@@ -143,11 +129,6 @@
 
   :where(.home) .fd-card:hover:after {
     opacity: 1;
-  }
-
-  :where(.home) .fd-card > :not(.fd-line) {
-    z-index: 1;
-    position: relative;
   }
 
   :where(.home) .fd-json .in,

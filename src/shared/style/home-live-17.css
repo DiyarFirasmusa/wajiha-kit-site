@@ -223,9 +223,7 @@
         scale(calc(0.86 + var(--p, 1) * 0.14));
     }
   }
-
-  :where(.home) .vs-side,
-  :where(.home) .fd-core {
+  :where(.home) .vs-side {
     position: relative;
   }
 
@@ -260,13 +258,6 @@
         color-mix(in srgb, var(--dark-accent) 92%, var(--paper)) 20%,
         transparent
       );
-    }
-
-    :where(.home) .fd-core .float-card.is-next {
-      border-color: color-mix(in srgb, var(--dark-accent) 45.1%, transparent);
-      margin-inline-start: -7rem;
-      inset-block: calc(100% + 1.5rem) auto;
-      inset-inline-start: 50%;
     }
   }
 

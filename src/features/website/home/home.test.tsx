@@ -80,6 +80,16 @@ describe('HomePage', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent(t('home.kindBothTitle'));
   });
 
+  it('shows the foundation as a project tree whose four marked rows name the four cards', async () => {
+    const t = await renderHome('en');
+    const hub = (await screen.findByText(t('home.pane1Name'))).closest('.fd-hub');
+    expect(hub).not.toBeNull();
+    const rows = [...(hub?.querySelectorAll('.ft-row[data-n]') ?? [])];
+    expect(rows.map((row) => row.getAttribute('data-n'))).toEqual(['1', '3', '2', '4']);
+    expect(hub?.querySelectorAll('.fd-card')).toHaveLength(4);
+    expect(within(hub as HTMLElement).getByText('returns/')).toBeInTheDocument();
+  });
+
   it('copies the install message without its direction marks and says so', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

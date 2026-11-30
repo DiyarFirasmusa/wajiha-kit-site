@@ -8,14 +8,14 @@
   .top {
     position: fixed;
     inset-block-start: 0;
-    inset-inline: 0;
+    inset-inline: max(0px, calc(var(--edge) - var(--pad)));
     z-index: 10;
     display: flex;
     align-items: center;
     gap: clamp(0.5rem, 1.2vw, 1.25rem);
     height: var(--bar);
     /* Same edge as the page content (--edge, capped at 110rem wide screens in tokens.css). */
-    padding-inline: var(--edge);
+    padding-inline: var(--pad);
   }
 
   .brand {

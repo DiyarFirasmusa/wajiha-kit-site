@@ -5,7 +5,7 @@
 
 @layer components {
   .home {
-    --part-pad: clamp(3.5rem, 6vw, 5.5rem);
+    --part-pad: clamp(4rem, 8vw, 7rem);
   }
 
   .home > section[id]:not(#intro) {

@@ -1,7 +1,7 @@
 /* One vertical rhythm for the home page: every part has the same space above and below its content, so the
    gap between two parts is the same everywhere. Last in the home order, so it settles the paddings the older
-   rules gave each part (7rem and 5rem, 7rem and 4rem, 5.5rem, 3.5rem, ...). The hero keeps its own top: it
-   starts under the fixed header. */
+   rules gave each part (7rem and 5rem, 7rem and 4rem, 5.5rem, 3.5rem, ...). The hero is not part of it: it fills the first screen
+   under the fixed header, as before. */
 
 @layer components {
   .home {
@@ -10,10 +10,5 @@
 
   .home > section[id]:not(#intro) {
     padding-block: var(--part-pad);
-  }
-
-  .home > section#intro {
-    min-block-size: auto;
-    padding-block-end: var(--part-pad);
   }
 }

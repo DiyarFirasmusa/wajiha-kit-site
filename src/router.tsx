@@ -74,6 +74,7 @@ export function getRouter() {
     // its 404. The one canonical spelling is enforced earlier, in src/start.ts, and only for pages that exist.
     trailingSlash: 'preserve',
     scrollRestoration: true,
+    defaultViewTransition: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultCatchBoundary,

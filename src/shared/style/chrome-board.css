@@ -309,3 +309,36 @@
     border-block-end-color: color-mix(in srgb, var(--ivory) 40%, transparent);
   }
 }
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      view-transition-name: page;
+    }
+
+    .top {
+      view-transition-name: bar;
+    }
+
+    ::view-transition-old(page) {
+      animation: page-out 0.18s ease-in both;
+    }
+
+    ::view-transition-new(page) {
+      animation: page-in 0.42s var(--glide, ease) 0.06s both;
+    }
+
+    @keyframes page-out {
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes page-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+      }
+    }
+  }
+}

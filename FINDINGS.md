@@ -210,3 +210,17 @@ new options it needs: `ADDRESS = { prefixDefault: false, trailingSlash: true }` 
     and a handler on the links. The lint is right every time; copied markup needs reshaping, not disabling.
 60. **A timing test is flaky under load**: `selection-copy.test.tsx` failed once in a full run and passed three
     times alone and twice in full runs.
+61. **The axe tests measure a text that is still fading in.** A page with entry animations (opacity from 0) failed
+    the contrast rule now and then, depending on how long the load took: the same test passed and failed on the
+    same commit. The specs now wait until every animation that ends has finished (`getAnimations()`, infinite ones
+    ignored) before they analyse; the starters' axe specs got the same wait (plugin 1.19.0).
+62. **A header or logo that jumps was not checked by anything.** The foundation had a CLS test (the browser's
+    score) but nothing for the shifts the user sees: a bar that changes shape on scroll, a logo at another edge on
+    another page. `e2e/ui/steady-frame.spec.ts` compares the header's box before and after a scroll and the logo's
+    start edge across every page (direction-aware); the `layout-shift` and `one-layout` skills say how to look.
+63. **Dimming a block for "not yet" can fail contrast.** A step list that faded the steps not yet reached to 55%
+    opacity failed axe on the dimmed text. The state is carried by the node, the thread and the border instead;
+    opacity below 1 on text needs the contrast test, not just the eye.
+64. **A scrollable code box with nothing that says it scrolls looks cut off.** The guide's long commands scrolled
+    sideways on a phone (a focusable region), and a reader saw a command that ended in the middle of a word. They
+    wrap now; scrolling inside a box is for a data table, not a command someone has to read to the end.

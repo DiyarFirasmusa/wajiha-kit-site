@@ -123,45 +123,25 @@
       color: var(--white);
     }
 
-    /* A dot lights before the place you are or point at, and a line grows under it. */
-    .top-nav a::before {
-      content: '';
-      width: 0.375rem;
-      height: 0.375rem;
-      border-radius: 50%;
-      background: var(--turq);
-      opacity: 0;
-      transform: scale(0.4);
-      transition:
-        opacity 0.3s,
-        transform 0.3s;
+    /* One soft box glides to the link you point at, and rests on the part you are on (use-nav-glide.ts sets
+       --glide-start and --glide-end, the gaps in px from each side of the row). clip-path is paint only. */
+    .top-nav {
+      position: relative;
+      isolation: isolate;
     }
 
-    .top-nav a::after {
-      content: '';
+    .top-nav .nav-glide {
       position: absolute;
-      inset-block-end: 0.5rem;
-      inset-inline: 0;
-      height: 2px;
-      background: var(--turq);
-      transform-origin: 0 center;
-      transform: scaleX(0); /* physical-css-ok: grows from the start; RTL origin below */
-      transition: transform 0.4s var(--glide);
+      inset: -0.4rem -0.5rem;
+      z-index: -1;
+      border-radius: 0.625rem;
+      background: color-mix(in srgb, var(--ivory) 8%, transparent);
+      clip-path: inset(0 var(--glide-end, 100%) 0 var(--glide-start, 100%) round 0.625rem);
+      pointer-events: none;
     }
 
-    [dir='rtl'] .top-nav a::after {
-      transform-origin: 100% center;
-    }
-
-    .top-nav a:hover::before,
-    .top-nav a[aria-current]::before {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .top-nav a:hover::after,
-    .top-nav a[aria-current]::after {
-      transform: scaleX(1);
+    .top-nav a[aria-current] {
+      color: var(--turq-lit);
     }
 
     /* The number before each part of the home page (chrome-console.css). */
@@ -282,17 +262,9 @@
     }
   }
 
-  /* Pointing at a link: its one line grows (softer than the line of the part you are on) and the dot and number
-     light up. One line only, so the part you are on never shows two. */
-  .top-nav a:hover:not([aria-current])::after {
-    opacity: 0.55;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .top-nav a::after {
-      transition:
-        transform 0.4s var(--glide),
-        opacity 0.3s;
+  @media (width >= 80rem) and (prefers-reduced-motion: no-preference) {
+    .top-nav .nav-glide {
+      transition: clip-path 0.35s var(--glide);
     }
   }
 }
@@ -301,9 +273,12 @@
 @layer components {
   @media (width >= 80rem) {
     .top-home .top-nav a,
-    .top-home .top-nav a:hover,
-    .top-home .top-nav a[aria-current] {
+    .top-home .top-nav a:hover {
       color: inherit;
+    }
+
+    .top-home .top-nav a[aria-current] {
+      color: var(--turq-lit);
     }
   }
 }

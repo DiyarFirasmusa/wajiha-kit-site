@@ -1,0 +1,32 @@
+/* The home page on a phone. Last in the home order, so it settles what the older rules drew for narrow screens:
+   the steps of "how it works" stack (the console above its words, at a readable size, not a 8.5rem thumbnail
+   beside them), and the commands of the install message wrap inside their box instead of running out of it. */
+
+@layer components {
+  @media (max-width: 620px) {
+    .home .path-stop {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    .home .path-picture {
+      height: 16.5rem;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .home .path-picture::before,
+    .home .path-picture::after {
+      display: none;
+    }
+
+    .home .msg-command,
+    .home .start-text .msg-command {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow-x: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+}

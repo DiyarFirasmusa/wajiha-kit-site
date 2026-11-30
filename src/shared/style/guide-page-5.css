@@ -132,6 +132,7 @@
     @media (width >= 56.25rem) {
       .doc {
         grid-template-columns: 18rem minmax(0, 1fr);
+        padding-inline: var(--edge);
       }
 
       .doc .tree {
@@ -143,7 +144,7 @@
       }
 
       .doc .tree nav {
-        padding: 0.25rem 1.25rem 2rem;
+        padding: 0.25rem 1.25rem 2rem 0;
         height: calc(100% - 1rem);
       }
     }

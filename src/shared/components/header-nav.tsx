@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navItemFor, type PageRoute } from '@/config/nav.config';
+import { useNavGlide } from '@/shared/hooks/use-nav-glide';
 import type { Locale } from '@/shared/lib/i18n/languages';
 
 /** The parts of the home page, in its order, each named with the number its own mark carries. */
@@ -49,6 +51,8 @@ interface HeaderNavProps {
  */
 export function HeaderNav({ locale, isHome, isOpen, reading, onNavigate }: HeaderNavProps) {
   const { t } = useTranslation();
+  const navRef = useRef<HTMLElement>(null);
+  useNavGlide(navRef);
   const page = (to: PageRoute, shown: Shown) => {
     const item = navItemFor(to);
     return (
@@ -67,11 +71,13 @@ export function HeaderNav({ locale, isHome, isOpen, reading, onNavigate }: Heade
 
   return (
     <nav
+      ref={navRef}
       id="site-nav"
       aria-label={t('nav.main')}
       className="top-nav"
       data-open={isOpen ? 'true' : undefined}
     >
+      <span className="nav-glide" aria-hidden="true" />
       <div>
         {HOME_PARTS.map((part, index) => {
           const shown: Shown = isHome ? 'both' : 'phone';

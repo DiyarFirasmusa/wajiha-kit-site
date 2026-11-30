@@ -189,7 +189,8 @@
   --sub: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
   --title: clamp(2.125rem, 0.5rem + min(3.9vw, 6.4vh), 4.75rem);
   /* The page's side margin; the header, the footer and every part line up on it. */
-  --edge: clamp(1.25rem, 4.2vw, 4.75rem);
+  --pad: clamp(1.25rem, 4.2vw, 4.75rem);
+  --edge: var(--pad);
   /* The header's height. The header is fixed, as it was: a page's top padding adds it. */
   --bar: 76px;
   --guide: 52px;

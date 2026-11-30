@@ -36,14 +36,7 @@ export function CommandBox({ command, message = false }: CommandBoxProps) {
 
   return (
     <div className={cx('command', message && 'is-message')} dir={message ? 'auto' : 'ltr'}>
-      {/* On a phone a one-line command scrolls sideways (as on the live site), so the keyboard can reach it and its
-          region is named. */}
-      <code
-        ref={code}
-        tabIndex={message ? undefined : 0}
-        role={message ? undefined : 'region'}
-        aria-label={message ? undefined : command}
-      >
+      <code ref={code}>
         {message
           ? command.split('\n').map((line, index) => {
               const isCommand = COMMAND_LINE.test(clipboardText(line));

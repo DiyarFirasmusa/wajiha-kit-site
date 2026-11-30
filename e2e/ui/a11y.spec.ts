@@ -47,6 +47,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     test.skip(!isMobile, 'phone only');
     await open('');
     await page.getByRole('button', { name: t('nav.openMenu') }).click();
+    await page.waitForFunction(SETTLED);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();

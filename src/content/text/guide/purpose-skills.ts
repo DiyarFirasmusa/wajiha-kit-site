@@ -262,6 +262,26 @@ export const skillPurpose: Record<string, Purpose> = {
       'مسار يحتاج إلى رمز، أو دخول موحد (تسجيل دخول واحد لعدة خدمات)، أو طرف ثالث، على جهازك أو في بيئة الاختبار (نسخة من التطبيق تستخدم للاختبار).',
     ),
   },
+  'layout-shift': {
+    why: t(
+      'A page that jumps is hard to read and to trust. Some jumps the browser scores (late images, fonts), and some it does not but a visitor sees at once: a header that changes shape when you scroll, a logo that sits at another edge on the next page.',
+      'الصفحة التي تقفز يصعب قراءتها والوثوق بها. بعض القفزات يحسبها المتصفح (صور وخطوط متأخرة)، وبعضها لا يحسبها لكن الزائر يراها فورا: هدر يتغير شكله عند السكرول، أو شعار على حافة مختلفة في الصفحة التالية.',
+    ),
+    when: t(
+      'You say the page jumps, moves or is not smooth, or the header changes when you scroll.',
+      'تقول إن الصفحة تقفز أو تتحرك أو غير سلسة، أو إن الهدر يتغير عند السكرول.',
+    ),
+  },
+  'one-layout': {
+    why: t(
+      'A site that feels like several sites glued together loses trust. One layout means one header, one side edge and one maximum width, so going from one page to another feels like the same room.',
+      'الموقع الذي يبدو كعدة مواقع ملصوقة ببعضها يفقد الثقة. التخطيط الواحد يعني هدرا واحدا وحافة جانبية واحدة وعرضا أقصى واحدا، فيبدو الانتقال بين الصفحات كأنك في الغرفة نفسها.',
+    ),
+    when: t(
+      'The header, the footer and the sections do not share the same width, or a kind of page looks like another site.',
+      'الهدر والفوتر والأقسام ليست بنفس العرض، أو نوع من الصفحات يبدو كموقع آخر.',
+    ),
+  },
   'commit-push': {
     why: t(
       'Mistakes in git (the tool that stores the versions of your work) are visible to everyone. This skill saves a version (commits) only after your yes, only on the task’s own branch, and stops at a link.',

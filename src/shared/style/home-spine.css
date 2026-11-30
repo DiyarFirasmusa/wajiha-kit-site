@@ -110,27 +110,19 @@
     line-height: 1.7;
   }
 
-  .home .zz-num {
-    display: inline-grid;
-    place-items: center;
+  .home .zz-dot {
     flex: none;
-    inline-size: 2rem;
-    block-size: 2rem;
-    border-radius: 0.55rem;
-    font: 600 1rem / 1 var(--latin);
-    transition:
-      background-color 0.35s,
-      color 0.35s;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
   }
 
-  .home .zz-num.is-you {
+  .home .zz-dot.is-you {
     background: var(--accent-fill);
-    color: var(--paper-ink);
   }
 
-  .home .zz-num.is-ai {
+  .home .zz-dot.is-ai {
     background: var(--turq);
-    color: var(--paper-ink);
   }
 
   .home .zz-cw:hover .path-picture {
@@ -190,14 +182,30 @@
   .home .zz-node.is-pair {
     --nt: var(--turq);
     inline-size: auto;
-    min-inline-size: 4.5rem;
-    padding-inline: 0.6rem;
+    padding: 0.3rem;
     border-radius: 999px;
     font-size: 0.9375rem;
   }
 
+  .home .zz-node.is-pair span {
+    display: flex;
+    gap: 0.3rem;
+    font-size: 0;
+  }
+
   .home .zz-node.is-pair i {
+    display: grid;
+    place-items: center;
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--ivory) 10%, transparent);
+    color: var(--faint);
+    font-size: 0.9375rem;
     font-style: normal;
+    transition:
+      background-color 0.35s,
+      color 0.35s;
   }
 
   .home .zz-row.is-lit .zz-node.is-pair {
@@ -207,11 +215,13 @@
   }
 
   .home .zz-row.is-lit .zz-node.is-pair .is-you {
-    color: var(--accent);
+    background: var(--accent-fill);
+    color: var(--paper-ink);
   }
 
   .home .zz-row.is-lit .zz-node.is-pair .is-ai {
-    color: var(--turq-lit);
+    background: var(--turq);
+    color: var(--paper-ink);
   }
 
   .home .zz-row.is-on .zz-node.is-pair {
@@ -236,22 +246,26 @@
     overflow: hidden;
   }
 
-  /* The head of the fill: a lit dot that walks down the thread as the page scrolls. */
+  /* The head of the fill: an arrow that glides down the thread as the page scrolls. */
   .home .zz-head {
     position: absolute;
     z-index: 3;
     inset-block-start: var(--st, 4rem);
-    inset-inline-start: calc(50% - 0.4375rem);
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    border-radius: 50%;
-    background: var(--ivory);
-    box-shadow:
-      0 0 0 4px color-mix(in srgb, var(--turq) 35%, transparent),
-      0 0 18px color-mix(in srgb, var(--turq) 70%, transparent);
-    transform: translateY(calc(var(--p, 0) * var(--sh, 20rem) - 0.4375rem));
+    inset-inline-start: calc(50% - 0.8rem);
+    inline-size: 1.6rem;
+    block-size: 2.2rem;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--turq) 85%, transparent));
+    transform: translateY(calc(var(--p, 0) * var(--sh, 20rem) - 1.9rem));
     pointer-events: none;
     will-change: transform;
+  }
+
+  .home .zz-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ivory);
+    clip-path: polygon(36% 0, 64% 0, 64% 52%, 100% 52%, 50% 100%, 0 52%, 36% 52%);
   }
 
   .home .zz-fill {
@@ -468,7 +482,7 @@
     }
 
     .home .zz-head {
-      inset-inline-start: calc(1.05rem - 0.4375rem);
+      inset-inline-start: calc(1.05rem - 0.8rem);
     }
 
     .home .zz {
@@ -481,12 +495,6 @@
 
     .home .zz-d {
       font-size: 0.9375rem;
-    }
-
-    .home .zz-num {
-      inline-size: 1.6rem;
-      block-size: 1.6rem;
-      font-size: 0.8125rem;
     }
 
     .home .zz .path-picture.pp {

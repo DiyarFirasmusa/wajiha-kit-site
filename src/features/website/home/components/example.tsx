@@ -114,9 +114,7 @@ export function Example() {
               <div className="zz-item">
                 <div className="zz-words">
                   <p className="zz-wh">
-                    <b className={cx('zz-num', yours ? 'is-you' : 'is-ai')} dir="ltr">
-                      {index + 1}
-                    </b>
+                    <i className={cx('zz-dot', yours ? 'is-you' : 'is-ai')} aria-hidden="true" />
                     <strong>{t(name)}</strong>
                   </p>
                   <p className="zz-d">{t(text)}</p>

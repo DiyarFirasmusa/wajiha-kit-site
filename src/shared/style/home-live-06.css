@@ -1,42 +1,5 @@
 /* The live home page's rules, part 6 of 27: see home.css. */
 @layer components {
-  :where(.home) .path-dot {
-    z-index: 1;
-    background: var(--void, var(--board-main));
-    width: 1.875rem;
-    height: 1.875rem;
-    color: var(--faint);
-    font: 600 0.875rem / 1 var(--latin);
-    border: 1px solid color-mix(in srgb, var(--dark-ivory) 25.1%, transparent);
-    border-radius: 50%;
-    place-items: center;
-    transition:
-      background-color 0.4s,
-      border-color 0.4s,
-      color 0.4s,
-      scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    display: grid;
-    position: relative;
-  }
-
-  :where(.home) .path .path-dot {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--paper-ink);
-  }
-
-  :where(.home) .path .path-stop:nth-child(n + 5) .path-dot {
-    border-color: var(--turq, var(--dark-turq));
-    background: var(--turq, var(--dark-turq));
-  }
-
-  :where(.home) .path-label strong {
-    color: var(--white, var(--paper));
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
   :where(.home) .start-split {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
@@ -201,18 +164,6 @@
     position: static;
   }
 
-  @media (max-width: 1100px) {
-    :where(.home) .path {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: 2.5rem;
-    }
-
-    :where(.home) .path:before,
-    :where(.home) .path:after {
-      display: none;
-    }
-  }
-
   @media (max-width: 900px) {
     :where(.home) .start-split {
       grid-template-columns: minmax(0, 1fr);
@@ -224,18 +175,6 @@
   }
 
   @media (max-width: 620px) {
-    :where(.home) .path {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.75rem;
-    }
-
-    :where(.home) .path-stop {
-      text-align: start;
-      grid-template-columns: 8.5rem minmax(0, 1fr);
-      place-items: start stretch;
-      gap: 1rem;
-    }
-
     :where(.home) .path-picture {
       height: 7.5rem;
       padding: 0.5rem;
@@ -245,14 +184,6 @@
     :where(.home) .path-picture > * {
       min-width: 0;
       max-width: 100%;
-    }
-
-    :where(.home) .path-label {
-      justify-items: start;
-    }
-
-    :where(.home) .path-label p {
-      max-width: none;
     }
 
     :where(.home) .show-tabs {
@@ -286,14 +217,6 @@
     :where(.home) .builds.is-live .show-panel:not([data-hidden]) .browser {
       animation: 0.7s cubic-bezier(0.16, 1, 0.3, 1) both home-show-window;
     }
-  }
-
-  :where(.home) .path-label p {
-    max-width: 16rem;
-    color: var(--muted);
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.65;
   }
 
   .home > section {

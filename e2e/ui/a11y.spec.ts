@@ -8,11 +8,23 @@ const TARGETS = [
   { name: '404', path: NOT_FOUND_PATH },
 ];
 
+/** Every animation that ends (not the ones that loop) has finished. */
+const SETTLED = () =>
+  document
+    .getAnimations()
+    .every(
+      (animation) =>
+        animation.effect?.getComputedTiming().endTime === Infinity ||
+        animation.playState === 'finished',
+    );
+
 test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   for (const target of TARGETS) {
     test(`${target.name}`, async ({ page, open }) => {
       await open(target.path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      // axe reads the colours on screen: a text that is still fading in would be measured half transparent.
+      await page.waitForFunction(SETTLED);
 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

@@ -1,40 +1,65 @@
+import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConsoleHead } from '@/shared/components/console/console-head';
 import { cx } from '@/shared/utils/cx';
 import { BRANCH, PROJECT } from '../home-data';
 import { useAlive } from '../hooks/use-alive';
 import { useConsoleLabels } from '../hooks/use-console-labels';
-import { useRoad } from '../hooks/use-road';
+import { useSpine } from '../hooks/use-spine';
 import { PartHead } from './part-head';
 import { StopPicture } from './stop-picture';
 
-// One road per page: a fixed id for its colour.
-const GRADIENT = 'road-ink';
-
+/** Steps 1, 2, 3 and 6 are yours (you send, answer, approve, decide); 4 and 5 are Claude's work. */
 const STOPS = [
-  { name: 'home.stop1', text: 'home.stop1Text' },
-  { name: 'home.stop2', text: 'home.stop2Text' },
-  { name: 'home.stop3', text: 'home.stop3Text' },
-  { name: 'home.stop4', text: 'home.stop4Text' },
-  { name: 'home.stop5', text: 'home.stop5Text' },
-  { name: 'home.stop6', text: 'home.stop6Text' },
+  { name: 'home.stop1', text: 'home.stop1Text', yours: true },
+  { name: 'home.stop2', text: 'home.stop2Text', yours: true },
+  { name: 'home.stop3', text: 'home.stop3Text', yours: true },
+  { name: 'home.stop4', text: 'home.stop4Text', yours: false },
+  { name: 'home.stop5', text: 'home.stop5Text', yours: false },
+  { name: 'home.stop6', text: 'home.stop6Text', yours: true },
 ] as const;
 
+/** Where an arrow key, Home or End takes the focus from a node: the step to go to, or undefined for any other key. */
+function stepAfterKey(key: string, step: number): number | undefined {
+  switch (key) {
+    case 'ArrowDown':
+    case 'ArrowRight':
+    case 'ArrowLeft':
+      return Math.min(STOPS.length - 1, step + 1);
+    case 'ArrowUp':
+      return Math.max(0, step - 1);
+    case 'Home':
+      return 0;
+    case 'End':
+      return STOPS.length - 1;
+    default:
+      return undefined;
+  }
+}
+
 /**
- * "How it works" (the live site's Example): six steps in two rows of Wajiha consoles, joined by one line that draws
- * with the scroll (useRoad, the live road.ts), with an arrow walking it once it is whole.
+ * "How it works": six steps on one thread. A line runs down the middle and fills as you scroll; its numbered nodes
+ * light as it passes them (orange where the step is yours, turquoise where Claude works) and the console of the step
+ * being read is alive. Consoles stand at their own size on the two sides of the thread, each beside its words. A
+ * node (click or arrow keys) scrolls to its step. On a phone the thread moves to
+ * the start edge and everything stacks on one side.
  */
 export function Example() {
   const { t } = useTranslation();
   const labels = useConsoleLabels();
-  const { ref, alive } = useAlive<HTMLOListElement>();
-  const road = useRoad(ref);
-  const path = road.road?.d;
-  // The walker follows the line: offset-path goes through CSSOM (the CSP refuses style attributes).
-  const walker = (element: SVGPathElement | null): void => {
-    if (element && path) {
-      element.style.setProperty('offset-path', `path('${path}')`);
+  const { ref, alive } = useAlive<HTMLDivElement>();
+  const { spine, fill, lit, go } = useSpine(ref);
+  const reading = Math.max(0, lit - 1);
+
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
+    const target = stepAfterKey(event.key, step);
+    if (target === undefined) {
+      return;
     }
+    event.preventDefault();
+    const nodes = event.currentTarget.closest('ol')?.querySelectorAll<HTMLElement>('.zz-node');
+    nodes?.[target]?.focus({ preventScroll: true });
+    go(target);
   };
 
   return (
@@ -46,66 +71,52 @@ export function Example() {
         title={t('home.exampleTitle')}
         lead={t('home.exampleLead')}
       />
-      <ol ref={ref} className="column path" data-alive={alive ? '' : undefined}>
-        <li className="path-track" role="presentation" aria-hidden="true">
-          <i />
-        </li>
-        <li className="path-wave" role="presentation" aria-hidden="true">
-          {road.road && (
-            <svg
-              width={road.road.width}
-              height={road.road.height}
-              viewBox={`0 0 ${String(road.road.width)} ${String(road.road.height)}`}
+      <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
+        <div ref={spine} className="zz-spine" aria-hidden="true">
+          <i ref={fill} className="zz-fill" />
+        </div>
+        <ol className="zz-rows">
+          {STOPS.map(({ name, text, yours }, index) => (
+            <li
+              key={name}
+              className={cx('zz-row', index < lit && 'is-lit', index === reading && 'is-on')}
+              data-side={index % 2 === 0 ? 'a' : 'b'}
+              data-n={index + 1}
+              aria-current={index === reading ? 'step' : undefined}
             >
-              <defs>
-                <linearGradient
-                  id={GRADIENT}
-                  gradientUnits="userSpaceOnUse"
-                  x1="0"
-                  y1={road.road.from}
-                  x2="0"
-                  y2={road.road.to}
-                >
-                  <stop offset="0" className="road-you" />
-                  <stop offset="1" className="road-claude" />
-                </linearGradient>
-              </defs>
-              <path className="road-base is-one" d={road.road.d} pathLength={1} />
-              <path ref={road.ink} className="road-ink is-one" d={road.road.d} pathLength={1} />
-              <circle className="road-start" cx={road.road.begin.x} cy={road.road.begin.y} r="5" />
-              {road.road.heads.map((head, index) => (
-                <path
-                  key={`${String(head.x)}-${String(head.y)}`}
-                  ref={road.headRef(index)}
-                  className={cx('road-head', head.yours && 'is-you')}
-                  d="M-6 -7 Q4 0 -6 7"
-                  transform={`translate(${String(head.x)} ${String(head.y)}) rotate(${String(head.turn)})`}
-                />
-              ))}
-              <path ref={walker} className="road-walker" d="M-7 -8 L7 0 L-7 8 L-3 0 Z" />
-            </svg>
-          )}
-        </li>
-        {STOPS.map(({ name, text }, index) => (
-          <li
-            key={name}
-            className={cx('path-stop', index === 0 && 'is-current')}
-            aria-current={index === 0 ? 'step' : undefined}
-          >
-            <div ref={road.windowRef(index)} className="path-picture pp" aria-hidden="true">
-              <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />
-              <StopPicture step={index} />
-            </div>
-            <div ref={index === 2 ? road.words : undefined} className="path-label">
-              <span ref={road.dotRef(index)} className="path-dot" dir="ltr">
-                {index + 1}
-              </span>
-              <strong>{t(name)}</strong>
-              <p>{t(text)}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+              <button
+                type="button"
+                className={cx('zz-node', yours ? 'is-you' : 'is-ai')}
+                aria-label={`${String(index + 1)} ${t(name)}`}
+                onClick={() => go(index)}
+                onKeyDown={(event) => onKey(event, index)}
+              >
+                <span dir="ltr">{index + 1}</span>
+              </button>
+              <div className="zz-item">
+                <div className="zz-words">
+                  <p className="zz-wh">
+                    <b className={cx('zz-num', yours ? 'is-you' : 'is-ai')} dir="ltr">
+                      {index + 1}
+                    </b>
+                    <strong>{t(name)}</strong>
+                  </p>
+                  <p className="zz-d">{t(text)}</p>
+                </div>
+                <div className="zz-cw">
+                  <div
+                    className={cx('path-picture pp', index === reading && 'is-on')}
+                    aria-hidden="true"
+                  >
+                    <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />
+                    <StopPicture step={index} />
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

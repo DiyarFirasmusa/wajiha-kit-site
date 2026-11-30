@@ -80,8 +80,7 @@
 
   @media (hover: hover) {
     :where(.home) .chat.chat:hover,
-    :where(.home) .browser.browser:hover,
-    :where(.home) .path-stop:hover .path-picture.path-picture {
+    :where(.home) .browser.browser:hover {
       box-shadow: none;
       border-color: color-mix(in srgb, var(--dark-ivory) 30.2%, transparent);
     }

@@ -90,6 +90,18 @@ describe('HomePage', () => {
     expect(within(hub as HTMLElement).getAllByText('returns/').length).toBeGreaterThan(1);
   });
 
+  it('tells how it works as six steps on one thread, each node named by its step', async () => {
+    const t = await renderHome('en');
+    const heading = await screen.findByText(t('home.exampleTitle'));
+    const part = heading.closest('section');
+    expect(part).not.toBeNull();
+    const nodes = within(part as HTMLElement).getAllByRole('button', { name: /^[1-6] / });
+    expect(nodes).toHaveLength(6);
+    expect(nodes[0]).toHaveAccessibleName(`1 ${t('home.stop1')}`);
+    expect(nodes[5]).toHaveAccessibleName(`6 ${t('home.stop6')}`);
+    expect(part?.querySelectorAll('.zz-row')).toHaveLength(6);
+  });
+
   it('copies the install message without its direction marks and says so', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

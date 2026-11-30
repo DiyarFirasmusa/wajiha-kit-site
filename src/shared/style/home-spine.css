@@ -1,0 +1,447 @@
+/* "How it works": six steps on one thread (Example, use-spine.ts). A line runs between the first and last node
+   (--st, --sh set by the hook) and fills as the page scrolls (--p); each row is the words of a step beside its
+   console, on the two sides of the thread (a phone: one side). Last in the home order, so it settles the box of the
+   drawings (.path-picture) the older rules made for a thumbnail. */
+
+@layer components {
+  .home .zz {
+    --step: 8.5rem;
+    --ph: 14rem;
+    --z: 1.15;
+    --cwid: 22rem;
+    position: relative;
+    padding-block-start: 0.2rem;
+  }
+
+  .home .zz-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
+    grid-auto-rows: var(--step);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home .zz-row {
+    display: contents;
+  }
+
+  .home .zz-row[data-side='a'] > .zz-item {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) var(--cwid);
+  }
+
+  .home .zz-row[data-side='b'] > .zz-item {
+    grid-column: 3;
+    grid-template-columns: var(--cwid) minmax(0, 1fr);
+  }
+
+  .home .zz-item {
+    display: grid;
+    grid-row: calc(var(--i, 0) + 1) / span 2;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .home .zz-row[data-n='1'] > * {
+    --i: 0;
+  }
+
+  .home .zz-row[data-n='2'] > * {
+    --i: 1;
+  }
+
+  .home .zz-row[data-n='3'] > * {
+    --i: 2;
+  }
+
+  .home .zz-row[data-n='4'] > * {
+    --i: 3;
+  }
+
+  .home .zz-row[data-n='5'] > * {
+    --i: 4;
+  }
+
+  .home .zz-row[data-n='6'] > * {
+    --i: 5;
+  }
+
+  .home .zz-row[data-side='a'] .zz-words {
+    order: 1;
+  }
+
+  .home .zz-row[data-side='a'] .zz-cw {
+    order: 2;
+  }
+
+  .home .zz-row[data-side='b'] .zz-cw {
+    order: 1;
+  }
+
+  .home .zz-row[data-side='b'] .zz-words {
+    order: 2;
+  }
+
+  .home .zz-row > .zz-node {
+    grid-column: 2;
+    grid-row: calc(var(--i, 0) + 1) / span 2;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .home .zz-words {
+    display: grid;
+    gap: 0.55rem;
+    align-content: center;
+  }
+
+  .home .zz-wh {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .home .zz-wh strong {
+    color: var(--ivory);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .home .zz-d {
+    margin: 0;
+    color: var(--faint);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .home .zz-num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border-radius: 0.45rem;
+    font: 600 0.8125rem / 1 var(--latin);
+    transition:
+      background-color 0.35s,
+      color 0.35s;
+  }
+
+  .home .zz-num.is-you {
+    background: var(--accent-fill);
+    color: var(--paper-ink);
+  }
+
+  .home .zz-num.is-ai {
+    background: var(--turq);
+    color: var(--paper-ink);
+  }
+
+  /* The dashed link from a console to its node, solid and turquoise once the thread has passed the step. */
+  .home .zz-cw {
+    position: relative;
+  }
+
+  .home .zz-cw::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 1.6rem;
+    border-block-start: 1.5px dashed color-mix(in srgb, var(--ivory) 30%, transparent);
+    transition: border-color 0.35s;
+  }
+
+  .home .zz-row[data-side='a'] .zz-cw::after {
+    inset-inline-end: -1.6rem;
+  }
+
+  .home .zz-row[data-side='b'] .zz-cw::after {
+    inset-inline-start: -1.6rem;
+  }
+
+  .home .zz-row.is-lit .zz-cw::after {
+    border-block-start-style: solid;
+    border-color: var(--turq);
+  }
+
+  .home .zz-row.is-on .path-picture {
+    border-color: color-mix(in srgb, var(--turq) 55%, transparent);
+  }
+
+  .home .zz-item:hover .path-picture {
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+
+  /* The nodes on the thread: orange where the step is yours, turquoise where Claude works. */
+  .home .zz-node {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    padding: 0;
+    border: 1.5px solid color-mix(in srgb, var(--ivory) 28%, transparent);
+    border-radius: 0.6rem;
+    background: var(--board-main);
+    color: var(--faint);
+    font: 600 0.875rem / 1 var(--latin);
+    cursor: pointer;
+    transition:
+      background-color 0.35s,
+      color 0.35s,
+      border-color 0.35s,
+      transform 0.35s;
+  }
+
+  .home .zz-node.is-you {
+    --nt: var(--accent-fill);
+  }
+
+  .home .zz-node.is-ai {
+    --nt: var(--turq);
+  }
+
+  .home .zz-row.is-lit .zz-node {
+    border-color: var(--nt);
+    background: var(--nt);
+    color: var(--paper-ink);
+  }
+
+  .home .zz-row.is-on .zz-node {
+    transform: scale(1.15);
+  }
+
+  .home .zz-node::after {
+    content: '';
+    position: absolute;
+    inset: -0.45rem;
+    border: 2px solid var(--nt, var(--turq));
+    border-radius: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .home .zz-node:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* The thread itself. */
+  .home .zz-spine {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: var(--st, 4rem);
+    inset-inline-start: calc(50% - 1.5px);
+    inline-size: 3px;
+    block-size: var(--sh, 20rem);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ivory) 14%, transparent);
+    overflow: hidden;
+  }
+
+  .home .zz-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(in oklab 180deg, var(--accent), var(--ivory) 50%, var(--turq));
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
+    will-change: transform;
+  }
+
+  /* The consoles stand at their own size (the older rules sized them as thumbnails). */
+  .home .zz .path-picture.pp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    block-size: var(--ph, 15rem);
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    translate: none;
+    box-shadow: none;
+    transition:
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+
+  .home .zz .path-picture.pp::before,
+  .home .zz .path-picture.pp::after {
+    content: none;
+    display: none;
+  }
+
+  .home .zz .path-picture.pp > .wj-head {
+    flex: none;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--dark-ivory) 7.8%, transparent);
+  }
+
+  .home .zz .path-picture.pp > .wj-head :is(.wj-clock, .wj-line) {
+    display: none;
+  }
+
+  .home .zz .path-picture.pp > .pp-body {
+    flex: 1;
+    zoom: var(--z, 1.3);
+    padding: 0.9rem 1rem;
+  }
+
+  .home .zz .pp .wj-busy {
+    display: none;
+  }
+
+  .home .zz .pp.is-on .wj-busy {
+    display: inline;
+  }
+
+  .home .zz .pp.is-on .wj-ready {
+    display: none;
+  }
+
+  .home .zz .pp.is-on .wj-state {
+    color: var(--ivory);
+  }
+
+  .home .zz .pp.is-on .wj-state i {
+    background: var(--turq);
+  }
+
+  .home .zz .pp .pp-tool + .pp-tool,
+  .home .zz .pp .pp-options li + li,
+  .home .zz .pp .pp-files li + li,
+  .home .zz .pp .pp-checks li + li {
+    --o: 1;
+  }
+
+  .home .zz .pp .pp-options li + li + li,
+  .home .zz .pp .pp-files li + li + li,
+  .home .zz .pp .pp-checks li + li + li {
+    --o: 2;
+  }
+
+  /* Only the console of the step being read plays, and only while the part is on screen (data-alive). */
+  @media (prefers-reduced-motion: no-preference) {
+    .home .zz-row.is-on .zz-node::after {
+      animation: home-zz-ring 2.4s ease-out infinite;
+      animation-play-state: var(--play, running);
+    }
+
+    .home
+      .zz[data-alive]
+      .pp.is-on
+      :is(.pp-tool, .pp-options li, .pp-node, .pp-files li, .pp-checks li) {
+      animation: 6s infinite home-pp-in;
+      animation-play-state: var(--play, running);
+      animation-delay: calc(var(--o, 0) * 0.35s);
+    }
+
+    .home .zz[data-alive] .pp.is-on .pp-options .is-pick {
+      animation: 6s infinite home-pp-pick;
+      animation-play-state: var(--play, running);
+    }
+
+    .home .zz[data-alive] .pp.is-on .pp-map svg {
+      animation: 6s infinite home-pp-draw;
+      animation-play-state: var(--play, running);
+    }
+
+    .home .zz[data-alive] .pp.is-on :is(.pp-yes, .pp-ready, .pp-buttons .is-yes) {
+      animation: 6s infinite home-pp-late;
+      animation-play-state: var(--play, running);
+    }
+
+    .home .zz[data-alive] .pp.is-on .pp-progress i {
+      animation: 6s cubic-bezier(0.4, 0, 0.2, 1) infinite home-pp-fill;
+      animation-play-state: var(--play, running);
+    }
+
+    .home .zz[data-alive] .pp.is-on .pp-input span {
+      transform-origin: 0;
+      animation: 6s steps(8, end) infinite home-pp-type;
+      animation-play-state: var(--play, running);
+    }
+
+    [dir='rtl'] .home .zz[data-alive] .pp.is-on .pp-input span {
+      transform-origin: 100%;
+    }
+
+    .home .zz[data-alive] .pp.is-on .pp-bars i {
+      transform-origin: bottom;
+      animation: 6s infinite home-pp-grow;
+      animation-play-state: var(--play, running);
+    }
+  }
+
+  @keyframes home-zz-ring {
+    0% {
+      opacity: 0.7;
+      transform: scale(0.7);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.25);
+    }
+  }
+
+  /* On a phone: the thread at the start edge, every step stacked on one side, the console above its words. */
+  @media (max-width: 56.25rem) {
+    .home .zz {
+      --ph: auto;
+      padding-block-start: 2.6rem;
+    }
+
+    .home .zz-rows {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      grid-auto-rows: auto;
+      row-gap: 1.75rem;
+    }
+
+    .home .zz-row > .zz-item,
+    .home .zz-row[data-side] > .zz-item {
+      grid-column: 2;
+      grid-row: auto;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.9rem;
+    }
+
+    .home .zz-row > .zz-node {
+      grid-column: 1;
+      grid-row: auto;
+      align-self: start;
+      justify-self: start;
+      margin-block-start: 0.2rem;
+    }
+
+    .home .zz-row .zz-cw,
+    .home .zz-row[data-side] .zz-cw {
+      order: 1;
+    }
+
+    .home .zz-row .zz-words,
+    .home .zz-row[data-side] .zz-words {
+      order: 2;
+    }
+
+    .home .zz-cw::after {
+      display: none;
+    }
+
+    .home .zz-spine {
+      inset-inline-start: calc(1.05rem - 1.5px);
+    }
+
+    .home .zz .path-picture.pp {
+      block-size: 13.5rem;
+    }
+  }
+}

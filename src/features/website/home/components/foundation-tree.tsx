@@ -10,7 +10,7 @@ export function FoundationTree() {
   const { t, i18n } = useTranslation();
   const dir = i18n.dir();
   return (
-    <div className="ft-tree" dir="ltr" aria-hidden="true">
+    <div className="ft-tree" dir="ltr" aria-hidden="true" data-pin-i="0">
       <p className="fd-tab">
         <i className="is-dir" />
         src

@@ -71,13 +71,13 @@ describe('HomePage', () => {
     const t = await renderHome('en');
     const website = await screen.findByRole('tab', { name: t('home.kindWebsiteTab') });
     expect(website).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(t('home.kindWebsiteTitle'));
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'kind-website');
 
     await user.click(screen.getByRole('tab', { name: t('home.kindDashboardTab') }));
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(t('home.kindDashboardTitle'));
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'kind-dashboard');
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: t('home.kindBothTab') })).toHaveFocus();
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(t('home.kindBothTitle'));
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'kind-fullstack');
   });
 
   it('shows the foundation as a project tree whose four marked rows name the four cards', async () => {

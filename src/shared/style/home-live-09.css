@@ -187,38 +187,6 @@
     align-items: center;
   }
 
-  :where(.home) .hero-phone {
-    color: var(--ivory);
-    background: color-mix(in srgb, var(--dark-turq) 7.8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--dark-turq) 50.2%, transparent);
-    border-radius: 1rem;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    margin: 1.25rem 0 0;
-    padding: 0.9rem 1.1rem;
-    font-size: 0.9375rem;
-    display: none;
-  }
-
-  :where(.home) .hero-phone button {
-    border: 1px solid var(--turq);
-    min-height: 2.75rem;
-    color: var(--turq);
-    font: inherit;
-    cursor: pointer;
-    background: 0 0;
-    border-radius: 999px;
-    padding-inline: 1.1rem;
-    font-weight: 600;
-  }
-
-  @media (max-width: 768px) {
-    :where(.home) .hero-phone {
-      display: flex;
-    }
-  }
-
   :where(.home) .hero-copy .eyebrow svg {
     width: 3rem;
     height: 3rem;
@@ -243,28 +211,6 @@
       color-mix(in srgb, var(--sec) 24%, transparent),
       transparent
     );
-  }
-
-  :where(.home) .hero-phone {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-  }
-
-  :where(.home) .hero-phone strong {
-    font-size: 1.0625rem;
-  }
-
-  :where(.home) .hero-phone button {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--paper-ink);
-    margin-block-start: 0.5rem;
-  }
-
-  :where(.home) .hero-phone a {
-    color: var(--ivory);
-    padding-block: 0.6rem;
   }
 
   @media (max-width: 768px) {

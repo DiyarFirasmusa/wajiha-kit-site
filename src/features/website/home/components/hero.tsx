@@ -5,7 +5,6 @@ import type { Locale } from '@/shared/lib/i18n/languages';
 import { cx } from '@/shared/utils/cx';
 import type { RunEvent } from '../hooks/run-frames';
 import { useAlive } from '../hooks/use-alive';
-import { useCopy } from '../hooks/use-copy';
 import { useRun } from '../hooks/use-run';
 import { useRunEvents } from '../hooks/use-run-events';
 import { HeroChat } from './hero-chat';
@@ -23,7 +22,6 @@ export function Hero({ locale }: { locale: Locale }) {
   const { ref, alive, still } = useAlive<HTMLElement>({ rest: false, threshold: 0.3 });
   const [paused, setPaused] = useState(false);
   const run = useRun(events, alive && !paused, still);
-  const share = useCopy();
   const seen = (kind: RunEvent['kind'], show?: string): boolean => {
     const index = events.findIndex(
       (event) =>
@@ -47,20 +45,6 @@ export function Hero({ locale }: { locale: Locale }) {
           <span>{t('home.heroTitle')}</span>
         </h1>
         <p className="hero-lead enter">{t('home.heroLead')}</p>
-        <div className="hero-phone enter">
-          <strong>{t('home.phoneTitle')}</strong>
-          <span>{t('home.phoneBody')}</span>
-          <button
-            type="button"
-            onClick={() => {
-              void share.copy(window.location.href);
-            }}
-          >
-            {share.status === 'done' ? t('home.phoneDone') : t('home.phoneCopy')}
-          </button>
-          <a href="#example">{t('home.phoneOr')}</a>
-          <output className="sr-only">{share.status === 'done' ? t('home.phoneDone') : ''}</output>
-        </div>
         <p className="hero-actions enter">
           <a className="hero-start" href="#install">
             {t('home.heroStart')}

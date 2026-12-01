@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/shared/utils/cx';
+import { DashPage, type DashPageId, type OrderFilter } from './dash-page';
 
 const SIDE = [
-  'home.dashHome',
-  'home.visualOrders',
-  'home.visualCustomers',
-  'home.visualProducts',
-  'home.dashSettings',
+  { key: 'home.dashHome', page: 'home' },
+  { key: 'home.visualOrders', page: 'orders' },
+  { key: 'home.visualCustomers', page: 'customers' },
+  { key: 'home.visualProducts', page: 'products' },
+  { key: 'home.dashSettings', page: 'settings' },
 ] as const;
 const KPIS = [
   { label: 'home.kpiOrdersToday', value: '128', trend: '+12%' },
@@ -137,7 +138,17 @@ function DashEditor() {
 }
 
 /** The shop's dashboard (the live site's Showpiece, .sp-dash); in "Both" its main side is the product editor. */
-export function ShowpieceDash({ editor = false }: { editor?: boolean }) {
+interface ShowpieceDashProps {
+  editor?: boolean;
+  page?: DashPageId;
+  filter?: OrderFilter;
+}
+
+export function ShowpieceDash({
+  editor = false,
+  page = 'home',
+  filter = 'all',
+}: ShowpieceDashProps) {
   const { t } = useTranslation();
   return (
     <div className="sp-dash">
@@ -145,17 +156,24 @@ export function ShowpieceDash({ editor = false }: { editor?: boolean }) {
         <span className="sp-brand">
           <i />
         </span>
-        {SIDE.map((key, index) => (
+        {SIDE.map(({ key, page: to }, index) => (
           <span
             key={key}
-            className={cx('sp-side-item', (editor ? index === 3 : index === 0) && 'is-on')}
+            className={cx('sp-side-item', (editor ? index === 3 : page === to) && 'is-on')}
+            data-go={editor ? undefined : `dash:${to}`}
           >
             {t(key)}
             {index === 1 && <b dir="ltr">14</b>}
           </span>
         ))}
       </div>
-      {editor ? <DashEditor /> : <DashMain />}
+      {editor ? (
+        <DashEditor />
+      ) : page === 'home' ? (
+        <DashMain />
+      ) : (
+        <DashPage page={page} filter={filter} />
+      )}
     </div>
   );
 }

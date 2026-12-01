@@ -103,8 +103,7 @@
   :where(.home) .hero-audience a,
   :where(.home) .start-copy,
   :where(.home) .ce-open,
-  :where(.home) .show-tabs button,
-  :where(.home) .hero-phone a {
+  :where(.home) .show-tabs button {
     border-radius: 0.5rem;
   }
 

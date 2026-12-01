@@ -5,8 +5,10 @@ import { cx } from '@/shared/utils/cx';
 import { BRANCH, PROJECT } from '../home-data';
 import { useAlive } from '../hooks/use-alive';
 import { useConsoleLabels } from '../hooks/use-console-labels';
+import { usePinStage } from '../hooks/use-pin-stage';
 import { useSpine } from '../hooks/use-spine';
 import { PartHead } from './part-head';
+import { PinDots } from './pin-dots';
 import { StopPicture } from './stop-picture';
 
 /** Steps 1, 2, 3 and 6 are yours (you send, answer, approve, decide); 4 and 5 are Claude's work. */
@@ -49,10 +51,11 @@ export function Example() {
   const labels = useConsoleLabels();
   const { ref, alive } = useAlive<HTMLDivElement>();
   const { spine, lit, pairs, go } = useSpine(ref);
+  const pin = usePinStage(STOPS.length);
   const reading = Math.max(0, lit - 1);
   // Wide: two steps share a level and one node in the middle (1/2) stands for both. A phone: a node per step.
   const unit = (step: number) => (pairs ? Math.floor(step / 2) : step);
-  const isReading = (step: number) => unit(step) === reading;
+  const isReading = (step: number) => (pin.pinned ? step === pin.step : unit(step) === reading);
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
     const target = stepAfterKey(event.key, step);
@@ -66,72 +69,82 @@ export function Example() {
   };
 
   return (
-    <section id="example" className="example">
-      <PartHead
-        mark={t('home.exampleMark')}
-        part={2}
-        n={4}
-        title={t('home.exampleTitle')}
-        lead={t('home.exampleLead')}
-      />
-      <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
-        <div ref={spine} className="zz-spine" aria-hidden="true">
-          <i className="zz-fill" />
-        </div>
-        <i className="zz-head" aria-hidden="true" />
-        <ol className="zz-rows">
-          {STOPS.map(({ name, text, yours }, index) => (
-            <li
-              key={name}
-              className={cx('zz-row', unit(index) < lit && 'is-lit', isReading(index) && 'is-on')}
-              data-side={index % 2 === 0 ? 'a' : 'b'}
-              data-n={index + 1}
-              aria-current={isReading(index) ? 'step' : undefined}
-            >
-              {index % 2 === 0 && (
+    <section
+      id="example"
+      className="example pin"
+      ref={pin.ref}
+      data-n={String(STOPS.length)}
+      data-pin={pin.pinned ? '' : undefined}
+      data-step={String(pin.step)}
+    >
+      <div className="pin-stage">
+        <PartHead
+          mark={t('home.exampleMark')}
+          part={2}
+          n={4}
+          title={t('home.exampleTitle')}
+          lead={t('home.exampleLead')}
+        />
+        <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
+          <div ref={spine} className="zz-spine" aria-hidden="true">
+            <i className="zz-fill" />
+          </div>
+          <i className="zz-head" aria-hidden="true" />
+          <ol className="zz-rows pin-grid">
+            {STOPS.map(({ name, text, yours }, index) => (
+              <li
+                key={name}
+                className={cx('zz-row', unit(index) < lit && 'is-lit', isReading(index) && 'is-on')}
+                data-side={index % 2 === 0 ? 'a' : 'b'}
+                data-n={index + 1}
+                aria-current={isReading(index) ? 'step' : undefined}
+              >
+                {index % 2 === 0 && (
+                  <button
+                    type="button"
+                    className="zz-node is-pair"
+                    aria-label={`${String(index + 1)}/${String(index + 2)} ${t(name)}, ${t(STOPS[index + 1]?.name ?? name)}`}
+                    onClick={() => go(index)}
+                    onKeyDown={(event) => onKey(event, index)}
+                  >
+                    <span dir="ltr">
+                      <i className={yours ? 'is-you' : 'is-ai'}>{index + 1}</i>/
+                      <i className={STOPS[index + 1]?.yours ? 'is-you' : 'is-ai'}>{index + 2}</i>
+                    </span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  className="zz-node is-pair"
-                  aria-label={`${String(index + 1)}/${String(index + 2)} ${t(name)}, ${t(STOPS[index + 1]?.name ?? name)}`}
+                  className={cx('zz-node is-step', yours ? 'is-you' : 'is-ai')}
+                  aria-label={`${String(index + 1)} ${t(name)}`}
                   onClick={() => go(index)}
                   onKeyDown={(event) => onKey(event, index)}
                 >
-                  <span dir="ltr">
-                    <i className={yours ? 'is-you' : 'is-ai'}>{index + 1}</i>/
-                    <i className={STOPS[index + 1]?.yours ? 'is-you' : 'is-ai'}>{index + 2}</i>
-                  </span>
+                  <span dir="ltr">{index + 1}</span>
                 </button>
-              )}
-              <button
-                type="button"
-                className={cx('zz-node is-step', yours ? 'is-you' : 'is-ai')}
-                aria-label={`${String(index + 1)} ${t(name)}`}
-                onClick={() => go(index)}
-                onKeyDown={(event) => onKey(event, index)}
-              >
-                <span dir="ltr">{index + 1}</span>
-              </button>
-              <div className="zz-item">
-                <div className="zz-words">
-                  <p className="zz-wh">
-                    <i className={cx('zz-dot', yours ? 'is-you' : 'is-ai')} aria-hidden="true" />
-                    <strong>{t(name)}</strong>
-                  </p>
-                  <p className="zz-d">{t(text)}</p>
-                </div>
-                <div className="zz-cw">
-                  <div
-                    className={cx('path-picture pp', isReading(index) && 'is-on')}
-                    aria-hidden="true"
-                  >
-                    <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />
-                    <StopPicture step={index} />
+                <div className="zz-item" data-pin-i={index}>
+                  <div className="zz-words">
+                    <p className="zz-wh">
+                      <i className={cx('zz-dot', yours ? 'is-you' : 'is-ai')} aria-hidden="true" />
+                      <strong>{t(name)}</strong>
+                    </p>
+                    <p className="zz-d">{t(text)}</p>
+                  </div>
+                  <div className="zz-cw">
+                    <div
+                      className={cx('path-picture pp', isReading(index) && 'is-on')}
+                      aria-hidden="true"
+                    >
+                      <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />
+                      <StopPicture step={index} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <PinDots count={STOPS.length} />
       </div>
     </section>
   );

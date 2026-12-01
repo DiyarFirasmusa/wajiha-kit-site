@@ -1,9 +1,5 @@
 /* The live home page's rules, part 10 of 27: see home.css. */
 @layer components {
-  :where(.home) .hero-phone {
-    margin-block-end: 1.25rem;
-  }
-
   :where(.home) .ce-visual,
   :where(.home) .ce-ready.is-rich {
     background: var(--console-strip);

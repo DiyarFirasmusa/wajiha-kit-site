@@ -61,15 +61,6 @@ export const home = {
     ),
   },
   audienceLabel: t('Pick what fits you:', 'اختر ما يصفك:'),
-  phoneTitle: t('Setup needs a computer.', 'الإعداد يحتاج حاسوبا.'),
-  phoneBody: t(
-    'Send yourself this page and start there.',
-    'أرسل هذه الصفحة إلى نفسك وابدأ من هناك.',
-  ),
-  phoneCopy: t('Send this page to my computer', 'أرسل هذه الصفحة إلى حاسوبي'),
-  phoneOr: t('Or see how it works first', 'أو اطّلع على الطريقة أولا'),
-  phoneDone: t('Copied. Open it on your computer.', 'نُسخ. افتحه على حاسوبك.'),
-  phoneShared: t('Sent. Open it on your computer.', 'أُرسل. افتحه على حاسوبك.'),
   audience: [
     { label: t('I do not code', 'لا أبرمج'), to: '#example' },
     { label: t('I build with AI', 'أبني بالذكاء الاصطناعي'), to: 'developers#who' },

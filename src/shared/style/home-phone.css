@@ -1,0 +1,222 @@
+@layer components {
+  @media (max-width: 48rem) {
+    .home :is(.hero-actions a:not(.hero-start), .hero-audience) {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  @media (max-width: 56.25rem) {
+    .home .builds .section-head.has-aside > .head-aside {
+      justify-self: stretch;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+
+    .home .builds .show-tabs button {
+      flex: 1;
+      justify-content: center;
+      padding-inline: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .home .bc .console-body {
+      gap: 0.75rem;
+      padding: 0.875rem;
+    }
+
+    .home .bc-side {
+      gap: 0.5rem;
+    }
+
+    .home .bc-chat {
+      gap: 0.5rem;
+    }
+
+    .home .bc-you,
+    .home .bc-ai p {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.875rem;
+    }
+
+    .home .bc-work {
+      display: none;
+    }
+
+    .home .bc .chat-input {
+      display: none;
+    }
+
+    .home .bc-stage {
+      block-size: 21rem;
+    }
+
+    .home .bc .sp {
+      font-size: 0.6875rem;
+    }
+  }
+}
+
+@layer components {
+  @media (max-width: 56.25rem) {
+    .home .vs .console-ask,
+    .home .vs .wj-changes,
+    .home .vs .chat-input {
+      display: none;
+    }
+
+    .home .vs .console-body {
+      padding-block-end: 1rem;
+    }
+  }
+}
+
+@layer components {
+  .home .pin {
+    --leg: 40svh;
+  }
+
+  .home .example.pin {
+    --leg: 28svh;
+  }
+
+  .home .foundation.pin {
+    --leg: 36svh;
+  }
+
+  .home .pin-dots {
+    display: none;
+  }
+
+  @media (max-width: 56.25rem) {
+    .home .pin[data-n='2'] {
+      --n: 2;
+    }
+
+    .home .pin[data-n='3'] {
+      --n: 3;
+    }
+
+    .home .pin[data-n='4'] {
+      --n: 4;
+    }
+
+    .home .pin[data-n='5'] {
+      --n: 5;
+    }
+
+    .home .pin[data-n='6'] {
+      --n: 6;
+    }
+
+    .home .pin[data-pin]::after {
+      content: '';
+      display: block;
+      block-size: calc((var(--n) - 1) * var(--leg));
+    }
+
+    .home .pin[data-pin] .pin-stage {
+      position: sticky;
+      inset-block-start: 5rem;
+      box-sizing: border-box;
+      padding-block-end: 1.5rem;
+    }
+
+    .home .pin[data-pin] .pin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      min-block-size: 0;
+      row-gap: 0;
+    }
+
+    .home .pin[data-pin] [data-pin-i] {
+      grid-area: 1 / 1;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.45s,
+        visibility 0.45s;
+    }
+
+    .home .pin[data-step='0'] [data-pin-i='0'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-step='1'] [data-pin-i='1'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-step='2'] [data-pin-i='2'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-step='3'] [data-pin-i='3'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-step='4'] [data-pin-i='4'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-step='5'] [data-pin-i='5'] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home .pin[data-pin] .pin-dots {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0;
+    }
+
+    .home .pin-dots i {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--ivory) 28%, transparent);
+      transition:
+        inline-size 0.3s,
+        background-color 0.3s;
+    }
+
+    .home .pin[data-step='0'] .pin-dots i:nth-child(1),
+    .home .pin[data-step='1'] .pin-dots i:nth-child(2),
+    .home .pin[data-step='2'] .pin-dots i:nth-child(3),
+    .home .pin[data-step='3'] .pin-dots i:nth-child(4),
+    .home .pin[data-step='4'] .pin-dots i:nth-child(5),
+    .home .pin[data-step='5'] .pin-dots i:nth-child(6) {
+      inline-size: 1.4rem;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .home .example[data-pin] :is(.zz-spine, .zz-head) {
+      display: none;
+    }
+
+    .home .pin[data-pin] .zz-node {
+      display: none;
+    }
+
+    .home .pin[data-pin] .zz-rows {
+      margin: 0;
+      padding: 0;
+    }
+
+    .home .pin[data-pin] .fd-hub {
+      row-gap: 0;
+    }
+  }
+}

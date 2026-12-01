@@ -51,6 +51,8 @@
 @import './home-live-27.css';
 @import './home-foundation.css';
 @import './home-spine.css';
+@import './home-builds.css';
+@import './home-phone.css';
 @import './home-rhythm.css';
 @import './home-mobile.css';
 @import './home-items.css';
@@ -124,11 +126,6 @@
     .home .hero-start {
       background: var(--accent-fill);
     }
-  }
-
-  .home .hero-phone button {
-    border-color: var(--accent-fill);
-    background: var(--accent-fill);
   }
 
   /* AA on paper. The live light theme failed contrast here (axe on wajiha-kit.vercel.app finds the same nodes);

@@ -89,6 +89,10 @@
     display: none;
   }
 
+  .home .pin-stage {
+    display: contents;
+  }
+
   @media (max-width: 56.25rem) {
     .home .pin[data-n='2'] {
       --n: 2;
@@ -117,6 +121,7 @@
     }
 
     .home .pin[data-pin] .pin-stage {
+      display: block;
       position: sticky;
       inset-block-start: 5rem;
       box-sizing: border-box;
@@ -203,6 +208,10 @@
     }
 
     .home .example[data-pin] :is(.zz-spine, .zz-head) {
+      display: none;
+    }
+
+    .home .pin[data-pin] .vs-mid {
       display: none;
     }
 

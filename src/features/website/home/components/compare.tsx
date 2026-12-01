@@ -54,7 +54,7 @@ export function Compare() {
           title={t('home.compareTitle')}
           lead={t('home.compareLead')}
         />
-        <div ref={ref} className="column vs" data-alive={alive ? '' : undefined}>
+        <div ref={ref} className="column vs pin-grid" data-alive={alive ? '' : undefined}>
           <div className="vs-mid" aria-hidden="true">
             <b className="is-bad">
               <i>{toBad}</i>
@@ -66,94 +66,92 @@ export function Compare() {
               <i>{toGood}</i>
             </b>
           </div>
-          <div className="pin-grid">
-            <figure
-              className="vs-side is-bad"
-              data-pin-i="0"
-              data-on={on}
-              onPointerOver={pick}
-              onPointerLeave={marks.release}
+          <figure
+            className="vs-side is-bad"
+            data-pin-i="0"
+            data-on={on}
+            onPointerOver={pick}
+            onPointerLeave={marks.release}
+          >
+            <div className="float-card is-alone" aria-hidden="true">
+              <p className="fc-head">
+                <i>✕</i>
+                {t('home.aloneHead')}
+              </p>
+              <ul>
+                {checks.map(({ name }) => (
+                  <li key={name}>
+                    <span>{name}</span>
+                    <b className="is-none">{t('home.aloneNone')}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="vs-label">
+              <i className="ba-spark" aria-hidden="true">
+                ✻
+              </i>
+              <span>
+                <b>{t('home.compareWithout')}</b>
+                <small>{t('home.compareAloneSub')}</small>
+              </span>
+              <em className="vs-verdict">✕</em>
+            </figcaption>
+            <ConsoleWindow
+              labels={labels}
+              project={PROJECT}
+              branch={BRANCH}
+              ask={t('home.compareAsk')}
+              changes={COMPARE_CHANGES.bad}
+              failed
             >
-              <div className="float-card is-alone" aria-hidden="true">
-                <p className="fc-head">
-                  <i>✕</i>
-                  {t('home.aloneHead')}
-                </p>
-                <ul>
-                  {checks.map(({ name }) => (
-                    <li key={name}>
-                      <span>{name}</span>
-                      <b className="is-none">{t('home.aloneNone')}</b>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <figcaption className="vs-label">
-                <i className="ba-spark" aria-hidden="true">
-                  ✻
-                </i>
-                <span>
-                  <b>{t('home.compareWithout')}</b>
-                  <small>{t('home.compareAloneSub')}</small>
-                </span>
-                <em className="vs-verdict">✕</em>
-              </figcaption>
-              <ConsoleWindow
-                labels={labels}
-                project={PROJECT}
-                branch={BRANCH}
-                ask={t('home.compareAsk')}
-                changes={COMPARE_CHANGES.bad}
-                failed
-              >
-                <BrowserFrame url={ORDERS_URL} className="vs-window">
-                  <BrokenDash />
-                </BrowserFrame>
-              </ConsoleWindow>
-            </figure>
+              <BrowserFrame url={ORDERS_URL} className="vs-window">
+                <BrokenDash />
+              </BrowserFrame>
+            </ConsoleWindow>
+          </figure>
 
-            <figure
-              className="vs-side is-good"
-              data-pin-i="1"
-              data-on={on}
-              onPointerOver={pick}
-              onPointerLeave={marks.release}
+          <figure
+            className="vs-side is-good"
+            data-pin-i="1"
+            data-on={on}
+            onPointerOver={pick}
+            onPointerLeave={marks.release}
+          >
+            <div className="float-card is-kit" aria-hidden="true">
+              <p className="fc-head">
+                <i>✓</i>
+                {t('home.kitHead')}
+              </p>
+              <ul>
+                {checks.map(({ name, value }) => (
+                  <li key={name}>
+                    <span>{name}</span>
+                    <b dir="ltr">{value}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="vs-label">
+              <KitMark className="ba-mark" />
+              <span>
+                <b>{t('home.compareWith')}</b>
+                <small>{t('home.compareWithSub')}</small>
+              </span>
+              <em className="vs-verdict">✓</em>
+            </figcaption>
+            <ConsoleWindow
+              labels={labels}
+              project={PROJECT}
+              branch={BRANCH}
+              ask={t('home.compareAsk')}
+              changes={COMPARE_CHANGES.good}
             >
-              <div className="float-card is-kit" aria-hidden="true">
-                <p className="fc-head">
-                  <i>✓</i>
-                  {t('home.kitHead')}
-                </p>
-                <ul>
-                  {checks.map(({ name, value }) => (
-                    <li key={name}>
-                      <span>{name}</span>
-                      <b dir="ltr">{value}</b>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <figcaption className="vs-label">
-                <KitMark className="ba-mark" />
-                <span>
-                  <b>{t('home.compareWith')}</b>
-                  <small>{t('home.compareWithSub')}</small>
-                </span>
-                <em className="vs-verdict">✓</em>
-              </figcaption>
-              <ConsoleWindow
-                labels={labels}
-                project={PROJECT}
-                branch={BRANCH}
-                ask={t('home.compareAsk')}
-                changes={COMPARE_CHANGES.good}
-              >
-                <BrowserFrame url={ORDERS_URL} className="vs-window">
-                  <GoodDash />
-                </BrowserFrame>
-              </ConsoleWindow>
-            </figure>
-          </div>
+              <BrowserFrame url={ORDERS_URL} className="vs-window">
+                <GoodDash />
+              </BrowserFrame>
+            </ConsoleWindow>
+          </figure>
         </div>
         <PinDots count={2} />
       </div>

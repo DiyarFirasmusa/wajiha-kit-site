@@ -123,7 +123,7 @@
       color: var(--white);
     }
 
-    /* One soft box glides to the link you point at, and rests on the part you are on (use-nav-glide.ts sets
+    /* One thin line glides to the link you point at, and rests on the part you are on (use-nav-glide.ts sets
        --glide-start and --glide-end, the gaps in px from each side of the row). clip-path is paint only. */
     .top-nav {
       position: relative;
@@ -132,11 +132,12 @@
 
     .top-nav .nav-glide {
       position: absolute;
-      inset: -0.4rem -0.5rem;
+      inset-block: auto -0.5rem;
+      inset-inline: -0.5rem;
+      block-size: 2px;
       z-index: -1;
-      border-radius: 0.625rem;
-      background: color-mix(in srgb, var(--ivory) 8%, transparent);
-      clip-path: inset(0 var(--glide-end, 100%) 0 var(--glide-start, 100%) round 0.625rem);
+      background: var(--turq-lit);
+      clip-path: inset(0 var(--glide-end, 100%) 0 var(--glide-start, 100%));
       pointer-events: none;
     }
 

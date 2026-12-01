@@ -48,8 +48,11 @@ export function Example() {
   const { t } = useTranslation();
   const labels = useConsoleLabels();
   const { ref, alive } = useAlive<HTMLDivElement>();
-  const { spine, fill, lit, go } = useSpine(ref);
+  const { spine, lit, pairs, go } = useSpine(ref);
   const reading = Math.max(0, lit - 1);
+  // Wide: two steps share a level and one node in the middle (1/2) stands for both. A phone: a node per step.
+  const unit = (step: number) => (pairs ? Math.floor(step / 2) : step);
+  const isReading = (step: number) => unit(step) === reading;
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
     const target = stepAfterKey(event.key, step);
@@ -73,20 +76,35 @@ export function Example() {
       />
       <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
         <div ref={spine} className="zz-spine" aria-hidden="true">
-          <i ref={fill} className="zz-fill" />
+          <i className="zz-fill" />
         </div>
+        <i className="zz-head" aria-hidden="true" />
         <ol className="zz-rows">
           {STOPS.map(({ name, text, yours }, index) => (
             <li
               key={name}
-              className={cx('zz-row', index < lit && 'is-lit', index === reading && 'is-on')}
+              className={cx('zz-row', unit(index) < lit && 'is-lit', isReading(index) && 'is-on')}
               data-side={index % 2 === 0 ? 'a' : 'b'}
               data-n={index + 1}
-              aria-current={index === reading ? 'step' : undefined}
+              aria-current={isReading(index) ? 'step' : undefined}
             >
+              {index % 2 === 0 && (
+                <button
+                  type="button"
+                  className="zz-node is-pair"
+                  aria-label={`${String(index + 1)}/${String(index + 2)} ${t(name)}, ${t(STOPS[index + 1]?.name ?? name)}`}
+                  onClick={() => go(index)}
+                  onKeyDown={(event) => onKey(event, index)}
+                >
+                  <span dir="ltr">
+                    <i className={yours ? 'is-you' : 'is-ai'}>{index + 1}</i>/
+                    <i className={STOPS[index + 1]?.yours ? 'is-you' : 'is-ai'}>{index + 2}</i>
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
-                className={cx('zz-node', yours ? 'is-you' : 'is-ai')}
+                className={cx('zz-node is-step', yours ? 'is-you' : 'is-ai')}
                 aria-label={`${String(index + 1)} ${t(name)}`}
                 onClick={() => go(index)}
                 onKeyDown={(event) => onKey(event, index)}
@@ -96,16 +114,14 @@ export function Example() {
               <div className="zz-item">
                 <div className="zz-words">
                   <p className="zz-wh">
-                    <b className={cx('zz-num', yours ? 'is-you' : 'is-ai')} dir="ltr">
-                      {index + 1}
-                    </b>
+                    <i className={cx('zz-dot', yours ? 'is-you' : 'is-ai')} aria-hidden="true" />
                     <strong>{t(name)}</strong>
                   </p>
                   <p className="zz-d">{t(text)}</p>
                 </div>
                 <div className="zz-cw">
                   <div
-                    className={cx('path-picture pp', index === reading && 'is-on')}
+                    className={cx('path-picture pp', isReading(index) && 'is-on')}
                     aria-hidden="true"
                   >
                     <ConsoleHead labels={labels} project={PROJECT} branch={BRANCH} />

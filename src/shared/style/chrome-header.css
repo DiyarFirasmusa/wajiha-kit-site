@@ -368,3 +368,21 @@
     opacity: 1;
   }
 }
+
+/* The header sits between the same edges as the footer's window. */
+@layer components {
+  .top {
+    inset-inline: var(--edge);
+    padding-inline: 0.875rem;
+  }
+
+  .top-home::before {
+    inset-block: 0.3rem;
+    border: 1px solid var(--console-edge);
+    border-radius: 1.1rem;
+  }
+
+  .top:not(.top-home).is-scrolled {
+    border-radius: 0 0 1.1rem 1.1rem;
+  }
+}

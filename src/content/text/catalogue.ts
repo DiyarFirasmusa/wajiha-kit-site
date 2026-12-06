@@ -154,8 +154,20 @@ export const skillGroups: SkillGroup[] = [
         ar: 'تجد ما يقفز في الصفحة وتصلحه: هدر يتغير شكله عند السكرول، أو محتوى يدفعه صور أو خطوط متأخرة، أو شعار على حافة مختلفة في صفحة أخرى.',
       },
       'one-layout': {
-        en: 'Keeps the whole site on one layout: one header, one side edge and one maximum width on every page.',
-        ar: 'تبقي الموقع كله على تخطيط واحد: هدر واحد وحافة جانبية واحدة وعرض أقصى واحد في كل صفحة.',
+        en: 'Old name, now part of layout-shift, which keeps the whole site on one layout. Use layout-shift instead.',
+        ar: 'اسم قديم صار جزءا من layout-shift، الذي يبقي الموقع كله على تخطيط واحد. استعمل layout-shift بدلا منه.',
+      },
+      'frontend-security': {
+        en: 'Reviews the browser side for leaks: raw HTML, secrets behind public prefixes, tokens in storage, unsafe redirects. It only reads and changes nothing.',
+        ar: 'تراجع جهة المتصفح بحثا عن التسريبات: HTML خام، أسرار خلف بادئات عامة، رموز في التخزين، تحويلات غير آمنة. تقرأ فقط ولا تغير شيئا.',
+      },
+      'data-layer-and-state': {
+        en: 'Reviews how a feature loads and holds data: who owns each piece of state, query keys, refetching and invalidation.',
+        ar: 'تراجع كيف تحمّل الميزة بياناتها وتحتفظ بها: من يملك كل حالة، ومفاتيح الاستعلام، وإعادة الجلب والإبطال.',
+      },
+      'i18n-rtl-build': {
+        en: 'Deep check of Arabic and English support: numbers and dates, plural forms, missing keys, icon mirroring, tables, charts and exports.',
+        ar: 'فحص عميق لدعم العربية والإنكليزية: الأرقام والتواريخ، وصيغ الجمع، والمفاتيح الناقصة، وعكس الأيقونات، والجداول والمخططات والتصدير.',
       },
       'playwright-best-practices': {
         en: 'Writes and fixes automatic browser tests that do not fail at random.',

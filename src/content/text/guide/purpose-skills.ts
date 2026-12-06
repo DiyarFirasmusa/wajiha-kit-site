@@ -272,6 +272,36 @@ export const skillPurpose: Record<string, Purpose> = {
       'تقول إن الصفحة تقفز أو تتحرك أو غير سلسة، أو إن الهدر يتغير عند السكرول.',
     ),
   },
+  'frontend-security': {
+    why: t(
+      'The backend decides who may do what, but the browser side can still leak or trust the wrong thing. This review finds those places before a client does.',
+      'الخادم يقرر من يحق له ماذا، لكن جهة المتصفح قد تسرّب أو تثق بما لا يجب. تجد هذه المراجعة تلك الأماكن قبل أن يجدها العميل.',
+    ),
+    when: t(
+      'Before a release, after adding login, uploads, redirects or server functions, or when you want a security look at a feature.',
+      'قبل الإصدار، أو بعد إضافة تسجيل دخول أو رفع ملفات أو تحويلات أو دوال خادم، أو عندما تريد نظرة أمنية على ميزة.',
+    ),
+  },
+  'data-layer-and-state': {
+    why: t(
+      'Wrong data handling shows up as extra requests, stale rows and flicker. This review checks that each piece of data has one owner and is loaded once.',
+      'التعامل الخاطئ مع البيانات يظهر كطلبات زائدة وصفوف قديمة ورمشة. تتأكد هذه المراجعة أن لكل بيانة مالكا واحدا وأنها تُحمّل مرة واحدة.',
+    ),
+    when: t(
+      'A page feels slow or shows old data, a list reloads for no reason, or before you add a feature that loads data.',
+      'الصفحة بطيئة أو تعرض بيانات قديمة، أو قائمة تُعاد دون سبب، أو قبل إضافة ميزة تحمّل بيانات.',
+    ),
+  },
+  'i18n-rtl-build': {
+    why: t(
+      'Arabic and English break in small places: digits, plurals, a missing key, an arrow that points the wrong way. This review goes through them one by one.',
+      'العربية والإنكليزية تنكسران في أماكن صغيرة: الأرقام، والجمع، ومفتاح ناقص، وسهم يشير للاتجاه الخطأ. تمر هذه المراجعة عليها واحدة واحدة.',
+    ),
+    when: t(
+      'Before delivering a project in two languages, or when numbers, dates, tables or charts look wrong in Arabic.',
+      'قبل تسليم مشروع بلغتين، أو عندما تبدو الأرقام أو التواريخ أو الجداول أو المخططات خاطئة بالعربية.',
+    ),
+  },
   'one-layout': {
     why: t(
       'A site that feels like several sites glued together loses trust. One layout means one header, one side edge and one maximum width, so going from one page to another feels like the same room.',

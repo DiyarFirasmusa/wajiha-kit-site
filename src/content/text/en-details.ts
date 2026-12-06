@@ -309,7 +309,7 @@ export const enDetails: Details = {
       ],
       [
         'Can I turn parts off or change the rules?',
-        'Yes. The rules are files in your project folder. The automatic review and the skill hints have switches in the settings file.',
+        'Yes. The rules come with the plugin; to change one for a project, add a file of the same name to its .claude/rules/ folder. The automatic review and the skill hints have switches in the settings file.',
       ],
       [
         'Will it delete my rules?',

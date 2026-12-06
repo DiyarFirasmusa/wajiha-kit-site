@@ -167,8 +167,8 @@ export const written = [
   {
     path: '.claude/rules/',
     text: t(
-      'The rules: written standards the assistant follows in your project.',
-      'القواعد: معايير مكتوبة يتبعها المساعد في مشروعك.',
+      'Your own rules only: the kit rules come from the plugin, and a file here with the same name replaces one of them.',
+      'قواعدك أنت فقط: قواعد الكيت تأتي من الإضافة، وملف هنا بالاسم نفسه يحل محل واحدة منها.',
     ),
   },
   {
@@ -232,8 +232,8 @@ export const maintenance = [
   {
     title: t('Teammates', 'الزملاء'),
     text: t(
-      'The rules and settings travel with the project folder. Each teammate installs the kit once, in the command window.',
-      'تصل القواعد والإعدادات مع مجلد المشروع. وعلى كل زميل أن يثبت الإضافة مرة واحدة من نافذة الأوامر.',
+      'The settings travel with the project folder, and the rules come with the plugin. Each teammate installs the kit once, in the command window.',
+      'تصل الإعدادات مع مجلد المشروع، وتأتي القواعد مع الإضافة. وعلى كل زميل أن يثبت الإضافة مرة واحدة من نافذة الأوامر.',
     ),
     command: 'claude plugin install wajiha-kit@wajiha-kit --scope project',
   },

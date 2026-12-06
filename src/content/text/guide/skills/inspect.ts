@@ -119,10 +119,121 @@ export const inspect: Record<string, SkillGuide> = {
     ],
     related: ['performance', 'one-layout'],
   },
+  'frontend-security': {
+    plain: t(
+      'The assistant reviews the browser side of your project for places that leak or trust the wrong thing. It only reads and reports. You start it by typing its name.',
+      'يراجع المساعد جهة المتصفح في مشروعك بحثا عن أماكن تسرّب أو تثق بما لا يجب. يقرأ ويكتب تقريرا فقط. تبدؤه بكتابة اسمه.',
+    ),
+    ask: [
+      t('/wajiha-kit:frontend-security', '/wajiha-kit:frontend-security'),
+      t('review the security of this feature', 'راجع أمان هذه الميزة'),
+    ],
+    steps: [
+      t(
+        'Scans the app for raw HTML, secrets behind public prefixes, tokens in storage and unsafe redirects.',
+        'يفحص التطبيق بحثا عن HTML خام، وأسرار خلف بادئات عامة، ورموز في التخزين، وتحويلات غير آمنة.',
+      ),
+      t(
+        'Reads the security rule and decides for each hit whether it is allowed or a defect.',
+        'يقرأ قاعدة الأمان ويقرر لكل نتيجة هل هي مسموحة أم عيب.',
+      ),
+      t(
+        'Checks by reading what no scan finds: server functions that skip validation, cookies, uploads and redirects.',
+        'يفحص بالقراءة ما لا يجده أي فحص آلي: دوال الخادم بلا تحقق، والكوكيز، ورفع الملفات، والتحويلات.',
+      ),
+    ],
+    result: [
+      t(
+        'A list of file and line, what is wrong, the smallest fix, and what the backend team must do',
+        'قائمة بالملف والسطر، وما الخطأ، وأصغر إصلاح، وما على فريق الخادم فعله',
+      ),
+    ],
+    limits: [
+      t(
+        'Changes nothing unless you ask. It does not cover dependencies or anything that needs the running site.',
+        'لا يغير شيئا ما لم تطلب. ولا يغطي الحزم المستخدمة ولا ما يحتاج الموقع وهو يعمل.',
+      ),
+    ],
+    related: ['review', 'backend-request'],
+  },
+  'data-layer-and-state': {
+    plain: t(
+      'The assistant reviews how a feature loads and holds data, so every piece of data has one owner and is loaded once. You start it by typing its name.',
+      'يراجع المساعد كيف تحمّل الميزة بياناتها وتحتفظ بها، فيكون لكل بيانة مالك واحد وتُحمّل مرة واحدة. تبدؤه بكتابة اسمه.',
+    ),
+    ask: [
+      t('/wajiha-kit:data-layer-and-state', '/wajiha-kit:data-layer-and-state'),
+      t('this page feels slow or shows old data', 'هذه الصفحة بطيئة أو تعرض بيانات قديمة'),
+    ],
+    steps: [
+      t(
+        'Scans for requests that start inside effects and for data copied into local state.',
+        'يفحص الطلبات التي تبدأ داخل effects والبيانات المنسوخة إلى حالة محلية.',
+      ),
+      t(
+        'Checks that server data lives in the query cache, filters live in the address, and dialogs live in the component.',
+        'يتأكد أن بيانات الخادم في ذاكرة الاستعلام، والفلاتر في العنوان، والنوافذ داخل المكوّن.',
+      ),
+      t(
+        'Checks query keys, how long data stays fresh, how changes refresh lists, and the page size.',
+        'يفحص مفاتيح الاستعلام، ومدة بقاء البيانات حديثة، وكيف تحدّث التغييرات القوائم، وحجم الصفحة.',
+      ),
+    ],
+    result: [
+      t(
+        'A list of file and line, what the user sees (extra request, old row, flicker), and the smallest fix',
+        'قائمة بالملف والسطر، وما يراه المستخدم (طلب زائد، صف قديم، رمشة)، وأصغر إصلاح',
+      ),
+    ],
+    limits: [
+      t(
+        'Does not work around a missing endpoint or field: it names what the backend must add.',
+        'لا يلتف على نقطة نهاية أو حقل ناقص: يسمي ما على الخادم إضافته.',
+      ),
+    ],
+    related: ['create-hook', 'performance'],
+  },
+  'i18n-rtl-build': {
+    plain: t(
+      'The assistant checks Arabic and English support in depth, beyond what the build already catches. You start it by typing its name.',
+      'يفحص المساعد دعم العربية والإنكليزية بعمق، أبعد مما يلتقطه البناء. تبدؤه بكتابة اسمه.',
+    ),
+    ask: [
+      t('/wajiha-kit:i18n-rtl-build', '/wajiha-kit:i18n-rtl-build'),
+      t('numbers or dates look wrong in Arabic', 'الأرقام أو التواريخ تبدو خاطئة بالعربية'),
+    ],
+    steps: [
+      t(
+        'Scans for what the build does not catch, then reads the language rules.',
+        'يفحص ما لا يلتقطه البناء، ثم يقرأ قواعد اللغة.',
+      ),
+      t(
+        'Checks one place for numbers, dates and currency, Arabic plural forms and keys missing in a language.',
+        'يتأكد من مكان واحد للأرقام والتواريخ والعملة، وصيغ الجمع العربية، والمفاتيح الناقصة في لغة.',
+      ),
+      t(
+        'Checks IDs and phone numbers inside Arabic text, icons that must mirror, tables, charts and exports.',
+        'يتأكد من المعرّفات وأرقام الهواتف داخل النص العربي، والأيقونات التي يجب أن تنعكس، والجداول والمخططات والتصدير.',
+      ),
+    ],
+    result: [
+      t(
+        'A list of file and line, what the user sees wrong in each language, and the smallest fix',
+        'قائمة بالملف والسطر، وما يراه المستخدم خاطئا في كل لغة، وأصغر إصلاح',
+      ),
+    ],
+    limits: [
+      t(
+        'A choice that belongs to the client, such as digits, calendar or wording, goes into a question list, not into code.',
+        'ما هو قرار العميل، كالأرقام أو التقويم أو الصياغة، يذهب إلى قائمة أسئلة لا إلى الكود.',
+      ),
+    ],
+    related: ['review', 'layout-shift'],
+  },
   'one-layout': {
     plain: t(
-      'The assistant keeps the whole site on one layout: the same header, the same side edge and the same maximum width on every page.',
-      'يبقي المساعد الموقع كله على تخطيط واحد: الهدر نفسه والحافة الجانبية نفسها والعرض الأقصى نفسه في كل صفحة.',
+      'Old name, now part of layout-shift. The assistant keeps the whole site on one layout: the same header, the same side edge and the same maximum width on every page. Use layout-shift.',
+      'اسم قديم صار جزءا من layout-shift. يبقي المساعد الموقع كله على تخطيط واحد: الهدر نفسه والحافة الجانبية نفسها والعرض الأقصى نفسه في كل صفحة. استعمل layout-shift.',
     ),
     ask: [
       t('make the whole site one layout', 'اجعل الموقع كله تخطيطا واحدا'),

@@ -148,8 +148,8 @@ export const developers = {
       [
         '.claude/rules/',
         t(
-          'The written standards, loaded when the assistant works on a matching file.',
-          'المعايير المكتوبة، وتُقرأ عندما يعمل المساعد على ملف مطابق.',
+          'Your own rules only: the kit rules come from the plugin, and a file here with the same name replaces one of them.',
+          'قواعدك أنت فقط: قواعد الكيت تأتي من الإضافة، وملف هنا بالاسم نفسه يحل محل واحدة منها.',
         ),
       ],
       [

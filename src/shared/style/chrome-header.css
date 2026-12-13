@@ -369,10 +369,10 @@
   }
 }
 
-/* The header sits between the same edges as the footer's window. */
+/* The logo and the last button sit on the page's edges; the header's box reaches past them by its padding. */
 @layer components {
   .top {
-    inset-inline: var(--edge);
+    inset-inline: calc(var(--edge) - 0.875rem);
     padding-inline: 0.875rem;
   }
 

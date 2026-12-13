@@ -502,3 +502,139 @@
     }
   }
 }
+
+/* The reading focus: all six cards stay; the one the thread's head is at comes forward (use-spine.ts). Nothing holds
+   the page. Cards slide in as they enter the screen where the browser can tie an animation to the scroll. */
+@layer components {
+  .home .zz .zz-cw > .path-picture.pp {
+    scale: 0.97;
+    filter: saturate(0.15);
+    transition:
+      filter 0.9s var(--glide),
+      scale 0.9s var(--glide),
+      border-color 0.4s,
+      box-shadow 0.9s var(--glide);
+  }
+
+  .home .zz .zz-row.is-on .zz-cw > .path-picture.pp {
+    scale: 1.025;
+    filter: none;
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    box-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .home .zz-wh strong {
+    color: var(--faint);
+    transition: color 0.45s;
+  }
+
+  .home .zz-row.is-on .zz-wh strong {
+    color: var(--ivory);
+  }
+
+  .home .zz-dot {
+    transition:
+      scale 0.45s var(--spring),
+      box-shadow 0.45s;
+  }
+
+  .home .zz-row.is-on .zz-dot {
+    scale: 1.3;
+    box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  /* The thread: one thin line, lit down to the reader, with a light at its head. */
+  .home .zz-spine {
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    background: color-mix(in srgb, var(--ivory) 14%, transparent);
+  }
+
+  .home .zz-fill {
+    background: linear-gradient(180deg, var(--turq), var(--accent));
+  }
+
+  .home .zz-head {
+    inset-inline-start: calc(50% - 0.375rem);
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    transform: translateY(calc(var(--p, 0) * var(--sh, 20rem) - 0.375rem));
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 1rem 0.25rem color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  .home .zz-head::before {
+    content: none;
+  }
+
+  /* The pair badge marks which of its two steps is being read. */
+  .home .zz-node.is-pair i {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    transition:
+      background-color 0.4s,
+      color 0.4s,
+      scale 0.45s var(--spring);
+  }
+
+  .home .zz[data-read='0'] [data-n='1'] .zz-node.is-pair i:first-child,
+  .home .zz[data-read='1'] [data-n='1'] .zz-node.is-pair i:last-child,
+  .home .zz[data-read='2'] [data-n='3'] .zz-node.is-pair i:first-child,
+  .home .zz[data-read='3'] [data-n='3'] .zz-node.is-pair i:last-child,
+  .home .zz[data-read='4'] [data-n='5'] .zz-node.is-pair i:first-child,
+  .home .zz[data-read='5'] [data-n='5'] .zz-node.is-pair i:last-child {
+    background: var(--accent-fill);
+    color: var(--paper-ink);
+    scale: 1.12;
+  }
+
+  @media (max-width: 56.25rem) {
+    .home .zz-spine {
+      inset-inline-start: calc(1.05rem - 1px);
+    }
+
+    .home .zz-head {
+      inset-inline-start: calc(1.05rem - 0.375rem);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 56.26rem) and (prefers-reduced-motion: no-preference) {
+      .home .zz-row {
+        --from: 3rem;
+      }
+
+      .home .zz-row[data-side='b'] {
+        --from: -3rem;
+      }
+
+      [dir='rtl'] .home .zz-row[data-side='a'] {
+        --from: 3rem;
+      }
+
+      [dir='ltr'] .home .zz-row[data-side='a'] {
+        --from: -3rem;
+      }
+
+      [dir='ltr'] .home .zz-row[data-side='b'] {
+        --from: 3rem;
+      }
+
+      .home .zz-row .zz-cw,
+      .home .zz-row .zz-words {
+        animation: home-zz-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+    }
+  }
+
+  @keyframes home-zz-in {
+    from {
+      opacity: 0;
+      translate: var(--from, 0) 2rem;
+    }
+  }
+}

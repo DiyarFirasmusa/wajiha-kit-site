@@ -2,14 +2,14 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { prefersLessMotion } from './use-alive';
 
 const NARROW = '(max-width: 56.25rem)';
-/** The arrow starts on its own once the thread has come this far up the screen (share of the screen height). */
-const START = 0.75;
-/** How long the arrow takes to walk the whole thread, in milliseconds. */
-const WALK = 11000;
+/** The height on the screen where the reader reads: the thread is filled down to it (share of the screen). */
+const READ = 0.45;
+/** How much of the remaining distance the head covers each frame, so a jump of the wheel still glides. */
+const EASE = 0.09;
 
 /**
- * The thread of "How it works": a dashed line between the first and the last node that an arrow walks down by itself
- * once the part has come into view, the nodes it has passed (`lit`, how many), and the step being read (the last lit one). Geometry is measured from the DOM
+ * The thread of "How it works": a line between the first and the last node that fills with the page's scroll (nothing
+ * is held or blocked, a fast scroll just passes), the step being read (`read`), the nodes its head has passed (`lit`, how many). Geometry is measured from the DOM
  * (`.zz-node`), so it follows any width, language direction and font; the fill goes through CSSOM (`--p`, `--st`,
  * `--sh`: the CSP refuses style attributes) and nothing re-renders per frame, only when a node is passed. `pairs` is
  * true where two steps stand on one level (wide screens: both nodes are passed together). Nothing runs
@@ -18,6 +18,7 @@ const WALK = 11000;
 export function useSpine(root: RefObject<HTMLElement | null>) {
   const spine = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(0);
+  const [read, setRead] = useState(0);
   const [pairs, setPairs] = useState(true);
 
   useEffect(() => {
@@ -59,24 +60,18 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     };
 
     let shown01 = 0;
-    let armed = false;
-    let before = 0;
+    const steps = zone.querySelectorAll('.zz-row').length;
 
-    const update = (now: number) => {
+    const update = () => {
       frame = 0;
       if (!visible) {
-        before = 0;
         return;
       }
       const box = line.getBoundingClientRect();
-      if (!armed && box.top < window.innerHeight * START) {
-        armed = true;
-      }
-      if (armed && shown01 < 1) {
-        const step = before === 0 ? 0 : Math.min(now - before, 64);
-        shown01 = prefersLessMotion() ? 1 : Math.min(1, shown01 + step / WALK);
-        before = now;
-      }
+      const mark = window.innerHeight * READ;
+      const target = box.height > 0 ? Math.min(1, Math.max(0, (mark - box.top) / box.height)) : 0;
+      const gap = target - shown01;
+      shown01 = prefersLessMotion() || Math.abs(gap) < 0.002 ? target : shown01 + gap * EASE;
       if (shown01 !== last) {
         zone.style.setProperty('--p', shown01.toFixed(4));
         last = shown01;
@@ -88,7 +83,8 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
           return r.top + r.height / 2 <= head + 2;
         }).length,
       );
-      if (armed && shown01 < 1) {
+      setRead(Math.max(0, Math.min(steps - 1, Math.floor(shown01 * steps))));
+      if (shown01 !== target) {
         soon();
       }
     };
@@ -138,14 +134,20 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
         return;
       }
       const narrow = window.matchMedia(NARROW).matches;
-      const target = narrow ? row.querySelector('.zz-node.is-step') : row.querySelector('.zz-cw');
+      const thread = spine.current;
+      const target = narrow ? row.querySelector('.zz-node.is-step') : thread;
       if (target === null) {
         return;
       }
       const box = target.getBoundingClientRect();
+      const count = root.current?.querySelectorAll('.zz-row').length ?? 1;
+      // Wide: two steps share a level, so the place to scroll to is where the thread's head reads this one.
       const top = narrow
         ? box.top + window.scrollY - window.innerHeight * 0.35
-        : box.top + window.scrollY + box.height / 2 - window.innerHeight / 2;
+        : box.top +
+          window.scrollY +
+          (box.height * (step + 0.5)) / count -
+          window.innerHeight * READ;
       window.scrollTo({
         top,
         behavior: prefersLessMotion() ? 'auto' : 'smooth',
@@ -154,5 +156,5 @@ export function useSpine(root: RefObject<HTMLElement | null>) {
     [root],
   );
 
-  return { spine, lit, pairs, go };
+  return { spine, lit, read, pairs, go };
 }

@@ -50,12 +50,11 @@ export function Example() {
   const { t } = useTranslation();
   const labels = useConsoleLabels();
   const { ref, alive } = useAlive<HTMLDivElement>();
-  const { spine, lit, pairs, go } = useSpine(ref);
+  const { spine, lit, read, pairs, go } = useSpine(ref);
   const pin = usePinStage(STOPS.length);
-  const reading = Math.max(0, lit - 1);
   // Wide: two steps share a level and one node in the middle (1/2) stands for both. A phone: a node per step.
   const unit = (step: number) => (pairs ? Math.floor(step / 2) : step);
-  const isReading = (step: number) => (pin.pinned ? step === pin.step : unit(step) === reading);
+  const isReading = (step: number) => step === (pin.pinned ? pin.step : read);
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, step: number) => {
     const target = stepAfterKey(event.key, step);
@@ -85,7 +84,12 @@ export function Example() {
           title={t('home.exampleTitle')}
           lead={t('home.exampleLead')}
         />
-        <div ref={ref} className="column zz" data-alive={alive ? '' : undefined}>
+        <div
+          ref={ref}
+          className="column zz"
+          data-alive={alive ? '' : undefined}
+          data-read={String(read)}
+        >
           <div ref={spine} className="zz-spine" aria-hidden="true">
             <i className="zz-fill" />
           </div>

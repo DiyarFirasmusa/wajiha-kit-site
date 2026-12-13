@@ -7,7 +7,8 @@ import { useAlive } from '../hooks/use-alive';
 import { useConsoleLabels } from '../hooks/use-console-labels';
 import { useCycle } from '../hooks/use-cycle';
 import { usePinStage } from '../hooks/use-pin-stage';
-import { BrokenDash, GoodDash } from './compare-dash';
+import { BrokenDash } from './broken-dash';
+import { GoodDash } from './good-dash';
 import { useCheckRows } from './hero-proof';
 import { PartHead } from './part-head';
 import { PinDots } from './pin-dots';
@@ -102,10 +103,11 @@ export function Compare() {
               project={PROJECT}
               branch={BRANCH}
               ask={t('home.compareAsk')}
+              live
               changes={COMPARE_CHANGES.bad}
               failed
             >
-              <BrowserFrame url={ORDERS_URL} className="vs-window">
+              <BrowserFrame url={ORDERS_URL} className="vs-window" live>
                 <BrokenDash />
               </BrowserFrame>
             </ConsoleWindow>
@@ -145,9 +147,10 @@ export function Compare() {
               project={PROJECT}
               branch={BRANCH}
               ask={t('home.compareAsk')}
+              live
               changes={COMPARE_CHANGES.good}
             >
-              <BrowserFrame url={ORDERS_URL} className="vs-window">
+              <BrowserFrame url={ORDERS_URL} className="vs-window" live>
                 <GoodDash />
               </BrowserFrame>
             </ConsoleWindow>

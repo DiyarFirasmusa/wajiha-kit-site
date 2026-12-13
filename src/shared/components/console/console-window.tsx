@@ -14,6 +14,7 @@ interface ConsoleWindowProps {
   changes?: readonly ConsoleChange[];
   /** A run that failed: the console is Claude's alone and its state says so. */
   failed?: boolean;
+  live?: boolean;
   className?: string;
   /** The picture the run produced (a browser window, a pane). */
   children?: ReactNode;
@@ -21,7 +22,7 @@ interface ConsoleWindowProps {
 
 /**
  * The one console every part of the home page is drawn in (the live site's Console): header, your message, the
- * changes, the picture, the box. It is a drawing, so it is hidden from assistive technology.
+ * changes, the picture, the box. It is a drawing, so it is hidden from assistive technology unless `live`.
  */
 export function ConsoleWindow({
   labels,
@@ -30,11 +31,12 @@ export function ConsoleWindow({
   ask,
   changes,
   failed = false,
+  live = false,
   className,
   children,
 }: ConsoleWindowProps) {
   return (
-    <div className={cx('chat console', className)} aria-hidden="true">
+    <div className={cx('chat console', className)} aria-hidden={live ? undefined : 'true'}>
       <ConsoleHead labels={labels} project={project} branch={branch} failed={failed} />
       <div className="console-body">
         {ask !== undefined && (

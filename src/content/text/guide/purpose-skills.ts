@@ -1,3 +1,4 @@
+import { projectSkillPurpose } from './purpose-skills-project.ts';
 import type { Purpose } from './purpose.ts';
 import { t } from './text.ts';
 
@@ -372,4 +373,5 @@ export const skillPurpose: Record<string, Purpose> = {
       'إصدار رئيسي جديد من إطار عمل أو مكتبة (أداة يبنى عليها تطبيقك). أما الـ patch (إصدار إصلاح صغير) أو ترقية صغيرة واحدة فهي مهمة عادية.',
     ),
   },
+  ...projectSkillPurpose,
 };

@@ -33,6 +33,14 @@ export const skillGroups: SkillGroup[] = [
         en: 'Makes screens match a Figma design: sizes, colours, rounded corners, text and states.',
         ar: 'تجعل الشاشات تطابق تصميم Figma في الأحجام والألوان وانحناء الحواف والخطوط والحالات.',
       },
+      'build-from-reference': {
+        en: 'Builds a screen from the reference you gave in setup (Figma, images, a site or a project), then measures the difference and fixes it until the screen matches.',
+        ar: 'تبني الشاشة من المرجع الذي أعطيته عند الإعداد (Figma أو صور أو موقع أو مشروع)، ثم تقيس الفرق وتصلحه حتى تطابق الشاشة المرجع.',
+      },
+      'print-report': {
+        en: 'Builds or fixes a page meant for paper (a report, a certificate, a receipt or an official letter) and checks it as a real A4 print in Arabic and English.',
+        ar: 'تبني أو تصلح صفحة معدة للورق (تقرير أو شهادة أو وصل أو كتاب رسمي) وتفحصها كطباعة حقيقية على A4 بالعربية والإنجليزية.',
+      },
       'frontend-design': {
         en: 'Gives a page that has no design yet a look of its own.',
         ar: 'تعطي الصفحة التي ليس لها تصميم بعد مظهرا خاصا بها.',
@@ -128,6 +136,14 @@ export const skillGroups: SkillGroup[] = [
         en: 'Writes down in plain words what your screens need from your backend.',
         ar: 'تكتب بكلمات بسيطة ما تحتاجه شاشاتك من الخادم.',
       },
+      'pattern-miner': {
+        en: 'Finds out how your project already writes each kind of file and keeps the answer, so new code copies a real example of yours.',
+        ar: 'تكتشف كيف يكتب مشروعك كل نوع من الملفات وتحفظ النتيجة، فينسخ الكود الجديد مثالا حقيقيا من مشروعك.',
+      },
+      'contract-sync': {
+        en: 'Compares what your screens ask the backend for with the backend’s own list, and shows what does not exist or has changed.',
+        ar: 'تقارن ما تطلبه شاشاتك من الخادم بقائمة الخادم نفسه، وتعرض ما ليس موجودا وما تغير.',
+      },
     },
   },
   {
@@ -172,6 +188,10 @@ export const skillGroups: SkillGroup[] = [
       'playwright-best-practices': {
         en: 'Writes and fixes automatic browser tests that do not fail at random.',
         ar: 'تكتب اختبارات المتصفح التلقائية وتصلحها، فلا تفشل عشوائيا.',
+      },
+      'visual-qa': {
+        en: 'Looks at the finished screens in a real browser: compares them with your reference, finds what is out of place or cut off, and tests phone sizes in Arabic and English.',
+        ar: 'تنظر إلى الشاشات المنتهية في متصفح حقيقي: تقارنها بمرجعك، وتجد ما خرج من مكانه أو انقطع، وتختبر مقاسات الجوال بالعربية والإنجليزية.',
       },
     },
   },

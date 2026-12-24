@@ -227,7 +227,7 @@ export const maintenance = [
     ),
     // The first command only refreshes the listing. The installed version moves with the second.
     command:
-      'claude plugin marketplace update wajiha-kit && claude plugin update wajiha-kit@wajiha-kit',
+      'claude plugin marketplace update wajiha-kit; claude plugin update wajiha-kit@wajiha-kit',
   },
   {
     title: t('Teammates', 'الزملاء'),
@@ -244,6 +244,6 @@ export const maintenance = [
       'ويمكنك أن تقول لـ ⁦Claude⁩: «أزل ⁦Wajiha Kit⁩ من هذا المشروع». أو شغّل هذين الأمرين في نافذة الأوامر، في المكان نفسه الذي ثبّتها فيه. وتبقى ⁦Node⁩ و⁦git⁩ و⁦jq⁩ مثبتة، كأي برنامج آخر. الملفات التي كتبها الإعداد ملكك: احتفظ بها أو احذفها.',
     ),
     command:
-      'claude plugin uninstall wajiha-kit@wajiha-kit --scope project && claude plugin marketplace remove wajiha-kit',
+      'claude plugin uninstall wajiha-kit@wajiha-kit --scope project; claude plugin marketplace remove wajiha-kit',
   },
 ];

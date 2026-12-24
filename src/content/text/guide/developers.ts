@@ -203,8 +203,8 @@ export const developers = {
         'والفحص الأخير والمراجعة يزيدان استهلاكك في ⁦Claude⁩ في كل مهمة. وبعد النجاح يطلب من ⁦Claude⁩ أن يبدأ مراجعة واحدة من المختص `frontend-reviewer`، وهو يعمل على ⁦Opus⁩. وهذا طلب إلى ⁦Claude⁩ لا يفرضه الفحص. وضبط `stopGate.review` على ⁦false⁩ في `.claude/wajiha-kit.json` يوقفها.',
       ),
       t(
-        'The formatter rewrites each edited file, so an unformatted existing codebase can show noisy differences at first. Format and lint get 60 seconds per file, the final check 120 seconds and the specialist typecheck 180 seconds. A check that runs out of time is cut off without a message, so run `npm run check` yourself when it matters.',
-        'يعيد المنسّق كتابة كل ملف يُعدَّل، فقد يُظهر مشروع غير منسّق فروقا كثيرة في البداية. ويُعطى التنسيق والتدقيق 60 ثانية لكل ملف، والفحص الأخير 120 ثانية، وفحص الأنواع لدى المختص 180 ثانية. والفحص الذي ينتهي وقته يُقطع دون رسالة، فشغّل `npm run check` بنفسك عندما يهم الأمر.',
+        'The formatter rewrites each edited file, so an unformatted existing codebase can show noisy differences at first. Format and lint get 60 seconds per file, the final check 600 seconds and the specialist typecheck 180 seconds. A check that runs out of time is cut off without a message, so run `npm run check` yourself when it matters.',
+        'يعيد المنسّق كتابة كل ملف يُعدَّل، فقد يُظهر مشروع غير منسّق فروقا كثيرة في البداية. ويُعطى التنسيق والتدقيق 60 ثانية لكل ملف، والفحص الأخير 600 ثانية، وفحص الأنواع لدى المختص 180 ثانية. والفحص الذي ينتهي وقته يُقطع دون رسالة، فشغّل `npm run check` بنفسك عندما يهم الأمر.',
       ),
       t(
         'Format and lint run on each file the assistant edits with its edit tools, with the tools your project already uses. A file changed through the shell is tracked but not formatted.',
